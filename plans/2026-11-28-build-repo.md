@@ -69,6 +69,7 @@ Makefile, timings.log, forested_data.Rproj, CONVENTIONS.md, .claude/skills/fores
    - Groups `linear`, `nonlinear`, `trees`, `ensembles`, `nnet` (GPU), `demos`, `compare`, `all`; plus `check` (runs `R/qc_names.R`) and `list`.
 9. **Prototype mode**, used for steps 4–8 and phase 2 testing (full runs take hours):
    - `FORESTED_PROTO=true` makes `R/setup.R` trim the problem while keeping its structure. The same spatial folds are kept but only the first 3, rebuilt with `manual_rset()`. Within each fold, sample ~15% of the analysis and assessment rows stratified by `class`. The seed is fixed, so all models see the same trimmed resamples.
+   - Keep at least one analysis row per `county` in each fold, so `step_lencode_mixed(county)` and dummy-variable recipes see the same factor levels as on the full data and don't fail or warn on new levels.
    - `setup.R` exposes `proto_value(full, quick)`, used for grid size (25 → 3), `trees`, and `epochs`, so scripts are identical between modes.
    - `make proto` (or `make proto-<group>`) writes to gitignored `results-proto/` via a `RESULTS` variable, so prototype output can never be committed as real results. `timings.log` lines are tagged `proto`.
    - Goal: every script runs end to end in a few minutes. Test `make check` and the phase 2 hookup (book's `AML4TD_FORESTED_DIR` pointed at this repo, reading `results-proto/`) this way before any full run.
