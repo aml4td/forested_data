@@ -1,0 +1,40 @@
+book_source	new_script	output	note
+R/setup_forested.R	R/forested_data.R	processed-data/forested_data.RData	keep seeds 318 and 670; needs census API key
+R/make_spatial_block_data.R	R/forested_data.R	processed-data/forested_plot_sf.RData	fold into the data script
+R/forested_xgboost.R	R/model-xgb.R	results/forested_xgb_res.RData
+R/forested_lightgbm.R	R/model-lgb.R	results/forested_lgb_res.RData
+R/forested_catboost.R	R/model-ctb.R	results/forested_ctb_res.RData
+R/forested_c5.R	R/model-c5-boost.R	results/forested_c5_boost_res.RData	boosted C5.0 trees; split from forested_c5.R
+R/forested_c5.R	R/model-c5rules-boost.R	results/forested_c5rules_boost_res.RData	boosted C5.0 rules; split from forested_c5.R
+R/forested_crf.R	R/model-crf.R	results/forested_crf_res.RData
+R/forested_rbe.R	R/model-rbe.R	results/forested_rbe_res.RData
+R/forested_xrf.R	R/model-xrf.R	results/forested_xrf_res.RData
+R/forested_tabnet.R	R/model-tabnet.R	results/forested_tabnet_res.RData	was forest_tbnt_*
+R/forested_mlp.R	R/model-mlp.R	results/forested_mlp_res_set.RData	workflow set over preprocessors/layers
+R/forested_resnet.R	R/model-resnet.R	results/forested_resnet_res_set.RData	workflow set over layers
+R/forested_autoint.R	R/model-autoint.R	results/forested_autoint_res.RData
+R/forested_saint.R	R/model-saint.R	results/forested_saint_res.RData
+R/forested_tab_pfn.R	R/model-tabpfn.R	results/forested_tabpfn_res.RData
+R/forested_tab_icl.R	R/model-tabicl.R	results/forested_tabicl_res.RData
+chapters/cls-linear.qmd (forest_res)	R/model-logistic.R	results/forested_logistic_res_set.RData	workflow_map over logistic variants
+chapters/cls-linear.qmd (glmn_res)	R/model-glmnet.R	results/forested_glmnet_res.RData
+chapters/cls-nonlinear.qmd (forest_nb_res)	R/model-nb.R	results/forested_nb_res.RData
+chapters/cls-nonlinear.qmd (forest_fda_res)	R/model-fda.R	results/forested_fda_res.RData
+chapters/cls-nonlinear.qmd (forest_knn_res)	R/model-knn.R	results/forested_knn_res.RData
+chapters/cls-trees.qmd (forest_cart_res)	R/model-cart.R	results/forested_cart_res.RData
+chapters/cls-trees.qmd (forest_c5_res)	R/model-c5.R	results/forested_c5_res.RData	single tree
+chapters/cls-trees.qmd (forest_c5rules_res)	R/model-c5rules.R	results/forested_c5rules_res.RData	single rule set
+chapters/cls-trees.qmd (forest_cit_res)	R/model-cit.R	results/forested_cit_res.RData
+chapters/cls-trees.qmd (forested_obl_set_res)	R/model-obl.R	results/forested_obl_res_set.RData	workflow_map
+chapters/cls-ensembles.qmd (forest_cart_bag_res)	R/model-cart-bag.R	results/forested_cart_bag_res.RData
+chapters/cls-ensembles.qmd (forest_rngr_res)	R/model-rf.R	results/forested_rf_res.RData	was rngr
+chapters/cls-ensembles.qmd (forest_rf_obl_res)	R/model-rf-obl.R	results/forested_rf_obl_res.RData
+chapters/cls-ensembles.qmd (forest_ert_res)	R/model-ert.R	results/forested_ert_res.RData
+chapters/cls-ensembles.qmd (forest_bart_res)	R/model-bart.R	results/forested_bart_res.RData
+R/forested_interactions.R	R/demo-interactions.R	results/forested_interactions.RData
+R/forested_continuous_splits.R	R/demo-split-examples.R	results/forested_split_examples.RData
+R/forested_loss_examples.R	R/demo-loss-examples.R	results/forested_loss_examples.RData	was RData/optimizers.RData
+R/forested_penalized.R	R/demo-penalized.R	results/forested_penalized.RData	was RData/all_penalties.RData
+R/c5_weights.R	R/demo-c5-weights.R	results/forested_c5_weights.RData	only if the book loads its output
+R/icl_icl_grid.R	R/demo-icl-grid.R	results/forested_icl_grid.RData	only if the book loads its output
+R/pfn_icl_grid.R	R/demo-pfn-grid.R	results/forested_pfn_grid.RData	only if the book loads its output
