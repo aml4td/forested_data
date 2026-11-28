@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Renviron
+.DS_Store
+*.Rout
+Rplots.pdf
+catboost_info/
+results-proto/
+train_dir*
+.uvr*
+plans/*

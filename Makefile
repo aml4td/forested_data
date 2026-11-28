@@ -1,0 +1,150 @@
+# Model results for the forested classification data.
+#
+#   make                 # build all missing / out-of-date results (serial; hours)
+#   make proto           # same, on trimmed data, into results-proto/ (minutes)
+#   make trees           # one group: linear nonlinear trees ensembles nnet demos
+#   make proto-trees     # one group in prototype mode
+#   make results/forested_xgb_res.RData   # one model
+#   make compare         # combined workflow set (R/summary.R)
+#   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
+#   make check           # naming / size checks (R/qc_names.R)
+#   make list            # show keys, scripts, and result files
+#
+# * Scripts live in R/ and run from the repo root; .Rout logs land at the root.
+# * A model key maps to R/model-<key with hyphens>.R and
+#   results/forested_<key>_res.RData (or _res_set.RData for the keys in
+#   SET_KEYS). Demos map to R/demo-<key>.R and results/forested_<key>.RData.
+# * Serial on purpose (.NOTPARALLEL): each script starts its own mirai daemons
+#   and the torch scripts share the GPU.
+# * processed-data/forested_data.RData is an order-only prerequisite (|): it is
+#   built only when missing or via `make data`, never because of timestamps,
+#   since rebuilding needs the census API.
+# * After a cosmetic edit to R/setup.R: make --old-file=R/setup.R
+# * Each run appends start, end, elapsed time, exit status, and mode to
+#   timings.log.
+
+R_CMD ?= R CMD BATCH --no-save --no-restore
+
+FORESTED_PROTO ?= false
+export FORESTED_PROTO
+
+ifeq ($(FORESTED_PROTO),true)
+RESULTS := results-proto
+else
+RESULTS := results
+endif
+
+DATA := processed-data/forested_data.RData
+PLOT_SF := processed-data/forested_plot_sf.RData
+
+# ------------------------------------------------------------------------------
+# Keys
+
+LINEAR    := logistic glmnet
+NONLINEAR := nb fda knn
+TREES     := cart c5 c5rules cit obl
+ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe xrf
+NNET      := mlp resnet autoint saint tabicl tabnet
+DEMOS     := interactions split_examples loss_examples penalized c5_weights
+
+MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
+
+# Keys whose script saves a workflow set (forested_<key>_res_set)
+SET_KEYS := logistic obl mlp resnet
+
+script_name = $(subst _,-,$(1))
+model_file = $(RESULTS)/forested_$(1)_$(if $(filter $(1),$(SET_KEYS)),res_set,res).RData
+demo_file = $(RESULTS)/forested_$(1).RData
+model_files = $(foreach k,$(1),$(call model_file,$(k)))
+demo_files = $(foreach k,$(1),$(call demo_file,$(k)))
+
+COMPARE := $(RESULTS)/forested_all_compare.RData
+
+# ------------------------------------------------------------------------------
+# Running a script
+
+# $(1) = the R script; its .Rout log lands at the repo root
+define timed_run
+@start=$$(date +%s); \
+start_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
+mode=$$([ "$(FORESTED_PROTO)" = "true" ] && echo proto || echo full); \
+echo ">>> $(1)  [$$mode]  started  $$start_dt"; \
+$(R_CMD) $(1) $(notdir $(1:.R=.Rout)); \
+status=$$?; \
+end=$$(date +%s); \
+end_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
+elapsed=$$((end - start)); \
+hms=$$(printf '%02d:%02d:%02d' $$((elapsed / 3600)) $$((elapsed % 3600 / 60)) $$((elapsed % 60))); \
+echo ">>> $(1)  [$$mode]  finished $$end_dt  elapsed $$hms  exit=$$status"; \
+printf '%s  %s  %s  exit=%d  %-5s  %s\n' "$$start_dt" "$$end_dt" "$$hms" $$status $$mode "$(1)" >> timings.log; \
+exit $$status
+endef
+
+# ------------------------------------------------------------------------------
+# Targets
+
+GROUPS := linear nonlinear trees ensembles nnet demos
+
+.PHONY: all models proto $(GROUPS) $(addprefix proto-,$(GROUPS)) compare \
+  data check list help
+
+all: models demos compare
+models: $(call model_files,$(MODEL_KEYS))
+
+linear: $(call model_files,$(LINEAR))
+nonlinear: $(call model_files,$(NONLINEAR))
+trees: $(call model_files,$(TREES))
+ensembles: $(call model_files,$(ENSEMBLES))
+nnet: $(call model_files,$(NNET))
+demos: $(call demo_files,$(DEMOS))
+compare: $(COMPARE)
+
+proto:
+	$(MAKE) all FORESTED_PROTO=true
+
+$(addprefix proto-,$(GROUPS)):
+	$(MAKE) $(@:proto-%=%) FORESTED_PROTO=true
+
+data:
+	$(call timed_run,R/forested_data.R)
+	$(call timed_run,R/forested_plot_sf.R)
+
+$(DATA):
+	$(call timed_run,R/forested_data.R)
+
+$(PLOT_SF):
+	$(call timed_run,R/forested_plot_sf.R)
+
+check:
+	Rscript R/qc_names.R
+
+list:
+	@$(foreach k,$(MODEL_KEYS),printf '%-15s R/%-26s %s\n' "$(k)" "model-$(call script_name,$(k)).R" "$(call model_file,$(k))";)
+	@$(foreach k,$(DEMOS),printf '%-15s R/%-26s %s\n' "$(k)" "demo-$(call script_name,$(k)).R" "$(call demo_file,$(k))";)
+
+help:
+	@sed -n '2,11p' Makefile | sed 's/^# \{0,1\}//'
+
+.NOTPARALLEL:
+.DELETE_ON_ERROR:
+
+# One rule per model and demo, generated from the key lists
+define model_rule
+$(call model_file,$(1)): R/model-$(call script_name,$(1)).R R/setup.R | $(DATA)
+	$$(call timed_run,$$<)
+endef
+
+define demo_rule
+$(call demo_file,$(1)): R/demo-$(call script_name,$(1)).R R/setup.R | $(DATA)
+	$$(call timed_run,$$<)
+endef
+
+$(foreach k,$(MODEL_KEYS),$(eval $(call model_rule,$(k))))
+$(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
+
+$(COMPARE): R/summary.R $(call model_files,$(MODEL_KEYS))
+	$(call timed_run,$<)
+
+# The logistic and glmnet scripts load forested_int_form from the interactions
+# demo
+$(call model_file,logistic) $(call model_file,glmnet): $(call demo_file,interactions)
