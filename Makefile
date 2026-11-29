@@ -24,7 +24,11 @@
 # * After a cosmetic edit to R/setup.R: make --old-file=R/setup.R
 # * Each run appends start, end, elapsed time, and exit status to timings.log.
 
-R_CMD ?= R CMD BATCH --no-save --no-restore
+# The project's R wrapper (from rig proj sync) pins the R version in rproj.toml;
+# plain `R` is whatever version is the system default
+R_BIN ?= .rvenv/bin/R
+RSCRIPT ?= .rvenv/bin/Rscript
+R_CMD ?= $(R_BIN) CMD BATCH --no-save --no-restore
 
 RESULTS := results
 
@@ -117,10 +121,10 @@ $(PLOT_SF):
 # torch downloads libtorch/lantern into its package directory after install
 env:
 	R_INSTALL_STAGED=false rig proj sync
-	Rscript -e 'if (!torch::torch_is_installed()) { torch::install_torch() }'
+	$(RSCRIPT) -e 'if (!torch::torch_is_installed()) { torch::install_torch() }'
 
 check:
-	Rscript R/qc_names.R
+	$(RSCRIPT) R/qc_names.R
 
 list:
 	@$(foreach k,$(MODEL_KEYS),printf '%-15s R/%-26s %s\n' "$(k)" "model-$(call script_name,$(k)).R" "$(call model_file,$(k))";)

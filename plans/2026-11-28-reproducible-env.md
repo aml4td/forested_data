@@ -82,3 +82,11 @@ pak::pak("url::https://github.com/catboost/catboost/releases/download/v1.2.10/<m
 - torch needs libtorch after install, so `make env` also runs `torch::install_torch()` if needed.
 - `R CMD BATCH` picks up the project library from the committed `.Renviron`; the Makefile is otherwise unchanged.
 - The census key moved from `.Renviron` (now committed, managed by rig) to the gitignored `.Renviron.local`, which `R/forested_data.R` reads.
+
+## R 4.6.2 (2026-11-29)
+
+- `rig proj init` had pinned `R >= 4.5` from the only installed R (4.5.2). Now `R = ">= 4.6"` and `[tool.rig] r-versions = ["4.6"]`; R 4.6.2 installed with `rig add 4.6.2`.
+- The Makefile calls `.rvenv/bin/R` / `.rvenv/bin/Rscript` (rig's wrappers, which pin R 4.6), since plain `R` is the system default (still 4.5.2).
+- Changing R versions needs a fresh library: `rm -rf .rvenv && make env` (sync alone kept the 4.5 builds).
+- C50 stays on `topepo/C5.0@save-weights` (updated from main).
+- parsnip and brulee still come from GitHub: `Remotes:` in rbe (`parsnip-registration`) and tabby (`brulee-pfn`) override `repository = "cran"` in `rproj.toml`. Removing those `Remotes` lines would let them come from CRAN.
