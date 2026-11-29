@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(bonsai)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ rf_obl_spec <-
   rand_forest(
     mode = "classification",
     mtry = tune(),
-    trees = !!proto_value(1000, 50)
+    trees = 1000
   ) |>
   set_engine("aorsf")
 
@@ -19,7 +19,7 @@ forested_rf_obl_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     control = control_grid(
       save_pred = TRUE,
       save_workflow = TRUE

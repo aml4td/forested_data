@@ -2,7 +2,7 @@ source("R/setup.R")
 library(bonsai)
 library(embed)
 
-mirai::daemons(proto_value(parallel::detectCores() - 2, 2))
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ crf_spec <-
   rand_forest(
     mode = "classification",
     mtry = tune(),
-    trees = !!proto_value(1000, 50)
+    trees = 1000
   ) |>
   set_engine("partykit")
 
@@ -28,7 +28,7 @@ forested_crf_res <-
   tune_grid(
     encode_rec,
     resamples = forested_rs,
-    grid = proto_value(crf_grid, head(crf_grid, 3)),
+    grid = crf_grid,
     control = control_grid(
       save_pred = TRUE,
       save_workflow = TRUE

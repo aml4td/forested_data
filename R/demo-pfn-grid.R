@@ -13,8 +13,7 @@ rec <-
   step_orderNorm(all_numeric_predictors())
 
 sizes <- unique(floor(2^seq(2, 12, by = 1 / 2)))
-sizes <- proto_value(sizes, head(sizes, 3))
-reps <- seq_len(proto_value(25, 2))
+reps <- seq_len(25)
 sample_grid <- crossing(sizes = sizes, reps = reps)
 
 # ------------------------------------------------------------------------------
@@ -23,12 +22,12 @@ compute_metrics_pfn <- function(i, seed) {
   suppressPackageStartupMessages(require(tidymodels))
   suppressPackageStartupMessages(require(bestNormalize))
   suppressPackageStartupMessages(require(brulee))
-  
+
   n <- nrow(forested_train)
-  
+
   set.seed(seed)
   split <- initial_split(forested_train, prop = i / n, strata = class)
-  
+
   mtr_set <- metric_set(brier_class, roc_auc)
   set.seed(2823)
   tmp <- split |> analysis()
@@ -37,7 +36,7 @@ compute_metrics_pfn <- function(i, seed) {
     data = tmp,
     num_estimators = 1
   )
-  
+
   icl_pred <-
     try(
       icl_fit |>
@@ -45,7 +44,7 @@ compute_metrics_pfn <- function(i, seed) {
         bind_cols(forested_test),
       silent = TRUE
     )
-  
+
   if (!inherits(icl_pred, "try-error")) {
     res <- mtr_set(icl_pred, class, .pred_Yes) |>
       mutate(samples = i, seed = seed, model = "TabPFN")
@@ -58,7 +57,7 @@ compute_metrics_pfn <- function(i, seed) {
       ) |>
       mutate(samples = i, seed = seed, model = "TabPFN")
   }
-  
+
   if (seed == 1) {
     icl_pred <-
       icl_pred |>
@@ -69,7 +68,7 @@ compute_metrics_pfn <- function(i, seed) {
   } else {
     icl_pred <- NULL
   }
-  
+
   list(stats = res, pred = icl_pred)
 }
 

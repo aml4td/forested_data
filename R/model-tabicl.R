@@ -12,13 +12,12 @@ ctrl <- control_resamples(
   save_workflow = TRUE
 )
 
-# The full run uses a CUDA GPU. TabICL does not support MPS, so prototype runs
-# on a Mac use the CPU.
+# Needs a CUDA GPU; TabICL does not support MPS.
 icl_spec <- tabular_icl(
   mode = "classification",
   num_estimators = tune()
 ) |>
-  set_engine("brulee", device = !!proto_value("cuda", "cpu"))
+  set_engine("brulee", device = "cuda")
 
 tabicl_tune_wflow <- workflow(class ~ ., icl_spec)
 
@@ -27,7 +26,7 @@ forested_tabicl_res <-
   tune_grid(
     resamples = forested_rs,
     control = ctrl,
-    grid = tibble(num_estimators = proto_value(1:25, 1:3)),
+    grid = tibble(num_estimators = 1:25),
     metrics = cls_mtr
   )
 

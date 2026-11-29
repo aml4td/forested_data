@@ -1,16 +1,12 @@
 # Checks that scripts and result files follow CONVENTIONS.md. Run from the repo
-# root with `make check` (or FORESTED_PROTO=true make check for results-proto/).
+# root with `make check`.
 # Exits with status 1 if any errors are found.
 
 # Results kept without a script in R/ (copied from the book; the model is being
 # replaced)
 legacy_results <- c("forested_tabpfn_res")
 
-if (identical(tolower(Sys.getenv("FORESTED_PROTO")), "true")) {
-  results_dir <- "results-proto"
-} else {
-  results_dir <- "results"
-}
+results_dir <- "results"
 
 errors <- character()
 warnings <- character()

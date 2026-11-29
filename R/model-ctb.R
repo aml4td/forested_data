@@ -17,7 +17,7 @@ if (!rlang::is_installed("catboost")) {
   system(inst)
 }
 
-mirai::daemons(proto_value(3, 2))
+mirai::daemons(3)
 
 # ------------------------------------------------------------------------------
 
@@ -114,7 +114,7 @@ ensmbl_stats_extractor <- make_extractor(
 ctb_spec <-
   boost_tree(
     mode = "classification",
-    trees = !!proto_value(2000, 50),
+    trees = 2000,
     mtry = tune(),
     tree_depth = tune(),
     learn_rate = tune(),
@@ -136,7 +136,7 @@ forested_ctb_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = ctb_param,
     control = control_grid(
       extract = ensmbl_stats_extractor,

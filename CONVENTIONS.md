@@ -46,7 +46,7 @@ A new model gets a short, lower-case key that doesn't collide with these. Booste
 source("R/setup.R")
 library(<engine package>)
 
-mirai::daemons(proto_value(8, 2))
+mirai::daemons(8)
 
 # ------------------------------------------------------------------------------
 
@@ -60,7 +60,7 @@ forested_<key>_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     metrics = cls_mtr,
     control = control_grid(save_pred = TRUE, save_workflow = TRUE)
   )
@@ -76,25 +76,13 @@ if (!interactive()) {
 }
 ```
 
-- `R/setup.R` loads tidymodels and spatialsample, the data (`forested_train`, `forested_rs`, ...), `cls_mtr`, `proto_value()`, and `save_results()`.
-- Use `proto_value(full, quick)` for anything that drives run time: grid size, `trees`, `epochs`, number of daemons, custom grids (e.g. `proto_value(grid, head(grid, 3))`).
+- `R/setup.R` loads tidymodels and spatialsample, the data (`forested_train`, `forested_rs`, ...), `cls_mtr`, and `save_results()`.
 - Keep existing seeds when porting. New seeds are random-looking five-digit numbers, not "special" values.
 - R style: braces on every `if`/`else` branch, no assigning the value of an `if`, cli for messages. Run `air format R/`.
-
-## Prototype mode
-
-Full runs take hours. While developing, run with `FORESTED_PROTO=true`, e.g. `make proto`, or for one script:
-
-```sh
-FORESTED_PROTO=true R CMD BATCH --no-save --no-restore R/model-xgb.R
-```
-
-This keeps the first 3 spatial folds and samples ~15% of rows within each fold, stratified by class, with every county present in each analysis set. Results go to `results-proto/` (gitignored), so they can't be committed by mistake. Each script should finish in a few minutes in this mode. Re-run with the full data (`make`) once everything works.
 
 ## Adding a model
 
 1. Pick a key and create `R/model-<key>.R` from the template.
 2. Add the key to the right group in the `Makefile`.
-3. Run it in prototype mode; run `make check`.
-4. Run it in full (`make results/forested_<key>_res.RData`), then commit the script and result together.
-5. If the book compares it with other models, add it to `R/summary.R`.
+3. Run it (`make results/forested_<key>_res.RData`) and `make check`, then commit the script and result together.
+4. If the book compares it with other models, add it to `R/summary.R`.

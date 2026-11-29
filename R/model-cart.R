@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(lorax)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -56,7 +56,7 @@ forested_cart_res <-
   cart_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = cart_param,
     control = control_grid(
       save_pred = TRUE,

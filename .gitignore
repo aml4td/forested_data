@@ -6,7 +6,6 @@
 *.Rout
 Rplots.pdf
 catboost_info/
-results-proto/
 train_dir*
 .uvr*
 plans/*

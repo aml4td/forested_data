@@ -3,7 +3,7 @@ library(important)
 library(embed)
 library(bestNormalize)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -42,7 +42,7 @@ forested_knn_res <-
   knn_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(50, 3),
+    grid = 50,
     param_info = knn_param,
     metrics = cls_mtr,
     control = control_grid(

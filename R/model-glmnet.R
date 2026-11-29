@@ -2,7 +2,7 @@ source("R/setup.R")
 library(embed)
 library(bestNormalize)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # forested_int_form, the interaction terms selected by R/demo-interactions.R
 load(file.path(results_dir, "forested_interactions.RData"))
@@ -51,7 +51,7 @@ forested_glmnet_res <-
   glmn_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(glmn_grid, head(glmn_grid, 3)),
+    grid = glmn_grid,
     control = control_grid(save_pred = TRUE, save_workflow = TRUE),
     metrics = cls_mtr
   )

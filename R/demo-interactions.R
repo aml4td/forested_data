@@ -6,13 +6,13 @@ library(bonsai)
 # on `future.seed`, not on the plan.
 future::plan(
   future::multisession,
-  workers = proto_value(parallel::detectCores(), 2)
+  workers = parallel::detectCores()
 )
 
 # ------------------------------------------------------------------------------
 
 p <- ncol(forested_train) - 2
-hstat_n_max <- proto_value(250, 50)
+hstat_n_max <- 250
 top <- 5
 
 # ------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ bst_fit <-
 set.seed(494)
 hstat_reps <-
   future.apply::future_lapply(
-    1:proto_value(25, 3),
+    1:25,
     FUN = function(x) {
       bst_hstats <-
         hstats(

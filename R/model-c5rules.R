@@ -2,7 +2,7 @@ source("R/setup.R")
 library(rules)
 library(lorax)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ forested_c5rules_res <-
   c5rules_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     control = control_grid(
       save_pred = TRUE,
       save_workflow = TRUE,

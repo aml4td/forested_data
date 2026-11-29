@@ -3,7 +3,7 @@ library(discrim)
 library(important)
 
 # The naive Bayes calculations use a lot of memory, so fewer workers are used.
-mirai::daemons(proto_value(6, 2))
+mirai::daemons(6)
 
 # ------------------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ forested_nb_res <-
   nb_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(nb_grid, head(nb_grid, 3)),
+    grid = nb_grid,
     metrics = cls_mtr,
     control = ctrl_nb
   )

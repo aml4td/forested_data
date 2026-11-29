@@ -2,7 +2,7 @@ source("R/setup.R")
 library(bonsai)
 library(lorax)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ forested_obl_res_set <-
   ) |>
   workflow_map(
     resamples = forested_rs,
-    grid = proto_value(obl_grid, head(obl_grid, 3)),
+    grid = obl_grid,
     control = control_grid(
       save_pred = TRUE,
       save_workflow = TRUE,

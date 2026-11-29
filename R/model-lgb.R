@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(bonsai)
 
-mirai::daemons(proto_value(5, 2))
+mirai::daemons(5)
 
 # ------------------------------------------------------------------------------
 
@@ -39,7 +39,7 @@ ensmbl_stats <- function(x) {
 lgb_spec <-
   boost_tree(
     mode = "classification",
-    trees = !!proto_value(2000, 50),
+    trees = 2000,
     mtry = tune(),
     min_n = tune(),
     learn_rate = tune(),
@@ -68,7 +68,7 @@ forested_lgb_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = lgb_param,
     control = control_grid(
       save_pred = TRUE,

@@ -3,7 +3,7 @@ library(bestNormalize)
 library(embed)
 library(finetune)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ mlp_adam_spec <-
     hidden_units = tune(),
     penalty = tune(),
     learn_rate = tune(),
-    epochs = !!proto_value(25, 5),
+    epochs = 25,
     activation = tune()
   ) |>
   set_engine(
@@ -65,7 +65,7 @@ mlp_adam_2layer_spec <-
     hidden_units = tune(),
     penalty = tune(),
     learn_rate = tune(),
-    epochs = !!proto_value(25, 5),
+    epochs = 25,
     activation = tune()
   ) |>
   set_engine(
@@ -137,7 +137,7 @@ forested_mlp_res_set <-
   mlp_wflow_set |>
   workflow_map(
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     verbose = TRUE,
     metrics = cls_mtr
   )

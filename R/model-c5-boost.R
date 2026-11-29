@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(rules)
 
-mirai::daemons(proto_value(8, 2))
+mirai::daemons(8)
 
 # ------------------------------------------------------------------------------
 
@@ -44,7 +44,7 @@ c5_spec <-
 c5_param <-
   c5_spec |>
   extract_parameter_set_dials() |>
-  update(trees = trees(proto_value(c(5, 1000), c(5, 101))))
+  update(trees = trees(c(5, 1000)))
 
 set.seed(498)
 forested_c5_boost_res <-
@@ -52,7 +52,7 @@ forested_c5_boost_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = c5_param,
     control = control_grid(
       save_pred = TRUE,

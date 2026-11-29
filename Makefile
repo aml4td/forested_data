@@ -1,9 +1,7 @@
 # Model results for the forested classification data.
 #
 #   make                 # build all missing / out-of-date results (serial; hours)
-#   make proto           # same, on trimmed data, into results-proto/ (minutes)
 #   make trees           # one group: linear nonlinear trees ensembles nnet demos
-#   make proto-trees     # one group in prototype mode
 #   make results/forested_xgb_res.RData   # one model
 #   make compare         # combined workflow set (R/summary.R)
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
@@ -23,19 +21,11 @@
 #   built only when missing or via `make data`, never because of timestamps,
 #   since rebuilding needs the census API.
 # * After a cosmetic edit to R/setup.R: make --old-file=R/setup.R
-# * Each run appends start, end, elapsed time, exit status, and mode to
-#   timings.log.
+# * Each run appends start, end, elapsed time, and exit status to timings.log.
 
 R_CMD ?= R CMD BATCH --no-save --no-restore
 
-FORESTED_PROTO ?= false
-export FORESTED_PROTO
-
-ifeq ($(FORESTED_PROTO),true)
-RESULTS := results-proto
-else
 RESULTS := results
-endif
 
 DATA := processed-data/forested_data.RData
 PLOT_SF := processed-data/forested_plot_sf.RData
@@ -70,16 +60,15 @@ COMPARE := $(RESULTS)/forested_all_compare.RData
 define timed_run
 @start=$$(date +%s); \
 start_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
-mode=$$([ "$(FORESTED_PROTO)" = "true" ] && echo proto || echo full); \
-echo ">>> $(1)  [$$mode]  started  $$start_dt"; \
+echo ">>> $(1)  started  $$start_dt"; \
 $(R_CMD) $(1) $(notdir $(1:.R=.Rout)); \
 status=$$?; \
 end=$$(date +%s); \
 end_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
 elapsed=$$((end - start)); \
 hms=$$(printf '%02d:%02d:%02d' $$((elapsed / 3600)) $$((elapsed % 3600 / 60)) $$((elapsed % 60))); \
-echo ">>> $(1)  [$$mode]  finished $$end_dt  elapsed $$hms  exit=$$status"; \
-printf '%s  %s  %s  exit=%d  %-5s  %s\n' "$$start_dt" "$$end_dt" "$$hms" $$status $$mode "$(1)" >> timings.log; \
+echo ">>> $(1)  finished $$end_dt  elapsed $$hms  exit=$$status"; \
+printf '%s  %s  %s  exit=%d  %s\n' "$$start_dt" "$$end_dt" "$$hms" $$status "$(1)" >> timings.log; \
 exit $$status
 endef
 
@@ -88,7 +77,7 @@ endef
 
 GROUPS := linear nonlinear trees ensembles nnet demos
 
-.PHONY: all models proto $(GROUPS) $(addprefix proto-,$(GROUPS)) compare \
+.PHONY: all models $(GROUPS) compare \
   data env check list help
 
 all: models demos compare
@@ -101,12 +90,6 @@ ensembles: $(call model_files,$(ENSEMBLES))
 nnet: $(call model_files,$(NNET))
 demos: $(call demo_files,$(DEMOS))
 compare: $(COMPARE)
-
-proto:
-	$(MAKE) all FORESTED_PROTO=true
-
-$(addprefix proto-,$(GROUPS)):
-	$(MAKE) $(@:proto-%=%) FORESTED_PROTO=true
 
 data:
 	$(call timed_run,R/forested_data.R)
@@ -132,7 +115,7 @@ list:
 	@$(foreach k,$(DEMOS),printf '%-15s R/%-26s %s\n' "$(k)" "demo-$(call script_name,$(k)).R" "$(call demo_file,$(k))";)
 
 help:
-	@sed -n '2,12p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '2,10p' Makefile | sed 's/^# \{0,1\}//'
 
 .NOTPARALLEL:
 .DELETE_ON_ERROR:

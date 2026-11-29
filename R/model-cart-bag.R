@@ -1,13 +1,13 @@
 source("R/setup.R")
 library(baguette)
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
 cart_bag_spec <-
   bag_tree(mode = "classification") |>
-  set_engine("rpart", times = !!proto_value(50, 10))
+  set_engine("rpart", times = 50)
 
 set.seed(285)
 forested_cart_bag_res <-

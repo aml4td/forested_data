@@ -4,7 +4,7 @@ library(bestNormalize)
 library(tabby)
 library(embed)
 
-mirai::daemons(proto_value(10, 2))
+mirai::daemons(10)
 
 # ------------------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ encode_rec <-
 
 # ------------------------------------------------------------------------------
 
-num_layers <- proto_value(6, 2)
+num_layers <- 6
 resnet_list <- vector(mode = "list", length = num_layers)
 names(resnet_list) <- map_chr(
   1:num_layers,
@@ -48,7 +48,7 @@ for (lyr in seq_along(resnet_list)) {
       bottleneck_units = tune(),
       penalty = tune(),
       learn_rate = tune(),
-      epochs = !!proto_value(50L, 5L),
+      epochs = 50L,
       stop_iter = 10,
       rate_schedule = tune(),
       batch_size = tune(),
@@ -73,7 +73,7 @@ for (lyr in seq_along(resnet_list)) {
     rn_wflow,
     param_info = rn_param,
     num_layers = lyr,
-    size = proto_value(25, 3)
+    size = 25
   )
 
   set.seed(2937)

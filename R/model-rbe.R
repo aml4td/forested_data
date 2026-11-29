@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(rbe)
 
-mirai::daemons(proto_value(10, 2))
+mirai::daemons(10)
 
 # ------------------------------------------------------------------------------
 
@@ -77,7 +77,7 @@ forested_rbe_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(rbe_grid, head(rbe_grid, 3)),
+    grid = rbe_grid,
     param_info = rbe_param,
     control = control_grid(
       save_pred = TRUE,

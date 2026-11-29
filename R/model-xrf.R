@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(rules)
 
-mirai::daemons(proto_value(5, 2))
+mirai::daemons(5)
 
 # ------------------------------------------------------------------------------
 
@@ -88,7 +88,7 @@ forested_xrf_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(xrf_grid, head(xrf_grid, 3)),
+    grid = xrf_grid,
     param_info = xrf_param,
     control = control_grid(
       save_pred = TRUE,

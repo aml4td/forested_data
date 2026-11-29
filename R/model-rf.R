@@ -1,6 +1,6 @@
 source("R/setup.R")
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -8,7 +8,7 @@ rngr_spec <-
   rand_forest(
     mode = "classification",
     mtry = tune(),
-    trees = !!proto_value(1000, 50)
+    trees = 1000
   )
 
 rngr_grid <- tibble(mtry = 1:16)
@@ -19,7 +19,7 @@ forested_rf_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(rngr_grid, head(rngr_grid, 3)),
+    grid = rngr_grid,
     control = control_grid(
       save_pred = TRUE,
       save_workflow = TRUE

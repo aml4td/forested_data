@@ -30,7 +30,7 @@ saint_spec <-
     rate_schedule = tune(),
     momentum = tune(),
     batch_size = tune(),
-    epochs = !!proto_value(50L, 5L),
+    epochs = 50L,
     stop_iter = 10L
   ) |>
   set_engine(
@@ -88,7 +88,7 @@ forested_saint_res <-
   saint_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(25, grid_random(saint_param, size = 3)),
+    grid = 25,
     param_info = saint_param,
     metrics = cls_mtr,
     control = ctrl

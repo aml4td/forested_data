@@ -14,7 +14,7 @@ nnet_gd_spec <-
     hidden_units = c(30, 5),
     penalty = 0.15,
     learn_rate = 0.1,
-    epochs = !!proto_value(100, 20),
+    epochs = 100,
     activation = c("relu", "relu")
   ) |>
   set_engine(
@@ -33,7 +33,7 @@ nnet_sgd_nomo_spec <-
     hidden_units = c(30, 5),
     penalty = 0.15,
     learn_rate = 0.1,
-    epochs = !!proto_value(100, 20),
+    epochs = 100,
     activation = c("relu", "relu")
   ) |>
   set_engine(
@@ -51,7 +51,7 @@ nnet_sgd_spec <-
     hidden_units = c(30, 5),
     penalty = 0.15,
     learn_rate = 0.1,
-    epochs = !!proto_value(100, 20),
+    epochs = 100,
     activation = c("relu", "relu")
   ) |>
   set_engine(
@@ -70,7 +70,7 @@ nnet_lbfgs_spec <-
     hidden_units = c(30, 5),
     penalty = 0.15,
     learn_rate = 0.1,
-    epochs = !!proto_value(100, 20),
+    epochs = 100,
     activation = c("relu", "relu")
   ) |>
   set_engine(
@@ -94,7 +94,7 @@ nnet_lbfgs_wflow <- workflow(forested_rec, nnet_lbfgs_spec)
 # set.seed(548)
 set.seed(12)
 seeds <- sample.int(1000, 5)
-seeds <- seeds[seq_len(proto_value(5, 2))]
+seeds <- seeds[seq_len(5)]
 
 res_gd <- res_sgd <- res_lbfgs <- res_sgd_nomo <- NULL
 

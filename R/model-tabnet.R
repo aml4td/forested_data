@@ -24,7 +24,7 @@ tbnt_spec <-
     # num_shared_decoder = NULL,
     penalty = tune(),
     momentum = tune(),
-    epochs = !!proto_value(1000L, 5L),
+    epochs = 1000L,
     batch_size = tune(),
     # virtual_batch_size = NULL,
     learn_rate = tune(),
@@ -32,7 +32,7 @@ tbnt_spec <-
     verbose = TRUE,
     skip_importance = TRUE
   ) |>
-  set_engine("torch", num_workers = !!proto_value(10, 2)) # , device = "mps"
+  set_engine("torch", num_workers = 10) # , device = "mps"
 
 tbnt_param <-
   tbnt_spec |>
@@ -52,7 +52,7 @@ system.time({
     tune_grid(
       tbnt_rec,
       resamples = forested_rs,
-      grid = proto_value(25, 3),
+      grid = 25,
       param_info = tbnt_param,
       control = control_grid(
         save_pred = TRUE,

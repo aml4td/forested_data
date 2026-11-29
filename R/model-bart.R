@@ -1,6 +1,6 @@
 source("R/setup.R")
 
-mirai::daemons(proto_value(parallel::detectCores(), 2))
+mirai::daemons(parallel::detectCores())
 
 # ------------------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ extract_bart <- function(x) {
 bart_spec <-
   parsnip::bart(
     mode = "classification",
-    trees = !!proto_value(100, 20),
+    trees = 100,
     prior_terminal_node_coef = tune(),
     prior_terminal_node_expo = tune(),
     prior_outcome_range = tune()
@@ -33,7 +33,7 @@ bart_spec <-
   set_engine(
     "dbarts",
     keepevery = 10,
-    nskip = !!proto_value(5000L, 200L),
+    nskip = 5000L,
     keeptrees = TRUE
   )
 
@@ -53,7 +53,7 @@ forested_bart_res <-
   tune_grid(
     class ~ .,
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = bart_param,
     control = control_grid(
       save_pred = TRUE,

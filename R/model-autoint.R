@@ -12,7 +12,7 @@ norm_rec <-
 
 autoint_spec <-
   tabular_auto_int(
-    epochs = !!proto_value(50L, 5L),
+    epochs = 50L,
     num_embedding = tune(),
     num_attn_feat = tune(),
     num_attn_heads = tune(),
@@ -80,7 +80,7 @@ forested_autoint_res <-
   autoint_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(25, 3),
+    grid = 25,
     param_info = autoint_param,
     metrics = cls_mtr,
     control = ctrl

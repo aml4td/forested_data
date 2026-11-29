@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(discrim)
 
-mirai::daemons(proto_value(6, 2))
+mirai::daemons(6)
 
 # ------------------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ forested_fda_res <-
   fda_wflow |>
   tune_grid(
     resamples = forested_rs,
-    grid = proto_value(fda_grid, head(fda_grid, 3)),
+    grid = fda_grid,
     param_info = fda_param,
     metrics = cls_mtr,
     control = control_grid(

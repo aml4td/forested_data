@@ -9,13 +9,11 @@ rec <-
   step_orderNorm(all_numeric_predictors())
 
 sizes <- unique(floor(2^seq(2, 12, by = 1 / 2)))
-sizes <- proto_value(sizes, head(sizes, 3))
-reps <- seq_len(proto_value(25, 2))
+reps <- seq_len(25)
 sample_grid <- crossing(sizes = sizes, reps = reps)
 
-# The full run uses a CUDA GPU. TabICL does not support MPS, so prototype runs
-# on a Mac use the CPU.
-device <- proto_value("cuda", "cpu")
+# Needs a CUDA GPU; TabICL does not support MPS.
+device <- "cuda"
 
 # ------------------------------------------------------------------------------
 

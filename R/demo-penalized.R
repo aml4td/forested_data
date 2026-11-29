@@ -313,7 +313,7 @@ glmn_wflow <- workflow(glmn_rec, glmn_spec)
 set.seed(382)
 glmn_boot_coef <- forested_train |>
   select(class, elevation, temp_annual_mean) |>
-  bootstraps(times = proto_value(2000, 50)) |>
+  bootstraps(times = 2000) |>
   mutate(
     fits = purrr::map(splits, ~ fit(glmn_wflow, data = analysis(.x))),
     coef = purrr::map(fits, tidy)
