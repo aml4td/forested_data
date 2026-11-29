@@ -11,7 +11,8 @@
 #
 # * Packages come from the rig project library (.rvenv/lib, see rproj.toml).
 #   The committed .Renviron points R at it, so R CMD BATCH uses it too.
-# * Scripts live in R/ and run from the repo root; .Rout logs land at the root.
+# * Scripts live in R/ and run from the repo root. Each script's .Rout log is
+#   written to results/ (processed-data/ for the data scripts).
 # * A model key maps to R/model-<key with hyphens>.R and
 #   results/forested_<key>_res.RData (or _res_set.RData for the keys in
 #   SET_KEYS). Demos map to R/demo-<key>.R and results/forested_<key>.RData.
@@ -56,21 +57,32 @@ COMPARE := $(RESULTS)/forested_all_compare.RData
 # ------------------------------------------------------------------------------
 # Running a script
 
-# $(1) = the R script; its .Rout log lands at the repo root
+# $(1) = the R script, $(2) = its .Rout log. Only timestamped start/finish
+# lines are printed; R's output goes to the .Rout. Each run is also appended to
+# timings.log.
+STAMP := date "+%Y-%m-%d %H:%M:%S"
+
 define timed_run
 @start=$$(date +%s); \
-start_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
-echo ">>> $(1)  started  $$start_dt"; \
-$(R_CMD) $(1) $(notdir $(1:.R=.Rout)); \
+start_dt=$$($(STAMP)); \
+echo "$$start_dt starting $(notdir $(1))"; \
+$(R_CMD) $(1) $(2); \
 status=$$?; \
-end=$$(date +%s); \
-end_dt=$$(date '+%Y-%m-%d %H:%M:%S'); \
-elapsed=$$((end - start)); \
+end_dt=$$($(STAMP)); \
+elapsed=$$(($$(date +%s) - start)); \
 hms=$$(printf '%02d:%02d:%02d' $$((elapsed / 3600)) $$((elapsed % 3600 / 60)) $$((elapsed % 60))); \
-echo ">>> $(1)  finished $$end_dt  elapsed $$hms  exit=$$status"; \
 printf '%s  %s  %s  exit=%d  %s\n' "$$start_dt" "$$end_dt" "$$hms" $$status "$(1)" >> timings.log; \
-exit $$status
+if [ $$status -ne 0 ]; then \
+  echo "$$end_dt FAILED $(notdir $(1)) after $$hms (see $(2))"; \
+  exit $$status; \
+fi; \
+echo "$$end_dt finished $(notdir $(1)) in $$hms"
 endef
+
+# Logs for result scripts go next to their results; data scripts log to
+# processed-data/
+rout = $(RESULTS)/$(notdir $(1:.R=.Rout))
+data_rout = processed-data/$(notdir $(1:.R=.Rout))
 
 # ------------------------------------------------------------------------------
 # Targets
@@ -92,14 +104,14 @@ demos: $(call demo_files,$(DEMOS))
 compare: $(COMPARE)
 
 data:
-	$(call timed_run,R/forested_data.R)
-	$(call timed_run,R/forested_plot_sf.R)
+	$(call timed_run,R/forested_data.R,$(call data_rout,R/forested_data.R))
+	$(call timed_run,R/forested_plot_sf.R,$(call data_rout,R/forested_plot_sf.R))
 
 $(DATA):
-	$(call timed_run,R/forested_data.R)
+	$(call timed_run,R/forested_data.R,$(call data_rout,R/forested_data.R))
 
 $(PLOT_SF):
-	$(call timed_run,R/forested_plot_sf.R)
+	$(call timed_run,R/forested_plot_sf.R,$(call data_rout,R/forested_plot_sf.R))
 
 # catboost's binary tarball fails R's staged-install path check
 # torch downloads libtorch/lantern into its package directory after install
@@ -123,19 +135,19 @@ help:
 # One rule per model and demo, generated from the key lists
 define model_rule
 $(call model_file,$(1)): R/model-$(call script_name,$(1)).R R/setup.R | $(DATA)
-	$$(call timed_run,$$<)
+	$$(call timed_run,$$<,$$(call rout,$$<))
 endef
 
 define demo_rule
 $(call demo_file,$(1)): R/demo-$(call script_name,$(1)).R R/setup.R | $(DATA)
-	$$(call timed_run,$$<)
+	$$(call timed_run,$$<,$$(call rout,$$<))
 endef
 
 $(foreach k,$(MODEL_KEYS),$(eval $(call model_rule,$(k))))
 $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
 
 $(COMPARE): R/summary.R $(call model_files,$(MODEL_KEYS))
-	$(call timed_run,$<)
+	$(call timed_run,$<,$(call rout,$<))
 
 # The logistic and glmnet scripts load forested_int_form from the interactions
 # demo

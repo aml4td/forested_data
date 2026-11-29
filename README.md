@@ -14,7 +14,7 @@ Model results for the forested classification example in [Applied Machine Learni
 | `R/summary.R` | All results as one workflow set → `results/forested_all_compare.RData` |
 | `R/qc_names.R` | Naming and file-size checks |
 | `processed-data/` | Data used by all scripts |
-| `results/` | Committed results |
+| `results/` | Committed results, plus each script's `.Rout` log |
 | `timings.log` | Run times appended by `make` |
 | `rproj.toml`, `rproj.lock`, `.Renviron`, `.rvenvlib/` | rig project: dependencies, pinned versions, library setup |
 
@@ -43,6 +43,6 @@ make                 # everything missing or out of date, full data (hours)
 make check           # naming and size checks
 ```
 
-Scripts run serially from the repo root, and `.Rout` logs land there.
+Scripts run serially from the repo root. `make` prints a timestamped line when each script starts and finishes, writes the script's `.Rout` log to `results/`, and appends the run time to `timings.log`.
 
 `results/forested_tabpfn_res.RData` was copied from the book and has no script here; the model is being replaced.

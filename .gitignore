@@ -3,7 +3,8 @@
 .RData
 .Renviron.local
 .DS_Store
-*.Rout
+# Logs from manual runs at the root; make writes them to results/
+/*.Rout
 Rplots.pdf
 catboost_info/
 train_dir*
