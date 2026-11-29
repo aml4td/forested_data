@@ -89,4 +89,4 @@ pak::pak("url::https://github.com/catboost/catboost/releases/download/v1.2.10/<m
 - The Makefile calls `.rvenv/bin/R` / `.rvenv/bin/Rscript` (rig's wrappers, which pin R 4.6), since plain `R` is the system default (still 4.5.2).
 - Changing R versions needs a fresh library: `rm -rf .rvenv && make env` (sync alone kept the 4.5 builds).
 - C50 stays on `topepo/C5.0@save-weights` (updated from main).
-- parsnip and brulee still come from GitHub: `Remotes:` in rbe (`parsnip-registration`) and tabby (`brulee-pfn`) override `repository = "cran"` in `rproj.toml`. Removing those `Remotes` lines would let them come from CRAN.
+- parsnip and brulee come from CRAN after the `Remotes:` lines were removed from the rbe and tabby branches.

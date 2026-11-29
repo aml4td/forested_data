@@ -470,9 +470,9 @@ metadata = { RemoteHash = "22865e3801b7e2811ec62a126c7134af52fd894d9b8f0f95ec4fb
 
 [[targets.packages]]
 package = "brulee"
-version = "1.3.0.9000"
-binary = false
-platform = "source"
+version = "1.3.0"
+binary = true
+platform = "aarch64-apple-darwin"
 dependencies = [
     "torch",
     "coro",
@@ -490,10 +490,10 @@ dependencies = [
     "hardhat",
     "generics",
 ]
-sources = ["git+https://github.com/tidymodels/brulee.git#commit=841605ea99ed3cdb25877ad1792487f43791e869"]
-target = "git/github/tidymodels/brulee/841605ea99ed3cdb25877ad1792487f43791e869"
+sources = ["https://p3m.dev/cran/2026-11-26/bin/macosx/sonoma-arm64/contrib/4.6/brulee_1.3.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/brulee_1.3.0-49825ad5.tgz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/brulee", RemoteSha = "841605ea99ed3cdb25877ad1792487f43791e869", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/brulee.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "f93e97b3cf77303ba8b014a0e34a4cae4eea51cd3ec3fa5f61352737378cdd74" }
 
 [[targets.packages]]
 package = "lifecycle"
@@ -1720,10 +1720,10 @@ dependencies = [
     "generics",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/rbe.git#commit=366af34a38fe2ba8ba2572be0ae503ff66f5a60e"]
-target = "git/github/tidymodels/rbe/366af34a38fe2ba8ba2572be0ae503ff66f5a60e"
+sources = ["git+https://github.com/tidymodels/rbe.git#commit=2a57e603d4a360d00f76c3519b3945e4d864a042"]
+target = "git/github/tidymodels/rbe/2a57e603d4a360d00f76c3519b3945e4d864a042"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "366af34a38fe2ba8ba2572be0ae503ff66f5a60e", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "2a57e603d4a360d00f76c3519b3945e4d864a042", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "libcoin"
@@ -1949,9 +1949,9 @@ metadata = { RemoteHash = "9abeb0c31e879118f2d2ada2bfee2338dc7c4acdda25c4795b50a
 
 [[targets.packages]]
 package = "parsnip"
-version = "1.7.0.9000"
-binary = false
-platform = "source"
+version = "1.7.0"
+binary = true
+platform = "aarch64-apple-darwin"
 dependencies = [
     "glue",
     "tidyr",
@@ -1971,10 +1971,10 @@ dependencies = [
     "magrittr",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/parsnip.git#commit=829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"]
-target = "git/github/tidymodels/parsnip/829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/macosx/sonoma-arm64/contrib/4.6/parsnip_1.7.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/parsnip_1.7.0-573b8ffe.tgz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/parsnip", RemoteSha = "829fd784d5f9979edb0bbfa2fcab74a9ded0c54f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/parsnip.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "860a402cc830b1e582b18b416102970cff818e5942803e897d076cd84deae569" }
 
 [[targets.packages]]
 package = "zeallot"
@@ -3031,10 +3031,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=9b87a60b290c5ff5be8d1142e966691bf67d03a6"]
-target = "git/github/tidymodels/tabby/9b87a60b290c5ff5be8d1142e966691bf67d03a6"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
+target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "9b87a60b290c5ff5be8d1142e966691bf67d03a6", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -4956,7 +4956,7 @@ metadata = { RemoteHash = "22865e3801b7e2811ec62a126c7134af52fd894d9b8f0f95ec4fb
 
 [[targets.packages]]
 package = "brulee"
-version = "1.3.0.9000"
+version = "1.3.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -4976,10 +4976,10 @@ dependencies = [
     "hardhat",
     "generics",
 ]
-sources = ["git+https://github.com/tidymodels/brulee.git#commit=841605ea99ed3cdb25877ad1792487f43791e869"]
-target = "git/github/tidymodels/brulee/841605ea99ed3cdb25877ad1792487f43791e869"
+sources = ["https://p3m.dev/cran/2026-11-26/src/contrib/brulee_1.3.0.tar.gz"]
+target = "src/brulee_1.3.0-49825ad5.tar.gz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/brulee", RemoteSha = "841605ea99ed3cdb25877ad1792487f43791e869", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/brulee.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "f93e97b3cf77303ba8b014a0e34a4cae4eea51cd3ec3fa5f61352737378cdd74" }
 
 [[targets.packages]]
 package = "lifecycle"
@@ -6219,10 +6219,10 @@ dependencies = [
     "generics",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/rbe.git#commit=366af34a38fe2ba8ba2572be0ae503ff66f5a60e"]
-target = "git/github/tidymodels/rbe/366af34a38fe2ba8ba2572be0ae503ff66f5a60e"
+sources = ["git+https://github.com/tidymodels/rbe.git#commit=2a57e603d4a360d00f76c3519b3945e4d864a042"]
+target = "git/github/tidymodels/rbe/2a57e603d4a360d00f76c3519b3945e4d864a042"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "366af34a38fe2ba8ba2572be0ae503ff66f5a60e", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "2a57e603d4a360d00f76c3519b3945e4d864a042", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "libcoin"
@@ -6449,7 +6449,7 @@ metadata = { RemoteHash = "9abeb0c31e879118f2d2ada2bfee2338dc7c4acdda25c4795b50a
 
 [[targets.packages]]
 package = "parsnip"
-version = "1.7.0.9000"
+version = "1.7.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -6471,10 +6471,10 @@ dependencies = [
     "magrittr",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/parsnip.git#commit=829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"]
-target = "git/github/tidymodels/parsnip/829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"
+sources = ["https://p3m.dev/cran/2026-11-27/src/contrib/parsnip_1.7.0.tar.gz"]
+target = "src/parsnip_1.7.0-573b8ffe.tar.gz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/parsnip", RemoteSha = "829fd784d5f9979edb0bbfa2fcab74a9ded0c54f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/parsnip.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "860a402cc830b1e582b18b416102970cff818e5942803e897d076cd84deae569" }
 
 [[targets.packages]]
 package = "zeallot"
@@ -7544,10 +7544,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=9b87a60b290c5ff5be8d1142e966691bf67d03a6"]
-target = "git/github/tidymodels/tabby/9b87a60b290c5ff5be8d1142e966691bf67d03a6"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
+target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "9b87a60b290c5ff5be8d1142e966691bf67d03a6", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -8111,22 +8111,6 @@ groups = ["main"]
 metadata = { RemoteHash = "017a481f7584d385241720f568323b8636ddad385e7098ceff5c12ebf879c22f" }
 
 [[targets.packages]]
-package = "safetensors"
-version = "0.3.0"
-binary = false
-platform = "source"
-dependencies = [
-    "R6",
-    "cli",
-    "rlang",
-    "jsonlite",
-]
-sources = ["https://p3m.dev/cran/2026-08-22/src/contrib/safetensors_0.3.0.tar.gz"]
-target = "src/safetensors_0.3.0-9d6efa54.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "a0998aedd19f338d3e75827613915aec574d229123b1af12abb2c6772d6aded9" }
-
-[[targets.packages]]
 package = "purrr"
 version = "1.2.2"
 binary = false
@@ -8142,6 +8126,22 @@ sources = ["https://p3m.dev/cran/2026-04-11/src/contrib/purrr_1.2.2.tar.gz"]
 target = "src/purrr_1.2.2-76caf9ff.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "ac3bc0fc0e789510042522e6c4294336c71447be8f6921b5ef78b9a9fb86617d", RemoteLinkingToHashes = "cli@3.6.6=b2b58d6dd82f5798b335e39c00591686a01fd3e94399ef898e146173e36f18f9" }
+
+[[targets.packages]]
+package = "safetensors"
+version = "0.3.0"
+binary = false
+platform = "source"
+dependencies = [
+    "R6",
+    "cli",
+    "rlang",
+    "jsonlite",
+]
+sources = ["https://p3m.dev/cran/2026-08-22/src/contrib/safetensors_0.3.0.tar.gz"]
+target = "src/safetensors_0.3.0-9d6efa54.tar.gz"
+groups = ["main"]
+metadata = { RemoteHash = "a0998aedd19f338d3e75827613915aec574d229123b1af12abb2c6772d6aded9" }
 
 [[targets.packages]]
 package = "kknn"
@@ -9475,9 +9475,9 @@ metadata = { RemoteHash = "22865e3801b7e2811ec62a126c7134af52fd894d9b8f0f95ec4fb
 
 [[targets.packages]]
 package = "brulee"
-version = "1.3.0.9000"
-binary = false
-platform = "source"
+version = "1.3.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
 dependencies = [
     "torch",
     "coro",
@@ -9495,10 +9495,10 @@ dependencies = [
     "hardhat",
     "generics",
 ]
-sources = ["git+https://github.com/tidymodels/brulee.git#commit=841605ea99ed3cdb25877ad1792487f43791e869"]
-target = "git/github/tidymodels/brulee/841605ea99ed3cdb25877ad1792487f43791e869"
+sources = ["https://p3m.dev/cran/2026-11-26/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/brulee_1.3.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/brulee_1.3.0-49825ad5.tar.gz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/brulee", RemoteSha = "841605ea99ed3cdb25877ad1792487f43791e869", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/brulee.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "f93e97b3cf77303ba8b014a0e34a4cae4eea51cd3ec3fa5f61352737378cdd74" }
 
 [[targets.packages]]
 package = "lifecycle"
@@ -10725,10 +10725,10 @@ dependencies = [
     "generics",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/rbe.git#commit=366af34a38fe2ba8ba2572be0ae503ff66f5a60e"]
-target = "git/github/tidymodels/rbe/366af34a38fe2ba8ba2572be0ae503ff66f5a60e"
+sources = ["git+https://github.com/tidymodels/rbe.git#commit=2a57e603d4a360d00f76c3519b3945e4d864a042"]
+target = "git/github/tidymodels/rbe/2a57e603d4a360d00f76c3519b3945e4d864a042"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "366af34a38fe2ba8ba2572be0ae503ff66f5a60e", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "2a57e603d4a360d00f76c3519b3945e4d864a042", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "libcoin"
@@ -10954,9 +10954,9 @@ metadata = { RemoteHash = "9abeb0c31e879118f2d2ada2bfee2338dc7c4acdda25c4795b50a
 
 [[targets.packages]]
 package = "parsnip"
-version = "1.7.0.9000"
-binary = false
-platform = "source"
+version = "1.7.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
 dependencies = [
     "glue",
     "tidyr",
@@ -10976,10 +10976,10 @@ dependencies = [
     "magrittr",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/parsnip.git#commit=829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"]
-target = "git/github/tidymodels/parsnip/829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/parsnip_1.7.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/parsnip_1.7.0-573b8ffe.tar.gz"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/parsnip", RemoteSha = "829fd784d5f9979edb0bbfa2fcab74a9ded0c54f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/parsnip.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "860a402cc830b1e582b18b416102970cff818e5942803e897d076cd84deae569" }
 
 [[targets.packages]]
 package = "zeallot"
@@ -12036,10 +12036,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=9b87a60b290c5ff5be8d1142e966691bf67d03a6"]
-target = "git/github/tidymodels/tabby/9b87a60b290c5ff5be8d1142e966691bf67d03a6"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
+target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "9b87a60b290c5ff5be8d1142e966691bf67d03a6", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -13960,9 +13960,9 @@ metadata = { RemoteHash = "22865e3801b7e2811ec62a126c7134af52fd894d9b8f0f95ec4fb
 
 [[targets.packages]]
 package = "brulee"
-version = "1.3.0.9000"
-binary = false
-platform = "source"
+version = "1.3.0"
+binary = true
+platform = "x86_64-w64-mingw32"
 dependencies = [
     "torch",
     "coro",
@@ -13980,10 +13980,10 @@ dependencies = [
     "hardhat",
     "generics",
 ]
-sources = ["git+https://github.com/tidymodels/brulee.git#commit=841605ea99ed3cdb25877ad1792487f43791e869"]
-target = "git/github/tidymodels/brulee/841605ea99ed3cdb25877ad1792487f43791e869"
+sources = ["https://p3m.dev/cran/2026-11-26/bin/windows/contrib/4.6/brulee_1.3.0.zip"]
+target = "bin/windows/4.6/brulee_1.3.0-49825ad5.zip"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/brulee", RemoteSha = "841605ea99ed3cdb25877ad1792487f43791e869", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/brulee.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "f93e97b3cf77303ba8b014a0e34a4cae4eea51cd3ec3fa5f61352737378cdd74" }
 
 [[targets.packages]]
 package = "lifecycle"
@@ -15210,10 +15210,10 @@ dependencies = [
     "generics",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/rbe.git#commit=366af34a38fe2ba8ba2572be0ae503ff66f5a60e"]
-target = "git/github/tidymodels/rbe/366af34a38fe2ba8ba2572be0ae503ff66f5a60e"
+sources = ["git+https://github.com/tidymodels/rbe.git#commit=2a57e603d4a360d00f76c3519b3945e4d864a042"]
+target = "git/github/tidymodels/rbe/2a57e603d4a360d00f76c3519b3945e4d864a042"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "366af34a38fe2ba8ba2572be0ae503ff66f5a60e", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "parsnip-registration", RemoteRepo = "tidymodels/rbe", RemoteSha = "2a57e603d4a360d00f76c3519b3945e4d864a042", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/rbe.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "libcoin"
@@ -15439,9 +15439,9 @@ metadata = { RemoteHash = "9abeb0c31e879118f2d2ada2bfee2338dc7c4acdda25c4795b50a
 
 [[targets.packages]]
 package = "parsnip"
-version = "1.7.0.9000"
-binary = false
-platform = "source"
+version = "1.7.0"
+binary = true
+platform = "x86_64-w64-mingw32"
 dependencies = [
     "glue",
     "tidyr",
@@ -15461,10 +15461,10 @@ dependencies = [
     "magrittr",
     "vctrs",
 ]
-sources = ["git+https://github.com/tidymodels/parsnip.git#commit=829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"]
-target = "git/github/tidymodels/parsnip/829fd784d5f9979edb0bbfa2fcab74a9ded0c54f"
+sources = ["https://p3m.dev/cran/2026-11-27/bin/windows/contrib/4.6/parsnip_1.7.0.zip"]
+target = "bin/windows/4.6/parsnip_1.7.0-573b8ffe.zip"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/parsnip", RemoteSha = "829fd784d5f9979edb0bbfa2fcab74a9ded0c54f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/parsnip.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHash = "860a402cc830b1e582b18b416102970cff818e5942803e897d076cd84deae569" }
 
 [[targets.packages]]
 package = "zeallot"
@@ -16521,10 +16521,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=9b87a60b290c5ff5be8d1142e966691bf67d03a6"]
-target = "git/github/tidymodels/tabby/9b87a60b290c5ff5be8d1142e966691bf67d03a6"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
+target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "9b87a60b290c5ff5be8d1142e966691bf67d03a6", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
