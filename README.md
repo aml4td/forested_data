@@ -30,7 +30,7 @@ make env             # rig proj sync, then install libtorch
 
 The committed `.Renviron` points R at that library, so `make`, `R`, `Rscript`, and IDEs started at the repo root all use it (`R --vanilla` doesn't).
 
-- **macOS only:** catboost isn't on CRAN, and the lockfile uses its macOS binary from the GitHub release. Running on Linux needs a different catboost URL.
+- **catboost** isn't on CRAN; `rproj.toml` points at its macOS binary in a `catboost` dependency group, which `make env` installs only on macOS. On Linux (e.g. a GPU machine for the deep learning models), `make env` skips it, so everything except `R/model-ctb.R` runs there.
 - **Census key:** `make data` needs `CENSUS_API_KEY`. Put it in the gitignored `.Renviron.local` (or the shell environment), not in `.Renviron`.
 
 ## Running

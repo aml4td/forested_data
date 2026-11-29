@@ -118,9 +118,14 @@ $(PLOT_SF):
 	$(call timed_run,R/forested_plot_sf.R,$(call data_rout,R/forested_plot_sf.R))
 
 # catboost's binary tarball fails R's staged-install path check
-# torch downloads libtorch/lantern into its package directory after install
+# torch downloads libtorch/lantern into its package directory after install.
+# catboost (macOS binary) is an rproj.toml group installed only on macOS.
+ifeq ($(shell uname -s),Darwin)
+SYNC_GROUPS := --group catboost
+endif
+
 env:
-	R_INSTALL_STAGED=false rig proj sync
+	R_INSTALL_STAGED=false rig proj sync $(SYNC_GROUPS)
 	$(RSCRIPT) -e 'if (!torch::torch_is_installed()) { torch::install_torch() }'
 
 check:

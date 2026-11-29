@@ -42,10 +42,6 @@ name = "butcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
-name = "catboost"
-constraint = "*"
-
-[[targets.direct_dependencies]]
 name = "cli"
 constraint = "*"
 
@@ -259,6 +255,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "xrf"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "catboost"
 constraint = "*"
 
 [[targets.packages]]
@@ -1833,7 +1833,7 @@ platform = "source"
 dependencies = ["jsonlite"]
 sources = ["https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz#sha256=92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790&subdir=catboost"]
 target = "url/92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790"
-groups = ["main"]
+groups = ["catboost"]
 metadata = { RemoteSha = "92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790", RemoteSubdir = "catboost", RemoteType = "url", RemoteUrl = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 
 [[targets.packages]]
@@ -2365,7 +2365,10 @@ platform = "aarch64-apple-darwin"
 dependencies = []
 sources = ["https://p3m.dev/cran/2025-03-28/bin/macosx/sonoma-arm64/contrib/4.6/jsonlite_2.0.0.tgz"]
 target = "bin/macosx/sonoma-arm64/4.6/jsonlite_2.0.0-38c76850.tgz"
-groups = ["main"]
+groups = [
+    "catboost",
+    "main",
+]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
 
 [[targets.packages]]
@@ -4527,10 +4530,6 @@ name = "butcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
-name = "catboost"
-constraint = "*"
-
-[[targets.direct_dependencies]]
 name = "cli"
 constraint = "*"
 
@@ -4744,6 +4743,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "xrf"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "catboost"
 constraint = "*"
 
 [[targets.packages]]
@@ -6332,7 +6335,7 @@ platform = "source"
 dependencies = ["jsonlite"]
 sources = ["https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz#sha256=92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790&subdir=catboost"]
 target = "url/92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790"
-groups = ["main"]
+groups = ["catboost"]
 metadata = { RemoteSha = "92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790", RemoteSubdir = "catboost", RemoteType = "url", RemoteUrl = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 
 [[targets.packages]]
@@ -6871,7 +6874,10 @@ platform = "source"
 dependencies = []
 sources = ["https://p3m.dev/cran/2025-03-28/src/contrib/jsonlite_2.0.0.tar.gz"]
 target = "src/jsonlite_2.0.0-38c76850.tar.gz"
-groups = ["main"]
+groups = [
+    "catboost",
+    "main",
+]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
 
 [[targets.packages]]
@@ -9047,10 +9053,6 @@ name = "butcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
-name = "catboost"
-constraint = "*"
-
-[[targets.direct_dependencies]]
 name = "cli"
 constraint = "*"
 
@@ -9264,6 +9266,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "xrf"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "catboost"
 constraint = "*"
 
 [[targets.packages]]
@@ -10838,7 +10844,7 @@ platform = "source"
 dependencies = ["jsonlite"]
 sources = ["https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz#sha256=92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790&subdir=catboost"]
 target = "url/92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790"
-groups = ["main"]
+groups = ["catboost"]
 metadata = { RemoteSha = "92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790", RemoteSubdir = "catboost", RemoteType = "url", RemoteUrl = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 
 [[targets.packages]]
@@ -11370,7 +11376,10 @@ platform = "x86_64-unknown-linux-gnu"
 dependencies = []
 sources = ["https://p3m.dev/cran/2025-03-28/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/jsonlite_2.0.0.tar.gz"]
 target = "bin/linux/manylinux_2_28-x86_64/4.6/jsonlite_2.0.0-38c76850.tar.gz"
-groups = ["main"]
+groups = [
+    "catboost",
+    "main",
+]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
 
 [[targets.packages]]
@@ -13532,10 +13541,6 @@ name = "butcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
-name = "catboost"
-constraint = "*"
-
-[[targets.direct_dependencies]]
 name = "cli"
 constraint = "*"
 
@@ -13749,6 +13754,10 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "xrf"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "catboost"
 constraint = "*"
 
 [[targets.packages]]
@@ -15323,7 +15332,7 @@ platform = "source"
 dependencies = ["jsonlite"]
 sources = ["https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz#sha256=92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790&subdir=catboost"]
 target = "url/92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790"
-groups = ["main"]
+groups = ["catboost"]
 metadata = { RemoteSha = "92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790", RemoteSubdir = "catboost", RemoteType = "url", RemoteUrl = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 
 [[targets.packages]]
@@ -15855,7 +15864,10 @@ platform = "x86_64-w64-mingw32"
 dependencies = []
 sources = ["https://p3m.dev/cran/2025-03-28/bin/windows/contrib/4.6/jsonlite_2.0.0.zip"]
 target = "bin/windows/4.6/jsonlite_2.0.0-38c76850.zip"
-groups = ["main"]
+groups = [
+    "catboost",
+    "main",
+]
 metadata = { RemoteHash = "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d" }
 
 [[targets.packages]]

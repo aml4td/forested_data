@@ -62,11 +62,15 @@ lightgbm = "*"
 partykit = "*"
 reticulate = "*"
 pak = "*"
-catboost = { url = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 rbe = { git = "https://github.com/tidymodels/rbe.git", rev = "parsnip-registration", ref = "tidymodels/rbe@parsnip-registration" }
 tabby = { git = "https://github.com/tidymodels/tabby.git", rev = "brulee-pfn", ref = "tidymodels/tabby@brulee-pfn" }
 lme4 = "*"
 splines2 = "*"
+
+# Not on CRAN, and the URL is the macOS binary, so it's a group that `make env`
+# installs only on macOS. Only R/model-ctb.R needs it.
+[dependency-groups.catboost]
+catboost = { url = "https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz" }
 
 [tool.rig]
 r-versions = ["4.6"]
