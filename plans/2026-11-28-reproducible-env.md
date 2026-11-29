@@ -51,8 +51,16 @@ pak::pak("url::https://github.com/catboost/catboost/releases/download/v1.2.10/<m
 ## Open questions
 
 - Where does `rbe` come from (repo and commit)?
+
+> use remote `tidymodels/rbe@parsnip-methods` for now
+
 - Should tabby, lorax, and brulee be pinned to pushed GitHub commits, or released versions once available?
+
+> they are all on CRAN but serve tabby using `tidymodels/tabby@brulee-pfn`
+
 - Is the environment needed on Linux too (e.g. a CI check)? If so, catboost needs a per-platform URL.
+
+> no, we'll assume macos but make a note of that. 
 
 ## Steps (when approved)
 

@@ -45,7 +45,7 @@ NONLINEAR := nb fda knn
 TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe xrf
 NNET      := mlp resnet autoint saint tabicl tabnet
-DEMOS     := interactions split_examples loss_examples penalized c5_weights
+DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid
 
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
 
