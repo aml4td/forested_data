@@ -2,9 +2,8 @@
 # root with `make check`.
 # Exits with status 1 if any errors are found.
 
-# Results kept without a script in R/ (copied from the book; the model is being
-# replaced)
-legacy_results <- c("forested_tabpfn_res")
+# Results kept without a script in R/
+legacy_results <- character()
 
 results_dir <- "results"
 
