@@ -7,9 +7,12 @@
 #   make results/forested_xgb_res.RData   # one model
 #   make compare         # combined workflow set (R/summary.R)
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
+#   make env             # install packages from rproj.lock (rig proj sync)
 #   make check           # naming / size checks (R/qc_names.R)
 #   make list            # show keys, scripts, and result files
 #
+# * Packages come from the rig project library (.rvenv/lib, see rproj.toml).
+#   The committed .Renviron points R at it, so R CMD BATCH uses it too.
 # * Scripts live in R/ and run from the repo root; .Rout logs land at the root.
 # * A model key maps to R/model-<key with hyphens>.R and
 #   results/forested_<key>_res.RData (or _res_set.RData for the keys in
@@ -86,7 +89,7 @@ endef
 GROUPS := linear nonlinear trees ensembles nnet demos
 
 .PHONY: all models proto $(GROUPS) $(addprefix proto-,$(GROUPS)) compare \
-  data check list help
+  data env check list help
 
 all: models demos compare
 models: $(call model_files,$(MODEL_KEYS))
@@ -115,6 +118,12 @@ $(DATA):
 $(PLOT_SF):
 	$(call timed_run,R/forested_plot_sf.R)
 
+# catboost's binary tarball fails R's staged-install path check
+# torch downloads libtorch/lantern into its package directory after install
+env:
+	R_INSTALL_STAGED=false rig proj sync
+	Rscript -e 'if (!torch::torch_is_installed()) { torch::install_torch() }'
+
 check:
 	Rscript R/qc_names.R
 
@@ -123,7 +132,7 @@ list:
 	@$(foreach k,$(DEMOS),printf '%-15s R/%-26s %s\n' "$(k)" "demo-$(call script_name,$(k)).R" "$(call demo_file,$(k))";)
 
 help:
-	@sed -n '2,11p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '2,12p' Makefile | sed 's/^# \{0,1\}//'
 
 .NOTPARALLEL:
 .DELETE_ON_ERROR:

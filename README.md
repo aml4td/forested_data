@@ -16,8 +16,22 @@ Model results for the forested classification example in [Applied Machine Learni
 | `processed-data/` | Data used by all scripts |
 | `results/` | Committed results |
 | `timings.log` | Run times appended by `make` |
+| `rproj.toml`, `rproj.lock`, `.Renviron`, `.rvenvlib/` | rig project: dependencies, pinned versions, library setup |
 
 Naming rules, the script template, and how to add a model are in [CONVENTIONS.md](CONVENTIONS.md).
+
+## Environment
+
+R and packages are managed with [rig](https://github.com/r-lib/rig) (0.11.1 or later) as a project: `rproj.toml` lists the dependencies and `rproj.lock` pins every version, including the GitHub branches (by commit) and catboost (by URL). Set up the project library in `.rvenv/` with:
+
+```sh
+make env             # rig proj sync, then install libtorch
+```
+
+The committed `.Renviron` points R at that library, so `make`, `R`, `Rscript`, and IDEs started at the repo root all use it (`R --vanilla` doesn't).
+
+- **macOS only:** catboost isn't on CRAN, and the lockfile uses its macOS binary from the GitHub release. Running on Linux needs a different catboost URL.
+- **Census key:** `make data` needs `CENSUS_API_KEY`. Put it in the gitignored `.Renviron.local` (or the shell environment), not in `.Renviron`.
 
 ## Running
 

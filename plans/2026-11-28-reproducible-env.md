@@ -48,19 +48,23 @@ pak::pak("url::https://github.com/catboost/catboost/releases/download/v1.2.10/<m
 5. **torch:** the R `torch` package downloads libtorch/lantern on first use. Record versions in the `.Rout` (`torch::torch_is_installed()`, `torch:::lantern_version`) and set `TORCH_VERSION` if needed.
 6. **Session info:** every script ends with `sessioninfo::session_info()` (R and Python), so each `.Rout` documents exactly what produced a result.
 
-## Open questions
+## Decisions
 
-- Where does `rbe` come from (repo and commit)?
+- **rig for both R and packages** (`rig proj`), not renv. Needs rig >= 0.11.1; this machine has 0.7.1.
+- **macOS only.** The catboost URL is the macOS binary; Linux would need another URL per platform. Note this in the README.
+- **rbe:** `tidymodels/rbe@parsnip-registration` (no `parsnip-methods` branch exists; the lock pins the commit).
+- **tabby:** `tidymodels/tabby@brulee-pfn`.
+- **lorax:** CRAN. **brulee:** GitHub `main`, pulled in by tabby's `Remotes`.
+- **rules, bonsai:** CRAN. **C50:** `topepo/C5.0@save-weights`; CRAN C50 1.0.1 has no `trace_rows`/`weight_trace`, which `R/demo-c5-weights.R` needs.
+- **tdl:** dropped; ResNet uses tabby.
 
-> use remote `tidymodels/rbe@parsnip-methods` for now
+## Things to test once rig is upgraded
 
-- Should tabby, lorax, and brulee be pinned to pushed GitHub commits, or released versions once available?
-
-> they are all on CRAN but serve tabby using `tidymodels/tabby@brulee-pfn`
-
-- Is the environment needed on Linux too (e.g. a CI check)? If so, catboost needs a per-platform URL.
-
-> no, we'll assume macos but make a note of that. 
+1. **catboost:** rig documents `url::` for *source* archives. The release asset `catboost-R-darwin-universal2-1.2.10.tgz` is a binary. If `rig proj add url::...` rejects it, keep catboost out of `rproj.toml` and install it into `.rvenv/lib` with a `make env` step (`pak::pak("url::...")` with the project library first in `.libPaths()`).
+2. **`R CMD BATCH`:** rig writes an `R_LIBS_USER` block into the project `.Renviron`, which `R CMD BATCH --no-save --no-restore` reads (only `--vanilla` skips it). Set `R_CMD ?= .rvenv/bin/R CMD BATCH --no-save --no-restore` so the pinned R version is used, and confirm the `.Rout` logs are unchanged.
+3. **`.Renviron`:** it already holds `CENSUS_API_KEY` and is gitignored. Check that rig adds its block without touching the key.
+4. **Dependencies:** `rig proj` reads only `rproj.toml`; it doesn't scan scripts. Build the list from `renv::dependencies("R")`, then `rig proj add` each.
+5. **Snapshot:** `[tool.rig] exclude-newer = "<date>"` so CRAN versions are fixed by date; GitHub packages are pinned by commit in `rproj.lock`.
 
 ## Steps (when approved)
 
@@ -69,3 +73,12 @@ pak::pak("url::https://github.com/catboost/catboost/releases/download/v1.2.10/<m
 3. Add `py_require()` pins and session-info output.
 4. Verify: on a clean clone, `renv::restore()` then `FORESTED_PROTO=true make all` succeeds.
 5. Optional: the `rig proj` experiment from the recommendation.
+
+## Outcome (2026-11-28)
+
+- `rig proj init`, then `rig proj add` for the CRAN packages, `tidymodels/rbe@parsnip-registration`, `tidymodels/tabby@brulee-pfn`, and `url::` for the catboost binary. The lock uses the P3M snapshot of 2026-11-25.
+- catboost's binary tarball installs only with `R_INSTALL_STAGED=false` ("some hard-coded temporary paths could not be fixed" otherwise), so `make env` runs `R_INSTALL_STAGED=false rig proj sync`.
+- lme4 and splines2 (suggested packages used by recipes/embed steps) had to be added by hand; the first prototype run found them.
+- torch needs libtorch after install, so `make env` also runs `torch::install_torch()` if needed.
+- `R CMD BATCH` picks up the project library from the committed `.Renviron`; the Makefile is otherwise unchanged.
+- The census key moved from `.Renviron` (now committed, managed by rig) to the gitignored `.Renviron.local`, which `R/forested_data.R` reads.

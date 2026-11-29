@@ -16,10 +16,16 @@ options(
   future.rng.onMisuse = "ignore"
 )
 
-# tidycensus reads the key from CENSUS_API_KEY (set it in the gitignored
-# .Renviron at the repo root)
+# tidycensus reads the key from CENSUS_API_KEY. The repo's .Renviron is
+# committed (rig manages it), so the key goes in the gitignored
+# .Renviron.local or the shell environment.
+if (file.exists(".Renviron.local")) {
+  readRenviron(".Renviron.local")
+}
 if (!nzchar(Sys.getenv("CENSUS_API_KEY"))) {
-  cli::cli_abort("Set {.envvar CENSUS_API_KEY} in {.file .Renviron} first.")
+  cli::cli_abort(
+    "Set {.envvar CENSUS_API_KEY} in {.file .Renviron.local} or the shell first."
+  )
 }
 
 # ------------------------------------------------------------------------------
