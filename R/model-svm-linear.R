@@ -30,7 +30,7 @@ forested_svm_linear_set <-
       "encoded + interactions" = forested_int_rec,
       "encoded + transformations + splines" = forested_spline_rec
     ),
-    model = list(`SVM (linear)` = svm_spec)
+    model = list(`SVM (Linear)` = svm_spec)
   )
 
 forested_svm_linear_res_set <-

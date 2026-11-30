@@ -50,7 +50,7 @@ combos <-
 combos$label <- forested_linear_results$wflow_id
 
 # ------------------------------------------------------------------------------
-# GDetermine current best
+# Determine current best
 
 ranked_models <-
   rank_results(
@@ -163,8 +163,8 @@ splitup <- strsplit(alt_model, split = "_")
 model_only <- map_chr(splitup, ~ .x[2])
 
 contrast_summary$model_only <- model_only
-contrast_summary$label <- paste(model_only, preproc)
 contrast_summary$preproc <- preproc_label(alt_model)
+contrast_summary$label <- paste(model_only, contrast_summary$preproc)
 
 # Same for best model
 best_model_only <- strsplit(best_id, split = "_")[[1]][2]
