@@ -38,7 +38,7 @@ PLOT_SF := processed-data/forested_plot_sf.RData
 # ------------------------------------------------------------------------------
 # Keys
 
-LINEAR    := logistic glmnet
+LINEAR    := logistic glmnet pls
 NONLINEAR := nb fda knn
 TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe xrf
@@ -48,7 +48,7 @@ DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
 
 # Keys whose script saves a workflow set (forested_<key>_res_set)
-SET_KEYS := logistic obl mlp resnet
+SET_KEYS := logistic obl mlp resnet pls
 
 script_name = $(subst _,-,$(1))
 model_file = $(RESULTS)/forested_$(1)_$(if $(filter $(1),$(SET_KEYS)),res_set,res).RData
@@ -158,6 +158,5 @@ $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
 $(COMPARE): R/summary.R $(call model_files,$(MODEL_KEYS))
 	$(call timed_run,$<,$(call rout,$<))
 
-# The logistic and glmnet scripts load forested_int_form from the interactions
-# demo
-$(call model_file,logistic) $(call model_file,glmnet): $(call demo_file,interactions)
+# These scripts load forested_int_form from the interactions demo
+$(call model_file,logistic) $(call model_file,glmnet) $(call model_file,pls): $(call demo_file,interactions)
