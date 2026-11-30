@@ -23,6 +23,22 @@ Naming rules, the script template, and how to add a model are in [CONVENTIONS.md
 
 ## Environment
 
+### Installing rig
+
+Install rig 0.11.1 or later following [rig's install instructions](https://rig.r-lib.org/install.html) ([macOS](https://rig.r-lib.org/install.html#macos), [Linux](https://rig.r-lib.org/install.html#linux)). On macOS with Homebrew, that's `brew install r-rig`. Then install the R version in `rproj.toml` (currently 4.6), e.g. `rig add 4.6.2`.
+
+If `rig --version` shows an older version, there's probably a second copy earlier on your `PATH`; check with `which -a rig`, remove the old one, and open a new terminal.
+
+To uninstall rig:
+
+- **Homebrew:** `brew uninstall r-rig`.
+- **Install script** (`install.sh`): `rig self uninstall --force` ([docs](https://rig.r-lib.org/reference/self.html#rig-self-uninstall)).
+- **Older macOS installer (`.pkg`):** `sudo rm /usr/local/bin/rig` and `sudo pkgutil --forget com.gaborcsardi.rig`.
+
+Uninstalling rig doesn't remove the R versions it installed (`rig rm <version>`) or its cache (`rig cache clean`).
+
+### Project library
+
 R and packages are managed with [rig](https://github.com/r-lib/rig) (0.11.1 or later) as a project: `rproj.toml` lists the dependencies and `rproj.lock` pins every version, including the GitHub branches (by commit). Set up the project library in `.rvenv/` with:
 
 ```sh
@@ -33,6 +49,36 @@ The committed `.Renviron` points R at that library, so `make`, `R`, `Rscript`, a
 
 - **catboost** isn't on CRAN. `make env` installs its macOS binary from the GitHub release (pinned by URL and SHA-256 in the `Makefile`) with `R CMD INSTALL --no-staged-install`, since the binary fails R's staged-install check and rig can't pass that option. On Linux (e.g. a GPU machine for the deep learning models) it's skipped, so everything except `R/model-ctb.R` runs there.
 - **Census key:** `make data` needs `CENSUS_API_KEY` which can be obtained at https://api.census.gov/data/key_signup.html. Put it in the gitignored `.Renviron.local` (or the shell environment), not in `.Renviron`.
+
+### Adding packages
+
+rig reads dependencies only from `rproj.toml`; it doesn't scan the scripts. Add a package with `rig proj add`, which updates `rproj.toml` and `rproj.lock` and installs it:
+
+```sh
+rig proj add kernlab                          # CRAN (or Bioconductor)
+rig proj add tidymodels/tabby@brulee-pfn      # GitHub branch, tag, or commit
+rig proj remove kernlab
+```
+
+- Add packages that are only suggested by others but needed at run time (e.g. `lme4` and `splines2` for some recipe steps); rig won't pick them up.
+- A GitHub package's `Remotes:` field wins over a CRAN version in `rproj.toml`, so check `rproj.lock` for unexpected `git+` sources.
+- While `make` is running, use `rig proj add --no-sync` to update the lock file without touching the library the run is using, then `make env` afterwards.
+
+Commit `rproj.toml` and `rproj.lock` together.
+
+### Updating the lock file
+
+`rproj.lock` keeps every version it has pinned until asked to change. GitHub branches are pinned to the commit they were at when added, so new commits on the branch aren't picked up automatically.
+
+```sh
+rig proj lock -P tabby -P rbe   # re-resolve some packages (new branch commits, newer CRAN versions)
+rig proj lock --upgrade         # re-resolve everything
+make env                        # install what changed
+```
+
+Results made before an update used the old versions; rerun the affected models if that matters.
+
+To change the R version, edit `R = ">= ..."` and `r-versions` in `rproj.toml`, install that R with `rig add`, then run `rig proj lock`, `rm -rf .rvenv`, and `make env` (a sync alone keeps packages built for the old R).
 
 ## Running
 
