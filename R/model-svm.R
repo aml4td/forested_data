@@ -1,4 +1,5 @@
 source("R/setup.R")
+library(embed)
 library(bestNormalize)
 
 mirai::daemons(parallel::detectCores())
@@ -92,38 +93,7 @@ forested_svm_poly_bo_res <-
     control = ctrl_bo
   )
 
-svm_path <-
-  bind_rows(
-    forested_svm_poly_bo_res |>
-      collect_metrics() |>
-      filter(.metric == "brier_class") |>
-      mutate(Kernel = "Polynomial"),
-    forested_svm_rbf_bo_res |>
-      collect_metrics() |>
-      filter(.metric == "brier_class") |>
-      mutate(Kernel = "RBF")
-  ) |>
-  mutate(
-    lower = mean - qnorm(0.95) * std_err,
-    upper = mean + qnorm(0.95) * std_err
-  )
-
-best_svm <-
-  svm_path |>
-  slice_min(mean, n = 1, by = Kernel) |>
-  mutate(
-    mean = round(mean, 3),
-    cost = signif(log2(cost), 3),
-    scale_factor = signif(log10(scale_factor), 3),
-    rbf_sigma = signif(log10(rbf_sigma), 3)
-  )
-
-opt_deg <-
-  case_when(
-    best_svm$degree[best_svm$Kernel == "Polynomial"] == 3 ~ "cubic",
-    best_svm$degree[best_svm$Kernel == "Polynomial"] == 2 ~ "quadractic",
-    TRUE ~ "linear"
-  )
+# ------------------------------------------------------------------------------
 
 forested_svm_rbf_bo_res <- butcher::butcher(forested_svm_rbf_bo_res)
 forested_svm_poly_bo_res <- butcher::butcher(forested_svm_poly_bo_res)

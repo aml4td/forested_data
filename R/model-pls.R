@@ -1,8 +1,13 @@
 source("R/setup.R")
 library(plsmod)
+library(embed)
 library(bestNormalize)
 
 mirai::daemons(parallel::detectCores())
+
+# ------------------------------------------------------------------------------
+
+load("results/forested_interactions.RData")
 
 # ------------------------------------------------------------------------------
 
@@ -69,6 +74,11 @@ forested_pls_res_set <-
     verbose = FALSE
   )
 
+# ------------------------------------------------------------------------------
+
+for (i in seq_along(forested_pls_res_set$result)) {
+  forested_pls_res_set$result[[i]] <- butcher::butcher(forested_pls_res_set$result[[i]])
+}
 
 save_results("forested_pls_res_set")
 
