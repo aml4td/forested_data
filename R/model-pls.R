@@ -22,17 +22,17 @@ transformed_rec <-
   step_dummy(county) |>
   step_zv(all_predictors())
 
-forest_rec <-
+forested_rec <-
   recipe(class ~ ., data = forested_train) |>
   step_orderNorm(all_numeric_predictors()) |>
   step_lencode_mixed(county, outcome = "class")
 
-forest_int_rec <-
-  forest_rec |>
+forested_int_rec <-
+  forested_rec |>
   step_interact(!!forested_int_form)
 
-forest_spline_rec <-
-  forest_int_rec |>
+forested_spline_rec <-
+  forested_int_rec |>
   step_spline_natural(
     all_numeric_predictors(),
     -county,
@@ -55,7 +55,7 @@ pls_set <-
   workflow_set(
     preproc = list(
       simple = bare_rec,
-      "encoded + transformations + splines" = forest_spline_rec
+      "encoded + transformations + splines" = forested_spline_rec
     ),
     models = list(pls = pls_spec)
   )
@@ -77,7 +77,9 @@ forested_pls_res_set <-
 # ------------------------------------------------------------------------------
 
 for (i in seq_along(forested_pls_res_set$result)) {
-  forested_pls_res_set$result[[i]] <- butcher::butcher(forested_pls_res_set$result[[i]])
+  forested_pls_res_set$result[[
+    i
+  ]] <- butcher::butcher(forested_pls_res_set$result[[i]])
 }
 
 save_results("forested_pls_res_set")
