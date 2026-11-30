@@ -158,5 +158,6 @@ $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
 $(COMPARE): R/summary.R $(call model_files,$(MODEL_KEYS))
 	$(call timed_run,$<,$(call rout,$<))
 
-# These scripts load forested_int_form from the interactions demo
-$(call model_file,logistic) $(call model_file,glmnet) $(call model_file,pls): $(call demo_file,interactions)
+# These scripts source R/recipes-linear.R, which loads forested_int_form from
+# the interactions demo
+$(call model_file,logistic) $(call model_file,glmnet) $(call model_file,pls): R/recipes-linear.R $(call demo_file,interactions)

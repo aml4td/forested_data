@@ -9,6 +9,7 @@ Model results for the forested classification example in [Applied Machine Learni
 | `R/forested_data.R` | Data split and spatial resamples → `processed-data/forested_data.RData` (needs `CENSUS_API_KEY`) |
 | `R/forested_plot_sf.R` | Small spatial example for plots → `processed-data/forested_plot_sf.RData` |
 | `R/setup.R` | Sourced by every script: packages, data, metrics, `save_results()` |
+| `R/recipes-linear.R` | Recipes shared by the logistic, glmnet, and PLS scripts |
 | `R/model-<key>.R` | One model each → `results/forested_<key>_res.RData` (or `_res_set`) |
 | `R/demo-<key>.R` | Non-model outputs used in the book → `results/forested_<key>.RData` |
 | `R/summary.R` | All results as one workflow set → `results/forested_all_compare.RData` |

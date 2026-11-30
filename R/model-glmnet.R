@@ -1,36 +1,13 @@
 source("R/setup.R")
-library(embed)
-library(bestNormalize)
 
 mirai::daemons(parallel::detectCores())
 
-# forested_int_form, the interaction terms selected by R/demo-interactions.R
-load(file.path(results_dir, "forested_interactions.RData"))
+# bare_rec, transformed_rec, forested_rec, forested_int_rec, and
+# forested_spline_rec
+source("R/recipes-linear.R")
 
 # ------------------------------------------------------------------------------
 # The "encoded + transformations + splines" preprocessor from R/model-logistic.R
-
-forested_rec <-
-  recipe(class ~ ., data = forested_train) |>
-  step_orderNorm(all_numeric_predictors()) |>
-  step_lencode_mixed(county, outcome = "class")
-
-forested_int_rec <-
-  forested_rec |>
-  step_interact(!!forested_int_form)
-
-forested_spline_rec <-
-  forested_int_rec |>
-  step_spline_natural(
-    all_numeric_predictors(),
-    -county,
-    -eastness,
-    -northness,
-    -year,
-    -contains("_x_"),
-    deg_free = 10
-  ) |>
-  step_lincomb(all_predictors())
 
 best_mle_wflow <- workflow(forested_spline_rec, logistic_reg())
 
