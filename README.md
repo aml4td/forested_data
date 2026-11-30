@@ -12,7 +12,6 @@ Model results for the forested classification example in [Applied Machine Learni
 | `R/recipes-linear.R` | Recipes shared by the logistic, glmnet, and PLS scripts |
 | `R/model-<key>.R` | One model each → `results/forested_<key>_res.RData` (or `_res_set`) |
 | `R/demo-<key>.R` | Non-model outputs used in the book → `results/forested_<key>.RData` |
-| `R/summary.R` | All results as one workflow set → `results/forested_all_compare.RData` |
 | `R/qc_names.R` | Naming and file-size checks |
 | `processed-data/` | Data used by all scripts |
 | `results/` | Committed results, plus each script's `.Rout` log |

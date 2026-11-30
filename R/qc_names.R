@@ -74,7 +74,7 @@ for (script in model_scripts) {
 # .Rout logs sit next to the results and aren't checked
 result_files <- list.files(results_dir, full.names = TRUE)
 result_files <- result_files[!grepl("\\.Rout$", result_files)]
-known_stems <- c(script_stems, legacy_results, "forested_all_compare")
+known_stems <- c(script_stems, legacy_results)
 
 for (file in result_files) {
   stem <- sub("\\.RData$", "", basename(file))

@@ -3,7 +3,6 @@
 #   make                 # build all missing / out-of-date results (serial; hours)
 #   make trees           # one group: linear nonlinear trees ensembles nnet demos
 #   make results/forested_xgb_res.RData   # one model
-#   make compare         # combined workflow set (R/summary.R)
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
 #   make env             # install packages from rproj.lock (rig proj sync)
 #   make check           # naming / size checks (R/qc_names.R)
@@ -56,7 +55,6 @@ demo_file = $(RESULTS)/forested_$(1).RData
 model_files = $(foreach k,$(1),$(call model_file,$(k)))
 demo_files = $(foreach k,$(1),$(call demo_file,$(k)))
 
-COMPARE := $(RESULTS)/forested_all_compare.RData
 
 # ------------------------------------------------------------------------------
 # Running a script
@@ -93,10 +91,10 @@ data_rout = processed-data/$(notdir $(1:.R=.Rout))
 
 GROUPS := linear nonlinear trees ensembles nnet demos
 
-.PHONY: all models $(GROUPS) compare \
+.PHONY: all models $(GROUPS) \
   data env check list help
 
-all: models demos compare
+all: models demos
 models: $(call model_files,$(MODEL_KEYS))
 
 linear: $(call model_files,$(LINEAR))
@@ -105,7 +103,6 @@ trees: $(call model_files,$(TREES))
 ensembles: $(call model_files,$(ENSEMBLES))
 nnet: $(call model_files,$(NNET))
 demos: $(call demo_files,$(DEMOS))
-compare: $(COMPARE)
 
 data:
 	$(call timed_run,R/forested_data.R,$(call data_rout,R/forested_data.R))
@@ -165,9 +162,6 @@ endef
 
 $(foreach k,$(MODEL_KEYS),$(eval $(call model_rule,$(k))))
 $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
-
-$(COMPARE): R/summary.R $(call model_files,$(MODEL_KEYS))
-	$(call timed_run,$<,$(call rout,$<))
 
 # These scripts source R/recipes-linear.R, which loads forested_int_form from
 # the interactions demo

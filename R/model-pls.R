@@ -41,12 +41,6 @@ forested_pls_res_set <-
 
 # ------------------------------------------------------------------------------
 
-for (i in seq_along(forested_pls_res_set$result)) {
-  forested_pls_res_set$result[[
-    i
-  ]] <- butcher::butcher(forested_pls_res_set$result[[i]])
-}
-
 save_results("forested_pls_res_set")
 
 # ------------------------------------------------------------------------------

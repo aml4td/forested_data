@@ -12,7 +12,6 @@ These rules keep scripts, result files, and object names consistent so the book 
 | Model result file | `results/<object name>.RData` | `results/forested_c5_boost_res.RData` |
 | Demo script | `R/demo-<key>.R` | `R/demo-interactions.R` |
 | Demo result file | `results/forested_<key>.RData` | `results/forested_interactions.RData` |
-| Comparison file | `results/forested_<group>_compare.RData` from `R/summary.R` | `results/forested_all_compare.RData` |
 | Data | `processed-data/forested_*.RData` from `R/forested_data.R`, `R/forested_plot_sf.R` | |
 
 - The key in the script name, with hyphens turned into underscores, is the key in the object and file names.
@@ -85,4 +84,3 @@ if (!interactive()) {
 1. Pick a key and create `R/model-<key>.R` from the template.
 2. Add the key to the right group in the `Makefile`.
 3. Run it (`make results/forested_<key>_res.RData`) and `make check`, then commit the script and result together.
-4. If the book compares it with other models, add it to `R/summary.R`.

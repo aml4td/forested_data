@@ -1,6 +1,6 @@
 ---
 name: forested-conventions
-description: Rules for adding or changing model and demo scripts in the forested_data repo (naming, Makefile, checks). Use when creating or editing R/model-*.R, R/demo-*.R, R/setup.R, R/summary.R, the Makefile, or anything in results/.
+description: Rules for adding or changing model and demo scripts in the forested_data repo (naming, Makefile, checks). Use when creating or editing R/model-*.R, R/demo-*.R, R/setup.R, the Makefile, or anything in results/.
 ---
 
 # Forested results conventions
@@ -15,8 +15,7 @@ The full rules are in `CONVENTIONS.md` at the repo root. Read it before writing 
    - Save exactly one object, `forested_<key>_res` (or `_res_set` for a workflow set), with `save_results()`.
    - Put extra per-model information in the `_res` via `control_grid(extract = ...)`.
 3. Add the key to the right group in the `Makefile` (and to `SET_KEYS` if it saves a workflow set).
-4. Add the key and its display name to `model_labels` in `R/summary.R`.
-5. Ask before running it (`make results/forested_<key>_res.RData`); full runs can take hours. Read its log, `results/model-<key>.Rout`, then run `make check` and fix any errors.
+4. Ask before running it (`make results/forested_<key>_res.RData`); full runs can take hours. Read its log, `results/model-<key>.Rout`, then run `make check` and fix any errors.
 
 ## Editing existing scripts
 

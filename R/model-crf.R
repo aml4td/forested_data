@@ -36,8 +36,6 @@ forested_crf_res <-
     metrics = cls_mtr
   )
 
-forested_crf_res <- forested_crf_res |> butcher::butcher()
-
 save_results("forested_crf_res")
 
 # ------------------------------------------------------------------------------
