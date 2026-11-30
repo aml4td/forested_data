@@ -1,0 +1,122 @@
+
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin23
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> source("R/setup.R")
+── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──
+✔ broom        1.0.13     ✔ recipes      1.4.0 
+✔ dials        1.4.5      ✔ rsample      1.3.2 
+✔ dplyr        1.2.1      ✔ tailor       0.1.0 
+✔ ggplot2      4.0.4      ✔ tidyr        1.3.2 
+✔ infer        1.1.0      ✔ tune         2.1.0 
+✔ modeldata    1.6.0      ✔ workflows    1.3.0 
+✔ parsnip      1.7.0      ✔ workflowsets 1.1.1 
+✔ purrr        1.2.2      ✔ yardstick    1.5.0 
+── Conflicts ───────────────────────────────────────── tidymodels_conflicts() ──
+✖ purrr::discard() masks scales::discard()
+✖ dplyr::filter()  masks stats::filter()
+✖ dplyr::lag()     masks stats::lag()
+✖ recipes::step()  masks stats::step()
+> library(rbe)
+> 
+> mirai::daemons(10)
+> 
+> # ------------------------------------------------------------------------------
+> 
+> rbe_stats <- function(x) {
++   require(tidymodels)
++   require(lorax)
++   if (inherits(x, c("model_fit", "workflow"))) {
++     x <- extract_fit_engine(x)
++   }
++   # default penalty parameter candidates
++   penalties <- dials::penalty(c(-5, -1)) |> dials::value_seq(10)
++   rule_length <- function(x) {
++     ifelse(x == "NULL", 1, length(gregexpr("&", x)[[1]]) + 1)
++   }
++ 
++   purrr::map_dfr(
++     penalties,
++     ~ tidy(x, penalty = .x) |> dplyr::mutate(penalty = .x)
++   ) |>
++     dplyr::filter(estimate != 0) |>
++     dplyr::left_join(
++       x$rules |> dplyr::select(term = label, rules),
++       by = join_by(term)
++     ) |>
++     dplyr::mutate(
++       rules = map_chr(rules, ~ rlang::expr_deparse(.x, width = 1000))
++     ) |>
++     dplyr::mutate(num_rule_terms = map_int(rules, rule_length)) |>
++     summarize(
++       `# Coefficients` = length(estimate),
++       `Mean Rule Size` = mean(num_rule_terms),
++       .by = c(penalty)
++     )
++ }
+> 
+> # ------------------------------------------------------------------------------
+> 
+> # default penalty parameter candidates
+> penalties <- penalty(c(-5, -1)) |> value_seq(10)
+> 
+> rbe_spec <-
++   rule_fit(
++     mtry = tune(),
++     trees = 50,
++     min_n = 5,
++     tree_depth = tune(),
++     learn_rate = tune(),
++     penalty = tune()
++   ) |>
++   set_mode('classification') |>
++   set_engine("rule_ensemble", method = tune(), path_values = !!penalties)
+> 
+> rbe_param <-
++   rbe_spec |>
++   extract_parameter_set_dials() |>
++   update(tree_depth = tree_depth(c(1, 6)))
+> 
+> rbe_grid <-
++   rbe_param |>
++   filter(id != "method") |>
++   grid_hybrid(
++     reg_parameters = c(penalty),
++     reg_levels = 10,
++     sfd_size = 20
++   ) |>
++   crossing(method = values_boosting_method)
+> 
+> penalties <- sort(unique(rbe_grid$penalty))
+> 
+> set.seed(458)
+> forested_rbe_res <-
++   rbe_spec |>
++   tune_grid(
++     class ~ .,
++     resamples = forested_rs,
++     grid = rbe_grid,
++     param_info = rbe_param,
++     control = control_grid(
++       save_pred = TRUE,
++       save_workflow = TRUE,
++       parallel_over = "everything",
++       extract = rbe_stats
++     ),
++     metrics = cls_mtr
++   )

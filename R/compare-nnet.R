@@ -17,7 +17,6 @@ load("results/forested_saint_res.RData")
 load("results/forested_tabicl_res.RData")
 load("results/forested_tabnet_res.RData")
 load("results/forested_tabpfn_res.RData")
-load("results/forested_tree_results.RData")
 
 # ------------------------------------------------------------------------------
 # Convert some basic results into workflow sets
