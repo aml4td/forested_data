@@ -195,7 +195,10 @@ forested_nonlinear_results <-
   )
 
 save_results("forested_nonlinear_results")
-save_results("p_nonlinear_compare", "nonlinear_compare_res")
+save_results(
+  c("nonlinear_compare_res", "p_nonlinear_compare"),
+  "forested_nonlinear_compare"
+)
 
 # ------------------------------------------------------------------------------
 

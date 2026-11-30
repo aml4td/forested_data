@@ -9,7 +9,7 @@ equiv <- 0.01
 
 load("results/forested_linear_results.RData")
 load("results/forested_nonlinear_results.RData")
-load("results/forested_tree_results.RData")
+load("results/forested_trees_results.RData")
 load("results/forested_nnet_results.RData")
 load("results/forested_cart_bag_res.RData")
 load("results/forested_rf_res.RData")
@@ -23,7 +23,9 @@ load("results/forested_lgb_res.RData")
 # ------------------------------------------------------------------------------
 # Convert some basic results into workflow sets
 
-forested_cart_bag_res_set <- as_workflow_set("CART (bagged)" = forested_cart_bag_res)
+forested_cart_bag_res_set <- as_workflow_set(
+  "CART (bagged)" = forested_cart_bag_res
+)
 forested_rf_res_set <- as_workflow_set(RF = forested_rf_res)
 forested_rf_obl_res_set <- as_workflow_set("RF (Obl)" = forested_rf_obl_res)
 forested_ert_res_set <- as_workflow_set("RF (randomized)" = forested_ert_res)
@@ -36,14 +38,24 @@ forested_lgb_res_set <- as_workflow_set(LightGBM = forested_lgb_res)
 # Restrict previous models to best per class (eg logistic, pls, etc)
 
 previous_best <-
-  bind_rows(forested_linear_results, forested_nonlinear_results, forested_tree_results, forested_nnet_results) |>
+  bind_rows(
+    forested_linear_results,
+    forested_nonlinear_results,
+    forested_trees_results,
+    forested_nnet_results
+  ) |>
   rank_results(rank_metric = rank_metric) |>
   dplyr::filter(.metric == rank_metric) |>
   slice_min(mean, by = c(model)) |>
   dplyr::select(wflow_id)
 
 previous_res_set <-
-  bind_rows(forested_linear_results, forested_nonlinear_results, forested_tree_results, forested_nnet_results) |>
+  bind_rows(
+    forested_linear_results,
+    forested_nonlinear_results,
+    forested_trees_results,
+    forested_nnet_results
+  ) |>
   inner_join(previous_best, by = "wflow_id") |>
   mutate(
     wflow_id = if_else(grepl("PLS", wflow_id), "PLS", wflow_id),
@@ -56,10 +68,10 @@ previous_res_set <-
 
 # ------------------------------------------------------------------------------
 
-forested_ensemble_results <-
+forested_ensembles_results <-
   bind_rows(
     previous_res_set,
-    forested_cart_bag_res_set, 
+    forested_cart_bag_res_set,
     forested_rf_res_set,
     forested_rf_obl_res_set,
     forested_ert_res_set,
@@ -73,7 +85,7 @@ forested_ensemble_results <-
 # Pull out metric information
 
 mtr_set <-
-  forested_ensemble_results$result[[1]] |>
+  forested_ensembles_results$result[[1]] |>
   .get_tune_metrics()
 mtr_info <-
   dplyr::as_tibble(mtr_set) |>
@@ -83,18 +95,18 @@ mtr_info <-
 # Get workflows and models
 
 combos <-
-  forested_ensemble_results$wflow_id |>
-  purrr::map(~ extract_workflow(forested_ensemble_results, id = .x)) |>
+  forested_ensembles_results$wflow_id |>
+  purrr::map(~ extract_workflow(forested_ensembles_results, id = .x)) |>
   purrr::map(extract_spec_parsnip) |>
   purrr::map_dfr(~ dplyr::tibble(class = class(.x)[1], engine = .x$engine))
-combos$label <- forested_ensemble_results$wflow_id
+combos$label <- forested_ensembles_results$wflow_id
 
 # ------------------------------------------------------------------------------
 # Determine current best
 
 ranked_models <-
   rank_results(
-    forested_ensemble_results,
+    forested_ensembles_results,
     rank_metric = rank_metric,
     select_best = TRUE
   ) |>
@@ -122,7 +134,7 @@ num_others <- length(other_ids)
 
 set.seed(905)
 score_perf <- perf_mod(
-  forested_ensemble_results,
+  forested_ensembles_results,
   metric = rank_metric,
   chains = 10,
   cores = 10,
@@ -218,15 +230,17 @@ p_ensemble_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 
 # Did we drop CART models? and C5.0rules? etc?
 
-ensemble_ids <- 
-  c("CART (bagged)", "RF", "RF (Obl)", 
-    "RF (randomized)", "BART", "RF (CI)")
-forested_ensemble_results <-
-  forested_ensemble_results |>
+ensemble_ids <-
+  c("CART (bagged)", "RF", "RF (Obl)", "RF (randomized)", "BART", "RF (CI)")
+forested_ensembles_results <-
+  forested_ensembles_results |>
   dplyr::filter(wflow_id %in% ensemble_ids)
 
-save_results("forested_ensemble_results")
-save_results("p_ensemble_compare", "ensemble_compare_res")
+save_results("forested_ensembles_results")
+save_results(
+  c("ensemble_compare_res", "p_ensemble_compare"),
+  "forested_ensembles_compare"
+)
 
 # ------------------------------------------------------------------------------
 
@@ -235,4 +249,3 @@ sessioninfo::session_info()
 if (!interactive()) {
   q("no")
 }
-

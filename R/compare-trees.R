@@ -56,7 +56,7 @@ previous_res_set <-
 
 # ------------------------------------------------------------------------------
 
-forested_tree_results <-
+forested_trees_results <-
   bind_rows(
     previous_res_set,
     forested_cart_res_set,
@@ -70,7 +70,7 @@ forested_tree_results <-
 # Pull out metric information
 
 mtr_set <-
-  forested_tree_results$result[[1]] |>
+  forested_trees_results$result[[1]] |>
   .get_tune_metrics()
 mtr_info <-
   dplyr::as_tibble(mtr_set) |>
@@ -80,18 +80,18 @@ mtr_info <-
 # Get workflows and models
 
 combos <-
-  forested_tree_results$wflow_id |>
-  purrr::map(~ extract_workflow(forested_tree_results, id = .x)) |>
+  forested_trees_results$wflow_id |>
+  purrr::map(~ extract_workflow(forested_trees_results, id = .x)) |>
   purrr::map(extract_spec_parsnip) |>
   purrr::map_dfr(~ dplyr::tibble(class = class(.x)[1], engine = .x$engine))
-combos$label <- forested_tree_results$wflow_id
+combos$label <- forested_trees_results$wflow_id
 
 # ------------------------------------------------------------------------------
 # Determine current best
 
 ranked_models <-
   rank_results(
-    forested_tree_results,
+    forested_trees_results,
     rank_metric = rank_metric,
     select_best = TRUE
   ) |>
@@ -119,7 +119,7 @@ num_others <- length(other_ids)
 
 set.seed(905)
 score_perf <- perf_mod(
-  forested_tree_results,
+  forested_trees_results,
   metric = rank_metric,
   chains = 10,
   cores = 10,
@@ -217,16 +217,16 @@ tree_ids <-
   c(
     "CART",
     "CIT",
-    grep("C5", forested_tree_results$wflow_id, value = TRUE),
-    grep("Obl", forested_tree_results$wflow_id, value = TRUE)
+    grep("C5", forested_trees_results$wflow_id, value = TRUE),
+    grep("Obl", forested_trees_results$wflow_id, value = TRUE)
   )
 
-forested_tree_results <-
-  forested_tree_results |>
+forested_trees_results <-
+  forested_trees_results |>
   dplyr::filter(wflow_id %in% tree_ids)
 
-save_results("forested_tree_results")
-save_results("p_tree_compare", "tree_compare_res")
+save_results("forested_trees_results")
+save_results(c("tree_compare_res", "p_tree_compare"), "forested_trees_compare")
 
 # ------------------------------------------------------------------------------
 

@@ -9,7 +9,7 @@ equiv <- 0.01
 
 load("results/forested_linear_results.RData")
 load("results/forested_nonlinear_results.RData")
-load("results/forested_tree_results.RData")
+load("results/forested_trees_results.RData")
 load("results/forested_autoint_res.RData")
 load("results/forested_mlp_res_set.RData")
 load("results/forested_resnet_res_set.RData")
@@ -24,7 +24,7 @@ load("results/forested_tabpfn_res.RData")
 forested_autoint_res_set <- as_workflow_set(AutoInt = forested_autoint_res)
 forested_saint_res_set <- as_workflow_set(Saint = forested_saint_res)
 forested_tabicl_res_set <- as_workflow_set(TabICL = forested_tabicl_res)
-forested_tabpfn_res_set <- as_workflow_set(TabPFN= forested_tabpfn_res)
+forested_tabpfn_res_set <- as_workflow_set(TabPFN = forested_tabpfn_res)
 
 mlp_best <-
   forested_mlp_res_set |>
@@ -42,7 +42,11 @@ mlp_res_set <-
 # Restrict previous models to best per class (eg logistic, pls, etc)
 
 previous_best <-
-  bind_rows(forested_linear_results, forested_nonlinear_results, forested_tree_results) |>
+  bind_rows(
+    forested_linear_results,
+    forested_nonlinear_results,
+    forested_trees_results
+  ) |>
   rank_results(rank_metric = rank_metric) |>
   dplyr::filter(.metric == rank_metric) |>
   slice_min(mean, by = c(model)) |>
@@ -219,13 +223,13 @@ p_nnet_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 
 # ------------------------------------------------------------------------------
 
-nnet_ids <- c("MLP", "AutoInt", "Saint", "TabICL",  "TabPFN")
+nnet_ids <- c("MLP", "AutoInt", "Saint", "TabICL", "TabPFN")
 forested_nnet_results <-
   forested_nnet_results |>
   dplyr::filter(wflow_id %in% nnet_ids)
 
 save_results("forested_nnet_results")
-save_results("p_nnet_compare", "nnet_compare_res")
+save_results(c("nnet_compare_res", "p_nnet_compare"), "forested_nnet_compare")
 
 # ------------------------------------------------------------------------------
 
@@ -234,4 +238,3 @@ sessioninfo::session_info()
 if (!interactive()) {
   q("no")
 }
-

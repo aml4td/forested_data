@@ -45,7 +45,7 @@ NONLINEAR := nb fda knn svm_nonlinear
 TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe 
 NNET      := mlp resnet autoint saint tabicl tabnet tabpfn
-COMPARES  := linear
+COMPARES  := linear nonlinear trees nnet ensembles
 DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid
 
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
@@ -61,8 +61,19 @@ demo_files = $(foreach k,$(1),$(call demo_file,$(k)))
 compare_file = $(RESULTS)/forested_$(1)_results.RData
 compare_files = $(foreach k,$(1),$(call compare_file,$(k)))
 
-# Models each comparison script loads
-COMPARE_linear := logistic glmnet pls svm_linear
+# Models each comparison script loads. Add ensemble models to COMPARE_ensembles
+# as R/compare-ensembles.R starts loading them.
+COMPARE_linear    := logistic glmnet pls svm_linear
+COMPARE_nonlinear := nb fda knn svm_nonlinear
+COMPARE_trees     := cart c5 c5rules cit obl
+COMPARE_nnet      := autoint mlp resnet saint tabicl tabnet tabpfn
+COMPARE_ensembles := cart_bag rf rf_obl ert bart crf xgb lgb
+
+# Earlier comparisons each comparison script loads
+PRIOR_nonlinear := linear
+PRIOR_trees     := linear nonlinear
+PRIOR_nnet      := linear nonlinear trees
+PRIOR_ensembles := linear nonlinear trees nnet
 
 
 # ------------------------------------------------------------------------------
@@ -106,11 +117,13 @@ GROUPS := linear nonlinear trees ensembles nnet demos
 all: models demos compares
 models: $(call model_files,$(MODEL_KEYS))
 
-linear: $(call model_files,$(LINEAR))
-nonlinear: $(call model_files,$(NONLINEAR))
-trees: $(call model_files,$(TREES))
-ensembles: $(call model_files,$(ENSEMBLES))
-nnet: $(call model_files,$(NNET))
+# Each group also builds its comparison, which needs the earlier comparisons
+# (e.g. `make trees` also builds the linear and nonlinear comparisons).
+linear: $(call model_files,$(LINEAR)) $(call compare_file,linear)
+nonlinear: $(call model_files,$(NONLINEAR)) $(call compare_file,nonlinear)
+trees: $(call model_files,$(TREES)) $(call compare_file,trees)
+ensembles: $(call model_files,$(ENSEMBLES)) $(call compare_file,ensembles)
+nnet: $(call model_files,$(NNET)) $(call compare_file,nnet)
 demos: $(call demo_files,$(DEMOS))
 compares: $(call compare_files,$(COMPARES))
 
@@ -176,7 +189,8 @@ $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
 
 # Comparison scripts also save forested_<key>_compare.RData
 define compare_rule
-$(call compare_file,$(1)): R/compare-$(call script_name,$(1)).R R/setup.R $(call model_files,$(COMPARE_$(1))) | $(DATA)
+$(call compare_file,$(1)): R/compare-$(call script_name,$(1)).R R/setup.R \
+  $(call model_files,$(COMPARE_$(1))) $(call compare_files,$(PRIOR_$(1))) | $(DATA)
 	$$(call timed_run,$$<,$$(call rout,$$<))
 endef
 
