@@ -22,7 +22,7 @@ pls_set <-
       simple = bare_rec,
       "encoded + transformations + splines" = forested_spline_rec
     ),
-    models = list(pls = pls_spec)
+    models = list(PLS = pls_spec)
   )
 
 pls_grid <- tibble(num_comp = 1:15)
