@@ -1,0 +1,196 @@
+
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin23
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> source("R/setup.R")
+── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──
+✔ broom        1.0.13     ✔ recipes      1.4.0 
+✔ dials        1.4.5      ✔ rsample      1.3.2 
+✔ dplyr        1.2.1      ✔ tailor       0.1.0 
+✔ ggplot2      4.0.4      ✔ tidyr        1.3.2 
+✔ infer        1.1.0      ✔ tune         2.1.0 
+✔ modeldata    1.6.0      ✔ workflows    1.3.0 
+✔ parsnip      1.7.0      ✔ workflowsets 1.1.1 
+✔ purrr        1.2.2      ✔ yardstick    1.5.0 
+── Conflicts ───────────────────────────────────────── tidymodels_conflicts() ──
+✖ purrr::discard() masks scales::discard()
+✖ dplyr::filter()  masks stats::filter()
+✖ dplyr::lag()     masks stats::lag()
+✖ recipes::step()  masks stats::step()
+> library(discrim)
+> 
+> mirai::daemons(6)
+> 
+> # ------------------------------------------------------------------------------
+> 
+> fda_spec <-
++   discrim_flexible(
++     num_terms = tune(),
++     prod_degree = tune(),
++     prune_method = tune()
++   ) |>
++   set_engine("earth", nk = 201)
+> 
+> fda_wflow <- workflow(class ~ ., fda_spec)
+> 
+> fda_param <-
++   fda_wflow |>
++   extract_parameter_set_dials() |>
++   update(num_terms = num_terms(c(2, 100)))
+> 
+> shears <- c("backward", "forward")
+> 
+> fda_grid <- crossing(num_terms = 2:50, prod_degree = 1:2, prune_method = shears)
+> 
+> set.seed(872)
+> forested_fda_res <-
++   fda_wflow |>
++   tune_grid(
++     resamples = forested_rs,
++     grid = fda_grid,
++     param_info = fda_param,
++     metrics = cls_mtr,
++     control = control_grid(
++       save_pred = TRUE,
++       save_workflow = TRUE,
++       parallel_over = "everything"
++     )
++   )
+> 
+> save_results("forested_fda_res")
+Saved 'results/forested_fda_res.RData'.
+> 
+> # ------------------------------------------------------------------------------
+> 
+> sessioninfo::session_info()
+─ Session info ───────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.6.2 (2026-10-29)
+ os       macOS Tahoe 26.6
+ system   aarch64, darwin23
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       America/New_York
+ date     2026-11-30
+ pandoc   3.7.0.2 @ /opt/homebrew/bin/pandoc
+ quarto   1.8.27 @ /usr/local/bin/quarto
+
+─ Packages ───────────────────────────────────────────────────────────────────
+ ! package       * version    date (UTC) lib source
+   backports       1.5.1      2026-04-03 [1] RSPM (R 4.6.0)
+   broom         * 1.0.13     2026-05-14 [1] RSPM (R 4.6.0)
+   cachem          1.1.0      2024-05-16 [1] RSPM (R 4.6.0)
+   class           7.3-24     2026-08-03 [1] RSPM (R 4.6.0)
+   classInt        0.4-11     2025-01-08 [1] RSPM (R 4.6.0)
+   cli             3.6.6      2026-04-09 [1] RSPM (R 4.6.0)
+   codetools       0.2-20     2024-03-31 [1] RSPM (R 4.6.0)
+   conflicted      1.2.0      2023-02-01 [1] RSPM (R 4.6.0)
+   data.table      1.18.6.1   2026-08-24 [1] RSPM (R 4.6.0)
+   DBI             1.3.0      2026-02-25 [1] RSPM (R 4.6.0)
+   dials         * 1.4.5      2026-11-11 [1] RSPM (R 4.6.0)
+   DiceDesign      1.10       2023-12-07 [1] RSPM (R 4.6.0)
+   discrim       * 1.2.0      2026-11-26 [1] RSPM (R 4.6.0)
+   dplyr         * 1.2.1      2026-04-03 [1] RSPM (R 4.6.0)
+   e1071           1.7-17     2025-12-18 [1] RSPM (R 4.6.0)
+   earth           5.3.6      2026-08-21 [1] RSPM (R 4.6.0)
+   farver          2.1.2      2024-05-13 [1] RSPM (R 4.6.0)
+   fastmap         1.2.0      2024-05-15 [1] RSPM (R 4.6.0)
+   Formula         1.2-6      2026-08-03 [1] RSPM (R 4.6.0)
+   furrr           0.4.0      2026-03-31 [1] RSPM (R 4.6.0)
+   future          1.82.0     2026-11-02 [1] RSPM (R 4.6.0)
+   future.apply    1.21.0     2026-10-16 [1] RSPM (R 4.6.0)
+   generics        0.1.4      2025-05-09 [1] RSPM (R 4.6.0)
+   ggplot2       * 4.0.4      2026-11-14 [1] RSPM (R 4.6.0)
+   globals         0.20.0     2026-10-11 [1] RSPM (R 4.6.0)
+   glue            1.8.1      2026-04-17 [1] RSPM (R 4.6.0)
+   gower           1.0.2      2024-12-17 [1] RSPM (R 4.6.0)
+   gtable          0.3.6      2024-10-25 [1] RSPM (R 4.6.0)
+   hardhat         1.4.4      2026-11-26 [1] RSPM (R 4.6.0)
+   infer         * 1.1.0      2025-12-18 [1] RSPM (R 4.6.0)
+   ipred           0.9-16     2026-08-22 [1] RSPM (R 4.6.0)
+   KernSmooth      2.23-27    2026-08-12 [1] RSPM (R 4.6.0)
+   lattice         0.23-1     2026-08-12 [1] RSPM (R 4.6.0)
+   lava            1.11       2026-11-12 [1] RSPM (R 4.6.0)
+   lifecycle       1.0.5      2026-01-08 [1] RSPM (R 4.6.0)
+   listenv         1.1.0      2026-10-04 [1] RSPM (R 4.6.0)
+   lubridate       1.9.5      2026-02-04 [1] RSPM (R 4.6.0)
+   magrittr        2.0.5      2026-04-04 [1] RSPM (R 4.6.0)
+   MASS            7.3-66     2026-07-15 [1] RSPM (R 4.6.0)
+   Matrix          1.7-6      2026-07-25 [1] RSPM (R 4.6.0)
+   mda             0.5-5      2024-11-07 [1] RSPM (R 4.6.0)
+   memoise         2.0.1      2021-11-26 [1] RSPM (R 4.6.0)
+   mirai           2.7.4      2026-11-02 [1] RSPM (R 4.6.0)
+   modeldata     * 1.6.0      2026-08-21 [1] RSPM (R 4.6.0)
+   nanonext        1.10.4     2026-10-30 [1] RSPM (R 4.6.0)
+   nnet            7.3-21     2026-08-03 [1] RSPM (R 4.6.0)
+   otel            0.3.0      2026-11-07 [1] RSPM (R 4.6.0)
+   parallelly      1.50.0     2026-10-31 [1] RSPM (R 4.6.0)
+   parsnip       * 1.7.0      2026-11-26 [1] RSPM (R 4.6.0)
+   pillar          1.11.1     2025-09-17 [1] RSPM (R 4.6.0)
+   pkgconfig       2.0.3      2019-09-22 [1] RSPM (R 4.6.0)
+   plotmo          3.7.1      2026-08-21 [1] RSPM (R 4.6.0)
+   plotrix         3.8-14     2026-02-13 [1] RSPM (R 4.6.0)
+   prodlim         2026.03.11 2026-03-11 [1] RSPM (R 4.6.0)
+   proxy           0.4-29     2025-12-29 [1] RSPM (R 4.6.0)
+   purrr         * 1.2.2      2026-04-10 [1] RSPM (R 4.6.0)
+   R6              2.6.1      2025-02-15 [1] RSPM (R 4.6.0)
+   RColorBrewer    1.1-3      2022-04-03 [1] RSPM (R 4.6.0)
+   Rcpp            1.1.2      2026-07-05 [1] RSPM (R 4.6.0)
+   recipes       * 1.4.0      2026-08-24 [1] RSPM (R 4.6.0)
+   rlang           1.3.0      2026-07-05 [1] RSPM (R 4.6.0)
+   rpart           4.1.27     2026-03-27 [1] RSPM (R 4.6.0)
+   rsample       * 1.3.2      2026-01-30 [1] RSPM (R 4.6.0)
+   rstudioapi      0.19.0     2026-06-11 [1] RSPM (R 4.6.0)
+ R rvenv         * 0.1.0      <NA>       [?] <NA>
+   S7              1.0.0      2026-11-19 [1] RSPM (R 4.6.0)
+   scales        * 1.4.0      2025-04-24 [1] RSPM (R 4.6.0)
+   sessioninfo     1.2.4      2026-06-04 [1] RSPM (R 4.6.0)
+   sf              1.1-3      2026-09-11 [1] RSPM (R 4.6.0)
+   spatialsample * 0.6.1      2025-12-02 [1] RSPM (R 4.6.0)
+   survival        3.8-13     2026-11-23 [1] RSPM (R 4.6.0)
+   tailor        * 0.1.0      2025-08-25 [1] RSPM (R 4.6.0)
+   tibble          3.3.1      2026-01-11 [1] RSPM (R 4.6.0)
+   tidymodels    * 1.5.0      2026-04-23 [1] RSPM (R 4.6.0)
+   tidyr         * 1.3.2      2025-12-19 [1] RSPM (R 4.6.0)
+   tidyselect      1.2.1      2024-03-11 [1] RSPM (R 4.6.0)
+   timechange      0.4.0      2026-01-29 [1] RSPM (R 4.6.0)
+   timeDate        4052.112   2026-01-28 [1] RSPM (R 4.6.0)
+   tune          * 2.1.0      2026-04-17 [1] RSPM (R 4.6.0)
+   units           1.0-1      2026-03-11 [1] RSPM (R 4.6.0)
+   vctrs           0.7.3      2026-04-11 [1] RSPM (R 4.6.0)
+   withr           3.0.3      2026-06-19 [1] RSPM (R 4.6.0)
+   workflows     * 1.3.0      2025-08-27 [1] RSPM (R 4.6.0)
+   workflowsets  * 1.1.1      2025-05-27 [1] RSPM (R 4.6.0)
+   yardstick     * 1.5.0      2026-11-18 [1] RSPM (R 4.6.0)
+
+ [1] /Users/max/github/forested_data/.rvenv/lib
+ [2] /Library/Frameworks/R.framework/Versions/4.6/Resources/library
+
+ * ── Packages attached to the search path.
+ R ── Package was removed from disk.
+
+──────────────────────────────────────────────────────────────────────────────
+> 
+> if (!interactive()) {
++   q("no")
++ }
+> proc.time()
+   user  system elapsed 
+ 11.292  36.761 170.587 
