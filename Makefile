@@ -2,6 +2,7 @@
 #
 #   make                 # build all missing / out-of-date results (serial; hours)
 #   make trees           # one group: linear nonlinear trees ensembles nnet demos
+#   make compares        # model comparisons (R/compare-<key>.R)
 #   make results/forested_xgb_res.RData   # one model
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
 #   make env             # install packages from rproj.lock (rig proj sync)
@@ -12,6 +13,8 @@
 #   The committed .Renviron points R at it, so R CMD BATCH uses it too.
 # * Scripts live in R/ and run from the repo root. Each script's .Rout log is
 #   written to results/ (processed-data/ for the data scripts).
+# * Comparison scripts map to R/compare-<key>.R and
+#   results/forested_<key>_results.RData (+ forested_<key>_compare.RData).
 # * A model key maps to R/model-<key with hyphens>.R and
 #   results/forested_<key>_res.RData (or _res_set.RData for the keys in
 #   SET_KEYS). Demos map to R/demo-<key>.R and results/forested_<key>.RData.
@@ -42,6 +45,7 @@ NONLINEAR := nb fda knn svm_nonlinear
 TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe xrf
 NNET      := mlp resnet autoint saint tabicl tabnet tabpfn
+COMPARES  := linear
 DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid
 
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
@@ -54,6 +58,11 @@ model_file = $(RESULTS)/forested_$(1)_$(if $(filter $(1),$(SET_KEYS)),res_set,re
 demo_file = $(RESULTS)/forested_$(1).RData
 model_files = $(foreach k,$(1),$(call model_file,$(k)))
 demo_files = $(foreach k,$(1),$(call demo_file,$(k)))
+compare_file = $(RESULTS)/forested_$(1)_results.RData
+compare_files = $(foreach k,$(1),$(call compare_file,$(k)))
+
+# Models each comparison script loads
+COMPARE_linear := logistic glmnet pls svm_linear
 
 
 # ------------------------------------------------------------------------------
@@ -91,10 +100,10 @@ data_rout = processed-data/$(notdir $(1:.R=.Rout))
 
 GROUPS := linear nonlinear trees ensembles nnet demos
 
-.PHONY: all models $(GROUPS) \
+.PHONY: all models compares $(GROUPS) \
   data env check list help
 
-all: models demos
+all: models demos compares
 models: $(call model_files,$(MODEL_KEYS))
 
 linear: $(call model_files,$(LINEAR))
@@ -103,6 +112,7 @@ trees: $(call model_files,$(TREES))
 ensembles: $(call model_files,$(ENSEMBLES))
 nnet: $(call model_files,$(NNET))
 demos: $(call demo_files,$(DEMOS))
+compares: $(call compare_files,$(COMPARES))
 
 data:
 	$(call timed_run,R/forested_data.R,$(call data_rout,R/forested_data.R))
@@ -142,6 +152,7 @@ check:
 list:
 	@$(foreach k,$(MODEL_KEYS),printf '%-15s R/%-26s %s\n' "$(k)" "model-$(call script_name,$(k)).R" "$(call model_file,$(k))";)
 	@$(foreach k,$(DEMOS),printf '%-15s R/%-26s %s\n' "$(k)" "demo-$(call script_name,$(k)).R" "$(call demo_file,$(k))";)
+	@$(foreach k,$(COMPARES),printf '%-15s R/%-26s %s\n' "$(k)" "compare-$(call script_name,$(k)).R" "$(call compare_file,$(k))";)
 
 help:
 	@sed -n '2,10p' Makefile | sed 's/^# \{0,1\}//'
@@ -162,6 +173,14 @@ endef
 
 $(foreach k,$(MODEL_KEYS),$(eval $(call model_rule,$(k))))
 $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
+
+# Comparison scripts also save forested_<key>_compare.RData
+define compare_rule
+$(call compare_file,$(1)): R/compare-$(call script_name,$(1)).R R/setup.R $(call model_files,$(COMPARE_$(1))) | $(DATA)
+	$$(call timed_run,$$<,$$(call rout,$$<))
+endef
+
+$(foreach k,$(COMPARES),$(eval $(call compare_rule,$(k))))
 
 # These scripts source R/recipes-linear.R, which loads forested_int_form from
 # the interactions demo

@@ -9,6 +9,7 @@ Model results for the forested classification example in [Applied Machine Learni
 | `R/forested_data.R` | Data split and spatial resamples → `processed-data/forested_data.RData` (needs `CENSUS_API_KEY`) |
 | `R/forested_plot_sf.R` | Small spatial example for plots → `processed-data/forested_plot_sf.RData` |
 | `R/setup.R` | Sourced by every script: packages, data, metrics, `save_results()` |
+| `R/compare-<key>.R` | Model comparisons (tidyposterior) → `results/forested_<key>_results.RData` and `forested_<key>_compare.RData` |
 | `R/recipes-linear.R` | Recipes shared by the logistic, glmnet, and PLS scripts |
 | `R/model-<key>.R` | One model each → `results/forested_<key>_res.RData` (or `_res_set`) |
 | `R/demo-<key>.R` | Non-model outputs used in the book → `results/forested_<key>.RData` |
@@ -61,7 +62,7 @@ rig proj remove kernlab
 
 - Add packages that are only suggested by others but needed at run time (e.g. `lme4` and `splines2` for some recipe steps); rig won't pick them up.
 - A GitHub package's `Remotes:` field wins over a CRAN version in `rproj.toml`, so check `rproj.lock` for unexpected `git+` sources.
-- While `make` is running, use `rig proj add --no-sync` to update the lock file without touching the library the run is using, then `make env` afterwards.
+- Use `rig proj add --no-sync`, then `make env`. Without `--no-sync`, `rig proj add` syncs the library and removes catboost (it isn't in the lock file); `make env` puts it back. `--no-sync` also keeps from changing the library while `make` is running.
 
 Commit `rproj.toml` and `rproj.lock` together.
 

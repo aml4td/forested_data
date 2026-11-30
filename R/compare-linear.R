@@ -15,7 +15,9 @@ load("results/forested_svm_linear_res_set.RData")
 # ------------------------------------------------------------------------------
 # Convert some basic results into workflow sets
 
-forested_glmnet_res_set <- as_workflow_set("Logistic (glmnet)" = forested_glmnet_res)
+forested_glmnet_res_set <- as_workflow_set(
+  "Logistic (glmnet)" = forested_glmnet_res
+)
 
 # ------------------------------------------------------------------------------
 
@@ -51,9 +53,11 @@ combos$label <- forested_linear_results$wflow_id
 # GDetermine current best
 
 ranked_models <-
-  rank_results(forested_linear_results,
-               rank_metric = rank_metric,
-               select_best = TRUE) |>
+  rank_results(
+    forested_linear_results,
+    rank_metric = rank_metric,
+    select_best = TRUE
+  ) |>
   dplyr::filter(.metric == mtr_info$metric)
 
 if (mtr_info$direction == "minimize") {
@@ -112,7 +116,7 @@ contrast_summary <-
   dplyr::mutate(
     model = gsub(paste(best_id, "vs "), "", contrast),
     pract_equiv = ifelse(pract_equiv < 0.01, 0.01, pract_equiv)
-  )  |>
+  ) |>
   dplyr::select(
     model,
     probability,
@@ -127,8 +131,18 @@ contrast_summary <-
 # clean up labels
 
 # Some basic hygene
-contrast_summary$model <- gsub(paste0(best_id, " vs "), "", contrast_summary$model, fixed = TRUE)
-alt_model <- gsub("logistic_mle", "Logistic (MLE)", contrast_summary$model, fixed = TRUE)
+contrast_summary$model <- gsub(
+  paste0(best_id, " vs "),
+  "",
+  contrast_summary$model,
+  fixed = TRUE
+)
+alt_model <- gsub(
+  "logistic_mle",
+  "Logistic (MLE)",
+  contrast_summary$model,
+  fixed = TRUE
+)
 alt_model[alt_model == "Logistic (glmnet)"] <- "_Logistic (glmnet)"
 
 # use acronyms
@@ -143,7 +157,7 @@ preproc_label <- function(x) {
       TRUE ~ " (none)"
     )
   preproc
-} 
+}
 
 splitup <- strsplit(alt_model, split = "_")
 model_only <- map_chr(splitup, ~ .x[2])
@@ -161,14 +175,14 @@ best_preproc <- preproc_label(best_id)
 
 linear_compare_res <-
   dplyr::full_join(score_post, contrast_summary, by = "model") |>
-  dplyr::relocate(model, class, engine) |> 
+  dplyr::relocate(model, class, engine) |>
   mutate(
     model_only = if_else(is.na(model_only), best_model_only, model_only), # <- winner
     label = if_else(is.na(label), "", label), # <- winner
     preproc = if_else(is.na(preproc), best_preproc, preproc), # <- winner
     label = reorder(label, median)
-  ) |> 
-  arrange(label) |> 
+  ) |>
+  arrange(label) |>
   dplyr::select(-ends_with("_diff"), -probability, -size)
 
 p_brier <-
@@ -178,7 +192,7 @@ p_brier <-
   geom_errorbar(aes(xmin = lower, xmax = upper, col = preproc), width = 1 / 2) +
   labs(y = NULL, x = "Brier Score", color = "Preprocessing") +
   theme(
-    plot.margin = margin(t = 10, r = 2, b = 10, l = 10, unit = "pt"), 
+    plot.margin = margin(t = 10, r = 2, b = 10, l = 10, unit = "pt"),
     legend.position = "top"
   ) +
   scale_color_manual(
@@ -205,7 +219,10 @@ p_linear_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 # ------------------------------------------------------------------------------
 
 save_results("forested_linear_results")
-save_results("p_linear_compare", "linear_compare_res")
+save_results(
+  c("linear_compare_res", "p_linear_compare"),
+  "forested_linear_compare"
+)
 
 # ------------------------------------------------------------------------------
 
@@ -214,4 +231,3 @@ sessioninfo::session_info()
 if (!interactive()) {
   q("no")
 }
-

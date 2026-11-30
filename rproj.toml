@@ -69,6 +69,7 @@ splines2 = "*"
 kernlab = "*"
 plsmod = "*"
 mixOmics = { git = "https://github.com/mixOmics-org/mixOmics.git", ref = "mixOmics-org/mixOmics" }
+tidyposterior = "*"
 
 [tool.rig]
 r-versions = ["4.6"]

@@ -42,14 +42,17 @@ for (script in scripts) {
 
 expected_stem <- function(script) {
   nm <- sub("\\.R$", "", basename(script))
-  key <- gsub("-", "_", sub("^(model|demo)-", "", nm))
+  key <- gsub("-", "_", sub("^(model|demo|compare)-", "", nm))
   if (startsWith(nm, "model-")) {
     return(paste0("forested_", key, c("_res", "_res_set")))
+  }
+  if (startsWith(nm, "compare-")) {
+    return(paste0("forested_", key, "_results"))
   }
   paste0("forested_", key)
 }
 
-model_scripts <- grep("/(model|demo)-", scripts, value = TRUE)
+model_scripts <- grep("/(model|demo|compare)-", scripts, value = TRUE)
 script_stems <- character()
 for (script in model_scripts) {
   stems <- expected_stem(script)
@@ -74,7 +77,13 @@ for (script in model_scripts) {
 # .Rout logs sit next to the results and aren't checked
 result_files <- list.files(results_dir, full.names = TRUE)
 result_files <- result_files[!grepl("\\.Rout$", result_files)]
-known_stems <- c(script_stems, legacy_results)
+# Comparison scripts also save forested_<key>_compare
+compare_stems <- sub(
+  "_results$",
+  "_compare",
+  grep("_results$", script_stems, value = TRUE)
+)
+known_stems <- c(script_stems, compare_stems, legacy_results)
 
 for (file in result_files) {
   stem <- sub("\\.RData$", "", basename(file))
