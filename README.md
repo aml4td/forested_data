@@ -23,15 +23,15 @@ Naming rules, the script template, and how to add a model are in [CONVENTIONS.md
 
 ## Environment
 
-R and packages are managed with [rig](https://github.com/r-lib/rig) (0.11.1 or later) as a project: `rproj.toml` lists the dependencies and `rproj.lock` pins every version, including the GitHub branches (by commit) and catboost (by URL). Set up the project library in `.rvenv/` with:
+R and packages are managed with [rig](https://github.com/r-lib/rig) (0.11.1 or later) as a project: `rproj.toml` lists the dependencies and `rproj.lock` pins every version, including the GitHub branches (by commit). Set up the project library in `.rvenv/` with:
 
 ```sh
-make env             # rig proj sync, then install libtorch
+make env             # rig proj sync, catboost (macOS), libtorch
 ```
 
 The committed `.Renviron` points R at that library, so `make`, `R`, `Rscript`, and IDEs started at the repo root all use it (`R --vanilla` doesn't).
 
-- **catboost** isn't on CRAN; `rproj.toml` points at its macOS binary in a `catboost` dependency group, which `make env` installs only on macOS. On Linux (e.g. a GPU machine for the deep learning models), `make env` skips it, so everything except `R/model-ctb.R` runs there.
+- **catboost** isn't on CRAN. `make env` installs its macOS binary from the GitHub release (pinned by URL and SHA-256 in the `Makefile`) with `R CMD INSTALL --no-staged-install`, since the binary fails R's staged-install check and rig can't pass that option. On Linux (e.g. a GPU machine for the deep learning models) it's skipped, so everything except `R/model-ctb.R` runs there.
 - **Census key:** `make data` needs `CENSUS_API_KEY` which can be obtained at https://api.census.gov/data/key_signup.html. Put it in the gitignored `.Renviron.local` (or the shell environment), not in `.Renviron`.
 
 ## Running

@@ -118,14 +118,25 @@ $(PLOT_SF):
 	$(call timed_run,R/forested_plot_sf.R,$(call data_rout,R/forested_plot_sf.R))
 
 # catboost's binary tarball fails R's staged-install path check
-# torch downloads libtorch/lantern into its package directory after install.
-# catboost (macOS binary) is an rproj.toml group installed only on macOS.
-ifeq ($(shell uname -s),Darwin)
-SYNC_GROUPS := --group catboost
-endif
+# catboost isn't on CRAN. Its macOS binary fails R's staged-install path check,
+# and rig has no way to pass --no-staged-install, so it's installed here rather
+# than through rproj.toml (macOS only; only R/model-ctb.R needs it). --inexact
+# keeps rig from removing it, since it's not in rproj.lock.
+CATBOOST_URL := https://github.com/catboost/catboost/releases/download/v1.2.10/catboost-R-darwin-universal2-1.2.10.tgz
+CATBOOST_SHA256 := 92a94161882df6b17ad00df888a65812c77e73f2e7084682870538efca8ed790
 
+# torch downloads libtorch/lantern into its package directory after install.
 env:
-	R_INSTALL_STAGED=false rig proj sync $(SYNC_GROUPS)
+	rig proj sync --inexact
+ifeq ($(shell uname -s),Darwin)
+	@if ! $(RSCRIPT) -e 'quit(status = !requireNamespace("catboost", quietly = TRUE))'; then \
+	  tmp=$$(mktemp -d); \
+	  curl -fsSL -o $$tmp/catboost.tgz $(CATBOOST_URL) && \
+	  echo "$(CATBOOST_SHA256)  $$tmp/catboost.tgz" | shasum -a 256 -c - && \
+	  $(R_BIN) CMD INSTALL --no-staged-install -l .rvenv/lib $$tmp/catboost.tgz; \
+	  status=$$?; rm -rf $$tmp; exit $$status; \
+	fi
+endif
 	$(RSCRIPT) -e 'if (!torch::torch_is_installed()) { torch::install_torch() }'
 
 check:
