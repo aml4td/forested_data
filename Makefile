@@ -37,8 +37,8 @@ PLOT_SF := processed-data/forested_plot_sf.RData
 # ------------------------------------------------------------------------------
 # Keys
 
-LINEAR    := logistic glmnet pls
-NONLINEAR := nb fda knn svm
+LINEAR    := logistic glmnet pls svm_linear
+NONLINEAR := nb fda knn svm_nonlinear
 TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe xrf
 NNET      := mlp resnet autoint saint tabicl tabnet tabpfn
@@ -47,7 +47,7 @@ DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
 
 # Keys whose script saves a workflow set (forested_<key>_res_set)
-SET_KEYS := logistic obl mlp resnet pls svm
+SET_KEYS := logistic obl mlp resnet pls svm_linear svm_nonlinear
 
 script_name = $(subst _,-,$(1))
 model_file = $(RESULTS)/forested_$(1)_$(if $(filter $(1),$(SET_KEYS)),res_set,res).RData
@@ -165,4 +165,5 @@ $(foreach k,$(DEMOS),$(eval $(call demo_rule,$(k))))
 
 # These scripts source R/recipes-linear.R, which loads forested_int_form from
 # the interactions demo
-$(call model_file,logistic) $(call model_file,glmnet) $(call model_file,pls): R/recipes-linear.R $(call demo_file,interactions)
+$(call model_file,logistic) $(call model_file,glmnet) $(call model_file,pls) \
+  $(call model_file,svm_linear): R/recipes-linear.R $(call demo_file,interactions)

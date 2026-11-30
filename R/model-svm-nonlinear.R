@@ -95,13 +95,13 @@ forested_svm_poly_bo_res <-
 
 # ------------------------------------------------------------------------------
 
-forested_svm_res_set <-
+forested_svm_nonlinear_res_set <-
   as_workflow_set(
     svm_rbf = forested_svm_rbf_bo_res,
     svm_poly = forested_svm_poly_bo_res
   )
 
-save_results("forested_svm_res_set")
+save_results("forested_svm_nonlinear_res_set")
 
 # ------------------------------------------------------------------------------
 
