@@ -66,6 +66,9 @@ rbe = { git = "https://github.com/tidymodels/rbe.git", rev = "parsnip-registrati
 tabby = { git = "https://github.com/tidymodels/tabby.git", rev = "brulee-pfn", ref = "tidymodels/tabby@brulee-pfn" }
 lme4 = "*"
 splines2 = "*"
+kernlab = "*"
+plsmod = "*"
+mixOmics = { git = "https://github.com/mixOmics-org/mixOmics.git", ref = "mixOmics-org/mixOmics" }
 
 # Not on CRAN, and the URL is the macOS binary, so it's a group that `make env`
 # installs only on macOS. Only R/model-ctb.R needs it.

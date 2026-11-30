@@ -37,7 +37,7 @@ model_labels <- c(
 )
 
 # Keys whose result is already a workflow set
-set_keys <- c("logistic", "obl", "mlp", "resnet", "pls")
+set_keys <- c("logistic", "obl", "mlp", "resnet", "pls", "svm")
 
 # ------------------------------------------------------------------------------
 
