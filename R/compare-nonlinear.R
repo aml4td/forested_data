@@ -23,11 +23,11 @@ forested_nb_res_set <- as_workflow_set("Naive Bayes" = forested_nb_res)
 # ------------------------------------------------------------------------------
 # Restrict previous models to best per class (eg logistic, pls, etc)
 
-previous_best <- 
-  forested_linear_results |> 
-  rank_results(rank_metric = rank_metric) |> 
-  dplyr::filter(.metric == rank_metric) |> 
-  slice_min(mean, by = c(model)) |> 
+previous_best <-
+  forested_linear_results |>
+  rank_results(rank_metric = rank_metric) |>
+  dplyr::filter(.metric == rank_metric) |>
+  slice_min(mean, by = c(model)) |>
   dplyr::select(wflow_id)
 
 # ------------------------------------------------------------------------------
@@ -36,7 +36,7 @@ forested_nonlinear_results <-
   bind_rows(
     forested_linear_results |> inner_join(previous_best, by = "wflow_id"),
     forested_knn_res_set,
-    forested_fda_res_set, 
+    forested_fda_res_set,
     forested_nb_res_set,
     forested_svm_nonlinear_res_set
   )
@@ -65,9 +65,11 @@ combos$label <- forested_nonlinear_results$wflow_id
 # Determine current best
 
 ranked_models <-
-  rank_results(forested_nonlinear_results,
-               rank_metric = rank_metric,
-               select_best = TRUE) |>
+  rank_results(
+    forested_nonlinear_results,
+    rank_metric = rank_metric,
+    select_best = TRUE
+  ) |>
   dplyr::filter(.metric == mtr_info$metric)
 
 if (mtr_info$direction == "minimize") {
@@ -126,7 +128,7 @@ contrast_summary <-
   dplyr::mutate(
     model = gsub(paste(best_id, "vs "), "", contrast),
     pract_equiv = ifelse(pract_equiv < 0.01, 0.01, pract_equiv)
-  )  |>
+  ) |>
   dplyr::select(
     model,
     probability,
@@ -142,15 +144,19 @@ contrast_summary <-
 
 nonlinear_compare_res <-
   dplyr::full_join(score_post, contrast_summary, by = "model") |>
-  dplyr::relocate(model, class, engine) |> 
+  dplyr::relocate(model, class, engine) |>
   mutate(
     model = if_else(is.na(model), best_id, model), # <- winner
-  ) |> 
-  arrange(model) |> 
-  dplyr::select(-ends_with("_diff"), -probability, -size) |> 
+  ) |>
+  arrange(model) |>
+  dplyr::select(-ends_with("_diff"), -probability, -size) |>
   mutate(
     model = if_else(grepl("PLS", model), "PLS", model),
-    model = if_else(grepl("SVM (Linear)", model, fixed = TRUE), "SVM (Linear)", model),
+    model = if_else(
+      grepl("SVM (Linear)", model, fixed = TRUE),
+      "SVM (Linear)",
+      model
+    ),
     model = reorder(model, median)
   )
 
@@ -161,9 +167,9 @@ p_brier <-
   geom_errorbar(aes(xmin = lower, xmax = upper), width = 1 / 2) +
   labs(y = NULL, x = "Brier Score") +
   theme(
-    plot.margin = margin(t = 10, r = 2, b = 10, l = 10, unit = "pt"), 
+    plot.margin = margin(t = 10, r = 2, b = 10, l = 10, unit = "pt"),
     legend.position = "top"
-  ) 
+  )
 
 p_brier_diff <-
   nonlinear_compare_res |>
@@ -182,6 +188,12 @@ p_nonlinear_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 
 # ------------------------------------------------------------------------------
 
+forested_nonlinear_results <-
+  forested_nonlinear_results |>
+  dplyr::filter(
+    wflow_id %in% c("KNN", "FDA", "Naive Bayes", "SVM (RBF)", "SVM (Poly)")
+  )
+
 save_results("forested_nonlinear_results")
 save_results("p_nonlinear_compare", "nonlinear_compare_res")
 
@@ -192,4 +204,3 @@ sessioninfo::session_info()
 if (!interactive()) {
   q("no")
 }
-
