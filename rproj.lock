@@ -18,6 +18,10 @@ name = "C50"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "S7"
+constraint = ">= 1.0.0"
+
+[[targets.direct_dependencies]]
 name = "aorsf"
 constraint = "*"
 
@@ -5179,6 +5183,10 @@ bioc-version = "3.23"
 [[targets.direct_dependencies]]
 name = "C50"
 constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "S7"
+constraint = ">= 1.0.0"
 
 [[targets.direct_dependencies]]
 name = "aorsf"
@@ -10388,6 +10396,10 @@ name = "C50"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "S7"
+constraint = ">= 1.0.0"
+
+[[targets.direct_dependencies]]
 name = "aorsf"
 constraint = "*"
 
@@ -15551,6 +15563,10 @@ name = "C50"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "S7"
+constraint = ">= 1.0.0"
+
+[[targets.direct_dependencies]]
 name = "aorsf"
 constraint = "*"
 
@@ -16128,11 +16144,11 @@ metadata = { RemoteHash = "61841e3e6edba056a88355a3f1d6698ab8d5d9cb3c05f2af0ec5a
 [[targets.packages]]
 package = "litedown"
 version = "1.0"
-binary = false
-platform = "source"
+binary = true
+platform = "x86_64-w64-mingw32"
 dependencies = ["xfun"]
-sources = ["https://p3m.dev/cran/2026-11-03/src/contrib/litedown_1.0.tar.gz"]
-target = "src/litedown_1.0-1ebbc393.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-03/bin/windows/contrib/4.6/litedown_1.0.zip"]
+target = "bin/windows/4.6/litedown_1.0-1ebbc393.zip"
 groups = ["main"]
 metadata = { RemoteHash = "9261b3fe6a92adc04aa4c2fa99e240a8981ee4a077ce29deaf00717c7daa32f0" }
 
