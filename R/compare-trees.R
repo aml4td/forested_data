@@ -9,6 +9,8 @@ equiv <- 0.01
 
 load("results/forested_linear_results.RData")
 load("results/forested_nonlinear_results.RData")
+load("results/forested_nnet_results.RData")
+
 load("results/forested_cart_res.RData")
 load("results/forested_c5_res.RData")
 load("results/forested_c5rules_res.RData")
@@ -213,17 +215,28 @@ p_tree_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 
 # ------------------------------------------------------------------------------
 
+obl_best <-
+  forested_obl_res_set |>
+  rank_results(rank_metric = rank_metric) |>
+  dplyr::filter(.metric == rank_metric) |>
+  slice_min(mean, by = c(model)) |>
+  dplyr::select(wflow_id)
+
+obl_res_set <-
+  forested_obl_res_set |>
+  inner_join(obl_best, by = "wflow_id") 
+
 tree_ids <-
   c(
     "CART",
     "CIT",
-    grep("C5", forested_trees_results$wflow_id, value = TRUE),
-    grep("Obl", forested_trees_results$wflow_id, value = TRUE)
+    grep("C5", forested_trees_results$wflow_id, value = TRUE)
   )
 
 forested_trees_results <-
   forested_trees_results |>
-  dplyr::filter(wflow_id %in% tree_ids)
+  dplyr::filter(wflow_id %in% tree_ids) |>
+  bind_rows(obl_res_set)
 
 save_results("forested_trees_results")
 save_results(c("tree_compare_res", "p_tree_compare"), "forested_trees_compare")

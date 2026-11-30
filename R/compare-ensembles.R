@@ -9,8 +9,9 @@ equiv <- 0.01
 
 load("results/forested_linear_results.RData")
 load("results/forested_nonlinear_results.RData")
-load("results/forested_trees_results.RData")
 load("results/forested_nnet_results.RData")
+load("results/forested_trees_results.RData")
+
 load("results/forested_cart_bag_res.RData")
 load("results/forested_rf_res.RData")
 load("results/forested_rf_obl_res.RData")
@@ -19,6 +20,7 @@ load("results/forested_bart_res.RData")
 load("results/forested_crf_res.RData")
 load("results/forested_xgb_res.RData")
 load("results/forested_lgb_res.RData")
+load("results/forested_rbe_res.RData")
 
 # ------------------------------------------------------------------------------
 # Convert some basic results into workflow sets
@@ -33,6 +35,7 @@ forested_bart_res_set <- as_workflow_set(BART = forested_bart_res)
 forested_crf_res_set <- as_workflow_set("RF (CI)" = forested_crf_res)
 forested_xgb_res_set <- as_workflow_set(XGBoost = forested_xgb_res)
 forested_lgb_res_set <- as_workflow_set(LightGBM = forested_lgb_res)
+forested_rbe_res_set <- as_workflow_set(RuleFit = forested_rbe_res)
 
 # ------------------------------------------------------------------------------
 # Restrict previous models to best per class (eg logistic, pls, etc)
@@ -41,7 +44,6 @@ previous_best <-
   bind_rows(
     forested_linear_results,
     forested_nonlinear_results,
-    forested_trees_results,
     forested_nnet_results
   ) |>
   rank_results(rank_metric = rank_metric) |>
@@ -53,10 +55,10 @@ previous_res_set <-
   bind_rows(
     forested_linear_results,
     forested_nonlinear_results,
-    forested_trees_results,
     forested_nnet_results
   ) |>
   inner_join(previous_best, by = "wflow_id") |>
+  bind_rows(forested_trees_results) |>
   mutate(
     wflow_id = if_else(grepl("PLS", wflow_id), "PLS", wflow_id),
     wflow_id = if_else(
@@ -78,7 +80,8 @@ forested_ensembles_results <-
     forested_bart_res_set,
     forested_crf_res_set,
     forested_xgb_res_set,
-    forested_lgb_res_set
+    forested_lgb_res_set,
+    forested_rbe_res_set
   )
 
 # ------------------------------------------------------------------------------
@@ -231,7 +234,8 @@ p_ensemble_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 # Did we drop CART models? and C5.0rules? etc?
 
 ensemble_ids <-
-  c("CART (bagged)", "RF", "RF (Obl)", "RF (randomized)", "BART", "RF (CI)")
+  c("CART (bagged)", "RF", "RF (Obl)", "RF (randomized)", "BART", "RF (CI)", 
+    "RuleFit", "XGBoost", "LightGBM")
 forested_ensembles_results <-
   forested_ensembles_results |>
   dplyr::filter(wflow_id %in% ensemble_ids)
