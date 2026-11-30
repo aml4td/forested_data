@@ -33,3 +33,15 @@ save_results <- function(objects, file_stem = objects[[1]]) {
   cli::cli_inform("Saved {.file {file}}.")
   invisible(file)
 }
+
+# ------------------------------------------------------------------------------
+
+set_device <- function() {
+  if (torch::cuda_is_available()) {
+    return("cuda")
+  }
+  if (torch::backends_mps_is_available()) {
+    return("mps")
+  }
+  "cpu"
+}
