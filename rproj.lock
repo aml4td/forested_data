@@ -313,16 +313,16 @@ metadata = { RemoteHash = "4ebaab2c3f8527871655246b62abd060bc75dae1cec7f962ca475
 [[targets.packages]]
 package = "stars"
 version = "0.7-3"
-binary = true
-platform = "aarch64-apple-darwin"
+binary = false
+platform = "source"
 dependencies = [
     "units",
     "sf",
     "rlang",
     "abind",
 ]
-sources = ["https://p3m.dev/cran/2026-07-21/bin/macosx/sonoma-arm64/contrib/4.6/stars_0.7-3.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/stars_0.7-3-83a3552a.tgz"
+sources = ["https://p3m.dev/cran/2026-07-21/src/contrib/stars_0.7-3.tar.gz"]
+target = "src/stars_0.7-3-83a3552a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "a691605aec9fcdb7d05c2db64c0d4f48fa608702388f2310888d595b7dfe1f19" }
 
@@ -872,7 +872,7 @@ metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ece
 
 [[targets.packages]]
 package = "lorax"
-version = "0.3.0"
+version = "0.3.0.9000"
 binary = false
 platform = "source"
 dependencies = [
@@ -885,10 +885,10 @@ dependencies = [
     "purrr",
     "rlang",
 ]
-sources = ["https://p3m.dev/cran/2026-11-25/src/contrib/lorax_0.3.0.tar.gz"]
-target = "src/lorax_0.3.0-b6f4d466.tar.gz"
+sources = ["git+https://github.com/tidymodels/lorax.git#commit=67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"]
+target = "git/github/tidymodels/lorax/67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"
 groups = ["main"]
-metadata = { RemoteHash = "bb1a29cc8bf62287a00dc106e23e2f946d634d013d93556e9c1bafe9478c69d8" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/lorax", RemoteSha = "67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/lorax.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "questionr"
@@ -6044,7 +6044,7 @@ metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ece
 
 [[targets.packages]]
 package = "lorax"
-version = "0.3.0"
+version = "0.3.0.9000"
 binary = false
 platform = "source"
 dependencies = [
@@ -6057,10 +6057,10 @@ dependencies = [
     "purrr",
     "rlang",
 ]
-sources = ["https://p3m.dev/cran/2026-11-25/src/contrib/lorax_0.3.0.tar.gz"]
-target = "src/lorax_0.3.0-b6f4d466.tar.gz"
+sources = ["git+https://github.com/tidymodels/lorax.git#commit=67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"]
+target = "git/github/tidymodels/lorax/67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"
 groups = ["main"]
-metadata = { RemoteHash = "bb1a29cc8bf62287a00dc106e23e2f946d634d013d93556e9c1bafe9478c69d8" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/lorax", RemoteSha = "67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/lorax.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "questionr"
@@ -11250,9 +11250,9 @@ metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ece
 
 [[targets.packages]]
 package = "lorax"
-version = "0.3.0"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
+version = "0.3.0.9000"
+binary = false
+platform = "source"
 dependencies = [
     "partykit",
     "tibble",
@@ -11263,10 +11263,10 @@ dependencies = [
     "purrr",
     "rlang",
 ]
-sources = ["https://p3m.dev/cran/2026-11-25/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/lorax_0.3.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/lorax_0.3.0-b6f4d466.tar.gz"
+sources = ["git+https://github.com/tidymodels/lorax.git#commit=67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"]
+target = "git/github/tidymodels/lorax/67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"
 groups = ["main"]
-metadata = { RemoteHash = "bb1a29cc8bf62287a00dc106e23e2f946d634d013d93556e9c1bafe9478c69d8" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/lorax", RemoteSha = "67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/lorax.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "questionr"
@@ -16417,9 +16417,9 @@ metadata = { RemoteHash = "1c55905d3efc3d5c199ceb0bd12218e97f0d4c64df6038ff41ece
 
 [[targets.packages]]
 package = "lorax"
-version = "0.3.0"
-binary = true
-platform = "x86_64-w64-mingw32"
+version = "0.3.0.9000"
+binary = false
+platform = "source"
 dependencies = [
     "partykit",
     "tibble",
@@ -16430,10 +16430,10 @@ dependencies = [
     "purrr",
     "rlang",
 ]
-sources = ["https://p3m.dev/cran/2026-11-25/bin/windows/contrib/4.6/lorax_0.3.0.zip"]
-target = "bin/windows/4.6/lorax_0.3.0-b6f4d466.zip"
+sources = ["git+https://github.com/tidymodels/lorax.git#commit=67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"]
+target = "git/github/tidymodels/lorax/67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc"
 groups = ["main"]
-metadata = { RemoteHash = "bb1a29cc8bf62287a00dc106e23e2f946d634d013d93556e9c1bafe9478c69d8" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/lorax", RemoteSha = "67b2bf8b5c8268306f0f2e2de2f936033f7bc1cc", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/lorax.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "questionr"
