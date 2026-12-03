@@ -1,6 +1,6 @@
 source("R/setup.R")
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 

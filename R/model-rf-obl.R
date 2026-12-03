@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(bonsai)
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 

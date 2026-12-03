@@ -3,7 +3,7 @@ library(bestNormalize)
 library(embed)
 library(finetune)
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 

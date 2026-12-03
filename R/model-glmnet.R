@@ -1,6 +1,6 @@
 source("R/setup.R")
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # bare_rec, transformed_rec, forested_rec, forested_int_rec, and
 # forested_spline_rec

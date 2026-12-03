@@ -313,16 +313,16 @@ metadata = { RemoteHash = "4ebaab2c3f8527871655246b62abd060bc75dae1cec7f962ca475
 [[targets.packages]]
 package = "stars"
 version = "0.7-3"
-binary = false
-platform = "source"
+binary = true
+platform = "aarch64-apple-darwin"
 dependencies = [
     "units",
     "sf",
     "rlang",
     "abind",
 ]
-sources = ["https://p3m.dev/cran/2026-07-21/src/contrib/stars_0.7-3.tar.gz"]
-target = "src/stars_0.7-3-83a3552a.tar.gz"
+sources = ["https://p3m.dev/cran/2026-07-21/bin/macosx/sonoma-arm64/contrib/4.6/stars_0.7-3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/stars_0.7-3-83a3552a.tgz"
 groups = ["main"]
 metadata = { RemoteHash = "a691605aec9fcdb7d05c2db64c0d4f48fa608702388f2310888d595b7dfe1f19" }
 
@@ -3274,10 +3274,10 @@ dependencies = [
     "Cubist",
     "rlang",
 ]
-sources = ["git+https://github.com/topepo/C5.0.git#commit=19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"]
-target = "git/github/topepo/C5.0/19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"
+sources = ["git+https://github.com/topepo/C5.0.git#commit=fa0f86d4d2dfe281832a7467f996d66682c0bd57"]
+target = "git/github/topepo/C5.0/fa0f86d4d2dfe281832a7467f996d66682c0bd57"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "19c29e2577a673f3251ae9a5099f0ddf15fbb8ba", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
+metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "fa0f86d4d2dfe281832a7467f996d66682c0bd57", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
 
 [[targets.packages]]
 package = "RcppParallel"
@@ -8474,10 +8474,10 @@ dependencies = [
     "Cubist",
     "rlang",
 ]
-sources = ["git+https://github.com/topepo/C5.0.git#commit=19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"]
-target = "git/github/topepo/C5.0/19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"
+sources = ["git+https://github.com/topepo/C5.0.git#commit=fa0f86d4d2dfe281832a7467f996d66682c0bd57"]
+target = "git/github/topepo/C5.0/fa0f86d4d2dfe281832a7467f996d66682c0bd57"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "19c29e2577a673f3251ae9a5099f0ddf15fbb8ba", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
+metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "fa0f86d4d2dfe281832a7467f996d66682c0bd57", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
 
 [[targets.packages]]
 package = "discrim"
@@ -13652,10 +13652,10 @@ dependencies = [
     "Cubist",
     "rlang",
 ]
-sources = ["git+https://github.com/topepo/C5.0.git#commit=19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"]
-target = "git/github/topepo/C5.0/19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"
+sources = ["git+https://github.com/topepo/C5.0.git#commit=fa0f86d4d2dfe281832a7467f996d66682c0bd57"]
+target = "git/github/topepo/C5.0/fa0f86d4d2dfe281832a7467f996d66682c0bd57"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "19c29e2577a673f3251ae9a5099f0ddf15fbb8ba", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
+metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "fa0f86d4d2dfe281832a7467f996d66682c0bd57", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
 
 [[targets.packages]]
 package = "discrim"
@@ -18819,10 +18819,10 @@ dependencies = [
     "Cubist",
     "rlang",
 ]
-sources = ["git+https://github.com/topepo/C5.0.git#commit=19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"]
-target = "git/github/topepo/C5.0/19c29e2577a673f3251ae9a5099f0ddf15fbb8ba"
+sources = ["git+https://github.com/topepo/C5.0.git#commit=fa0f86d4d2dfe281832a7467f996d66682c0bd57"]
+target = "git/github/topepo/C5.0/fa0f86d4d2dfe281832a7467f996d66682c0bd57"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "19c29e2577a673f3251ae9a5099f0ddf15fbb8ba", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
+metadata = { RemoteHost = "github.com", RemoteRef = "save-weights", RemoteRepo = "topepo/C5.0", RemoteSha = "fa0f86d4d2dfe281832a7467f996d66682c0bd57", RemoteType = "github", RemoteUrl = "https://github.com/topepo/C5.0.git", RemoteUsername = "topepo" }
 
 [[targets.packages]]
 package = "discrim"

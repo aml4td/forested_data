@@ -81,7 +81,7 @@ Saved 'results/forested_fda_res.RData'.
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
  version  R version 4.6.2 (2026-10-29)
- os       macOS Tahoe 26.6
+ os       macOS Golden Gate 27.2
  system   aarch64, darwin23
  ui       X11
  language (EN)
@@ -89,8 +89,8 @@ Saved 'results/forested_fda_res.RData'.
  ctype    en_US.UTF-8
  tz       America/New_York
  date     2026-11-30
- pandoc   3.7.0.2 @ /opt/homebrew/bin/pandoc
- quarto   1.8.27 @ /usr/local/bin/quarto
+ pandoc   3.9 @ /opt/homebrew/bin/pandoc
+ quarto   1.10.15 @ /usr/local/bin/quarto
 
 ─ Packages ───────────────────────────────────────────────────────────────────
  ! package       * version    date (UTC) lib source
@@ -193,4 +193,4 @@ Saved 'results/forested_fda_res.RData'.
 + }
 > proc.time()
    user  system elapsed 
- 11.292  36.761 170.587 
+ 11.692  36.343 193.717 

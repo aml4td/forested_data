@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(lorax)
 
-mirai::daemons(parallel::detectCores())
+# mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ c5_extract <- function(x) {
   mold <- x$pre$mold
   train_data <- dplyr::bind_cols(mold$outcomes, mold$predictors)
   fit <- extract_fit_engine(x)
-  fit <- lorax:::as.party.C5.0(fit, data = train_data)
+  fit <- C50:::as.party.C5.0(fit, data = train_data)
   preds <- active_predictors(fit) |>
     dplyr::mutate(
       .estimate = purrr::map_int(active_predictors, length),
@@ -47,12 +47,13 @@ c5_extract <- function(x) {
   dplyr::bind_rows(preds, rules)
 }
 
+set.seed(12)
 forested_c5_res <-
   c5_wflow |>
   tune_grid(
     resamples = forested_rs,
     grid = 25,
-    control = control_grid(
+    control = control_grid(verbose = TRUE,
       save_pred = TRUE,
       save_workflow = TRUE,
       extract = c5_extract,

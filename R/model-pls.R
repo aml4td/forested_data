@@ -1,7 +1,7 @@
 source("R/setup.R")
 library(plsmod)
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 

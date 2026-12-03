@@ -2,7 +2,7 @@ source("R/setup.R")
 library(bonsai)
 library(tabnet)
 
-# daemons(parallel::detectCores())
+# daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 

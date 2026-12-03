@@ -2,7 +2,7 @@ source("R/setup.R")
 library(bonsai)
 library(lorax)
 
-mirai::daemons(parallel::detectCores())
+mirai::daemons(parallel::detectCores() - 2)
 
 # ------------------------------------------------------------------------------
 
