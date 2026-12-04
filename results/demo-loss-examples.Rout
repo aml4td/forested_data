@@ -59,7 +59,8 @@ Registered S3 method overwritten by 'butcher':
 +     optimizer = "SGD",
 +     verbose = FALSE,
 +     rate_schedule = "step",
-+     batch_size = ceiling(nrow(forested_train))
++     batch_size = ceiling(nrow(forested_train)),
++     device = "cpu"
 +   ) |>
 +   set_mode("classification")
 > 
@@ -78,7 +79,8 @@ Registered S3 method overwritten by 'butcher':
 +     optimizer = "SGD",
 +     verbose = FALSE,
 +     rate_schedule = "step",
-+     batch_size = 2^6
++     batch_size = 2^6,
++     device = "cpu"
 +   ) |>
 +   set_mode("classification")
 > 
@@ -97,7 +99,8 @@ Registered S3 method overwritten by 'butcher':
 +     verbose = FALSE,
 +     rate_schedule = "step",
 +     batch_size = 2^6,
-+     momentum = 0.8
++     momentum = 0.8,
++     device = "cpu"
 +   ) |>
 +   set_mode("classification")
 > 
@@ -115,7 +118,8 @@ Registered S3 method overwritten by 'butcher':
 +     optimizer = "LBFGS",
 +     verbose = FALSE,
 +     rate_schedule = "step",
-+     batch_size = ceiling(nrow(forested_train))
++     batch_size = ceiling(nrow(forested_train)),
++     device = "cpu"
 +   ) |>
 +   set_mode("classification")
 > 
@@ -127,7 +131,7 @@ Registered S3 method overwritten by 'butcher':
 > 
 > # ------------------------------------------------------------------------------
 > 
-> # set.seed(548)
+> set.seed(548)
 > set.seed(12)
 > seeds <- sample.int(1000, 5)
 > seeds <- seeds[seq_len(5)]
@@ -264,7 +268,7 @@ Saved 'results/forested_loss_examples.RData'.
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-03
+ date     2026-12-04
  pandoc   3.9 @ /opt/homebrew/bin/pandoc
  quarto   1.10.15 @ /usr/local/bin/quarto
 
@@ -394,4 +398,4 @@ Saved 'results/forested_loss_examples.RData'.
 + }
 > proc.time()
    user  system elapsed 
- 89.178   9.665 126.380 
+ 65.982   3.118  69.266 

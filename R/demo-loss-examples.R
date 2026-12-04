@@ -23,7 +23,8 @@ nnet_gd_spec <-
     optimizer = "SGD",
     verbose = FALSE,
     rate_schedule = "step",
-    batch_size = ceiling(nrow(forested_train))
+    batch_size = ceiling(nrow(forested_train)),
+    device = "cpu"
   ) |>
   set_mode("classification")
 
@@ -42,7 +43,8 @@ nnet_sgd_nomo_spec <-
     optimizer = "SGD",
     verbose = FALSE,
     rate_schedule = "step",
-    batch_size = 2^6
+    batch_size = 2^6,
+    device = "cpu"
   ) |>
   set_mode("classification")
 
@@ -61,7 +63,8 @@ nnet_sgd_spec <-
     verbose = FALSE,
     rate_schedule = "step",
     batch_size = 2^6,
-    momentum = 0.8
+    momentum = 0.8,
+    device = "cpu"
   ) |>
   set_mode("classification")
 
@@ -79,7 +82,8 @@ nnet_lbfgs_spec <-
     optimizer = "LBFGS",
     verbose = FALSE,
     rate_schedule = "step",
-    batch_size = ceiling(nrow(forested_train))
+    batch_size = ceiling(nrow(forested_train)),
+    device = "cpu"
   ) |>
   set_mode("classification")
 
@@ -91,7 +95,7 @@ nnet_lbfgs_wflow <- workflow(forested_rec, nnet_lbfgs_spec)
 
 # ------------------------------------------------------------------------------
 
-# set.seed(548)
+set.seed(548)
 set.seed(12)
 seeds <- sample.int(1000, 5)
 seeds <- seeds[seq_len(5)]
