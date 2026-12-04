@@ -3511,10 +3511,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
-target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=edb72d83abb25f8069e9d12ee3589adc7513ee4b"]
+target = "git/github/tidymodels/tabby/edb72d83abb25f8069e9d12ee3589adc7513ee4b"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/tabby", RemoteSha = "edb72d83abb25f8069e9d12ee3589adc7513ee4b", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -8714,10 +8714,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
-target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=edb72d83abb25f8069e9d12ee3589adc7513ee4b"]
+target = "git/github/tidymodels/tabby/edb72d83abb25f8069e9d12ee3589adc7513ee4b"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/tabby", RemoteSha = "edb72d83abb25f8069e9d12ee3589adc7513ee4b", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -13889,10 +13889,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
-target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=edb72d83abb25f8069e9d12ee3589adc7513ee4b"]
+target = "git/github/tidymodels/tabby/edb72d83abb25f8069e9d12ee3589adc7513ee4b"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/tabby", RemoteSha = "edb72d83abb25f8069e9d12ee3589adc7513ee4b", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
@@ -19056,10 +19056,10 @@ dependencies = [
     "hardhat",
     "purrr",
 ]
-sources = ["git+https://github.com/tidymodels/tabby.git#commit=07b06606c415b43b542f8c382cd209b744c2ea3f"]
-target = "git/github/tidymodels/tabby/07b06606c415b43b542f8c382cd209b744c2ea3f"
+sources = ["git+https://github.com/tidymodels/tabby.git#commit=edb72d83abb25f8069e9d12ee3589adc7513ee4b"]
+target = "git/github/tidymodels/tabby/edb72d83abb25f8069e9d12ee3589adc7513ee4b"
 groups = ["main"]
-metadata = { RemoteHost = "github.com", RemoteRef = "brulee-pfn", RemoteRepo = "tidymodels/tabby", RemoteSha = "07b06606c415b43b542f8c382cd209b744c2ea3f", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
+metadata = { RemoteHost = "github.com", RemoteRepo = "tidymodels/tabby", RemoteSha = "edb72d83abb25f8069e9d12ee3589adc7513ee4b", RemoteType = "github", RemoteUrl = "https://github.com/tidymodels/tabby.git", RemoteUsername = "tidymodels" }
 
 [[targets.packages]]
 package = "uniLasso"
