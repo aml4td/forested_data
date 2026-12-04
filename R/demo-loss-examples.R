@@ -11,18 +11,18 @@ forested_rec <-
 
 nnet_gd_spec <-
   mlp(
-    hidden_units = c(30, 5),
-    penalty = 0.15,
-    learn_rate = 0.1,
+    hidden_units = c(8, 12),
+    penalty = 0.0000002,
+    learn_rate = 0.0237,
     epochs = 100,
-    activation = c("relu", "relu")
+    activation = c("tanhshrink", "elu")
   ) |>
   set_engine(
     "brulee",
     stop_iter = 5,
     optimizer = "SGD",
     verbose = FALSE,
-    rate_schedule = "step",
+    rate_schedule = "none",
     batch_size = ceiling(nrow(forested_train)),
     device = "cpu"
   ) |>
@@ -31,57 +31,57 @@ nnet_gd_spec <-
 
 nnet_sgd_nomo_spec <-
   mlp(
-    hidden_units = c(30, 5),
-    penalty = 0.15,
-    learn_rate = 0.1,
+    hidden_units = c(8, 12),
+    penalty = 0.0000002,
+    learn_rate = 0.0237,
     epochs = 100,
-    activation = c("relu", "relu")
+    activation = c("tanhshrink", "elu")
   ) |>
   set_engine(
     "brulee",
     stop_iter = 5,
     optimizer = "SGD",
     verbose = FALSE,
-    rate_schedule = "step",
-    batch_size = 2^6,
+    rate_schedule = "none",
+    batch_size = 29,
     device = "cpu"
   ) |>
   set_mode("classification")
 
 nnet_sgd_spec <-
   mlp(
-    hidden_units = c(30, 5),
-    penalty = 0.15,
-    learn_rate = 0.1,
+    hidden_units = c(8, 12),
+    penalty = 0.0000002,
+    learn_rate = 0.0237,
     epochs = 100,
-    activation = c("relu", "relu")
+    activation = c("tanhshrink", "elu")
   ) |>
   set_engine(
     "brulee",
     stop_iter = 5,
     optimizer = "SGD",
     verbose = FALSE,
-    rate_schedule = "step",
-    batch_size = 2^6,
-    momentum = 0.8,
+    rate_schedule = "none",
+    batch_size = 29,
+    momentum = 0.935,
     device = "cpu"
   ) |>
   set_mode("classification")
 
 nnet_lbfgs_spec <-
   mlp(
-    hidden_units = c(30, 5),
-    penalty = 0.15,
-    learn_rate = 0.1,
+    hidden_units = c(8, 12),
+    penalty = 0.0000002,
+    learn_rate = 0.0237,
     epochs = 100,
-    activation = c("relu", "relu")
+    activation = c("tanhshrink", "elu")
   ) |>
   set_engine(
     "brulee",
     stop_iter = 5,
     optimizer = "LBFGS",
     verbose = FALSE,
-    rate_schedule = "step",
+    rate_schedule = "none",
     batch_size = ceiling(nrow(forested_train)),
     device = "cpu"
   ) |>
@@ -96,7 +96,6 @@ nnet_lbfgs_wflow <- workflow(forested_rec, nnet_lbfgs_spec)
 # ------------------------------------------------------------------------------
 
 set.seed(548)
-set.seed(12)
 seeds <- sample.int(1000, 5)
 seeds <- seeds[seq_len(5)]
 
@@ -190,15 +189,6 @@ optimizers <-
   ) |>
   filter(epoch <= stop_epoch)
 
-# optimizers |>
-#   ggplot(aes(epoch, loss_norm, col = seed, group = seed)) +
-#   geom_line(show.legend = FALSE,
-#             linewidth = 1,
-#             alpha = 1 / 2) +
-#   facet_wrap(~ method, scale = "free_x", nrow = 1) +
-#   scale_x_continuous(breaks = pretty_breaks()) +
-#   labs(x = "Epochs", y = "Cross-Entropy (Validation)")
-
 optimizer_times <-
   all_raw_res |>
   filter(epoch == 0) |>
@@ -225,3 +215,4 @@ sessioninfo::session_info()
 if (!interactive()) {
   q("no")
 }
+
