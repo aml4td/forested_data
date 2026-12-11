@@ -14,6 +14,7 @@ Model results for the forested classification example in [Applied Machine Learni
 | `R/model-<key>.R` | One model each → `results/forested_<key>_res.RData` (or `_res_set`) |
 | `R/demo-<key>.R` | Non-model outputs used in the book → `results/forested_<key>.RData` |
 | `R/qc_names.R` | Naming and file-size checks |
+| `R/lock-packages.R` | `lock_packages()`: the packages in `rproj.lock` as a data frame; `make packages` prints a table |
 | `processed-data/` | Data used by all scripts |
 | `results/` | Committed results, plus each script's `.Rout` log |
 | `timings.log` | Run times appended by `make` |
@@ -66,6 +67,16 @@ rig proj remove kernlab
 
 Commit `rproj.toml` and `rproj.lock` together.
 
+### Listing the packages
+
+`make packages` prints a markdown table of the packages in `rproj.toml` with the versions and sources that are locked for the current platform. For other tables, `lock_packages()` returns one row for each of the packages in the lock file (including dependencies):
+
+```r
+source("R/lock-packages.R")
+pkgs <- lock_packages()
+pkgs |> dplyr::filter(source == "GitHub") |> dplyr::select(package, version, repo, ref, commit)
+```
+
 ### Updating the lock file
 
 `rproj.lock` keeps every version it has pinned until asked to change. GitHub branches are pinned to the commit they were at when added, so new commits on the branch aren't picked up automatically.
@@ -88,6 +99,7 @@ make list            # keys, scripts, and result files
 make trees           # one group, full data
 make                 # everything missing or out of date, full data (hours)
 make check           # naming and size checks
+make packages        # table of the packages in rproj.toml
 ```
 
 Scripts run serially from the repo root. `make` prints a timestamped line when each script starts and finishes, writes the script's `.Rout` log to `results/`, and appends the run time to `timings.log`.

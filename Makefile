@@ -7,6 +7,7 @@
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
 #   make env             # install packages from rproj.lock (rig proj sync)
 #   make check           # naming / size checks (R/qc_names.R)
+#   make packages        # table of the packages in rproj.toml, as locked (R/lock-packages.R)
 #   make list            # show keys, scripts, and result files
 #
 # * Packages come from the rig project library (.rvenv/lib, see rproj.toml).
@@ -112,7 +113,7 @@ data_rout = processed-data/$(notdir $(1:.R=.Rout))
 GROUPS := linear nonlinear trees ensembles nnet demos
 
 .PHONY: all models compares $(GROUPS) \
-  data env check list help
+  data env check packages list help
 
 all: models demos compares
 models: $(call model_files,$(MODEL_KEYS))
@@ -162,13 +163,18 @@ endif
 check:
 	$(RSCRIPT) R/qc_names.R
 
+# Prints a markdown table; lock_packages() in the script returns the full
+# data frame.
+packages:
+	@$(RSCRIPT) R/lock-packages.R
+
 list:
 	@$(foreach k,$(MODEL_KEYS),printf '%-15s R/%-26s %s\n' "$(k)" "model-$(call script_name,$(k)).R" "$(call model_file,$(k))";)
 	@$(foreach k,$(DEMOS),printf '%-15s R/%-26s %s\n' "$(k)" "demo-$(call script_name,$(k)).R" "$(call demo_file,$(k))";)
 	@$(foreach k,$(COMPARES),printf '%-15s R/%-26s %s\n' "$(k)" "compare-$(call script_name,$(k)).R" "$(call compare_file,$(k))";)
 
 help:
-	@sed -n '2,10p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '2,11p' Makefile | sed 's/^# \{0,1\}//'
 
 .NOTPARALLEL:
 .DELETE_ON_ERROR:

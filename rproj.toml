@@ -71,6 +71,8 @@ kernlab = "*"
 plsmod = "*"
 mixOmics = { git = "https://github.com/mixOmics-org/mixOmics.git", ref = "mixOmics-org/mixOmics" }
 tidyposterior = "*"
+RcppTOML = "*"
+knitr = "*"
 
 [tool.rig]
 r-versions = ["4.6"]
