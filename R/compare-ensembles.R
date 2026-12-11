@@ -234,8 +234,17 @@ p_ensemble_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 # Did we drop CART models? and C5.0rules? etc?
 
 ensemble_ids <-
-  c("CART (bagged)", "RF", "RF (Obl)", "RF (randomized)", "BART", "RF (CI)", 
-    "RuleFit", "XGBoost", "LightGBM")
+  c(
+    "CART (bagged)",
+    "RF",
+    "RF (Obl)",
+    "RF (randomized)",
+    "BART",
+    "RF (CI)",
+    "RuleFit",
+    "XGBoost",
+    "LightGBM"
+  )
 forested_ensembles_results <-
   forested_ensembles_results |>
   dplyr::filter(wflow_id %in% ensemble_ids)

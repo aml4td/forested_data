@@ -53,7 +53,8 @@ forested_c5_res <-
   tune_grid(
     resamples = forested_rs,
     grid = 25,
-    control = control_grid(verbose = TRUE,
+    control = control_grid(
+      verbose = TRUE,
       save_pred = TRUE,
       save_workflow = TRUE,
       extract = c5_extract,

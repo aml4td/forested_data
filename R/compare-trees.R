@@ -224,7 +224,7 @@ obl_best <-
 
 obl_res_set <-
   forested_obl_res_set |>
-  inner_join(obl_best, by = "wflow_id") 
+  inner_join(obl_best, by = "wflow_id")
 
 tree_ids <-
   c(

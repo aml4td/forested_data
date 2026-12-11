@@ -6,8 +6,11 @@
 #   pkgs |> dplyr::filter(direct) |> dplyr::select(package, version, source)
 #
 # Sourcing this file only defines the functions. Running it as a script
-# (`make packages`, or `Rscript R/lock-packages.R` from the repo root) prints a
-# markdown table of the packages listed in rproj.toml.
+# (`make packages`, or `Rscript R/lock-packages.R` from the repo root) saves the
+# tibble of all locked packages as `forested_packages` and a one-row tibble
+# about the machine (OS, R version, ...) as `forested_platform` in
+# results/forested_packages.RData, and prints a markdown table of the packages
+# listed in rproj.toml.
 
 # The lock file has one set of packages per platform ("target"). This picks the
 # one for the machine that R is running on, e.g. "aarch64-apple-darwin".
@@ -127,12 +130,54 @@ lock_packages <- function(file = "rproj.lock", platform = NULL) {
   res[order(tolower(res$package)), ]
 }
 
+#' @return A one-row tibble describing the machine and R installation that R
+#'   is running on: `r_version`, `os`, `system` (architecture and OS build),
+#'   `cores`, `blas`, `lapack`, `lapack_version`, `locale`, `tz`, `pandoc`,
+#'   `quarto`, and `date`.
+lock_environment <- function() {
+  rlang::check_installed("sessioninfo")
+  platform <- sessioninfo::platform_info()
+  session <- utils::sessionInfo()
+
+  # Drop the install location: "3.9 @ /opt/homebrew/bin/pandoc"
+  tool_version <- function(x) {
+    if (length(x) == 0) {
+      return(NA_character_)
+    }
+    sub(" @ .*", "", x[[1]])
+  }
+
+  tibble::tibble(
+    r_version = as.character(getRversion()),
+    os = platform$os,
+    system = platform$system,
+    cores = parallel::detectCores(),
+    blas = basename(session$BLAS),
+    lapack = basename(session$LAPACK),
+    lapack_version = session$LA_version,
+    locale = platform$collate,
+    tz = platform$tz,
+    pandoc = tool_version(platform$pandoc),
+    quarto = tool_version(platform$quarto),
+    date = as.Date(platform$date)
+  )
+}
+
 # ------------------------------------------------------------------------------
 
 # Only when run as a script, not when sourced
 if (sys.nframe() == 0L && !interactive()) {
-  pkgs <- lock_packages()
-  pkgs <- pkgs[pkgs$direct, ]
+  forested_packages <- lock_packages()
+  forested_platform <- lock_environment()
+  save(
+    forested_packages,
+    forested_platform,
+    file = "results/forested_packages.RData",
+    compress = "xz"
+  )
+  cli::cli_inform("Saved {.file results/forested_packages.RData}.")
+
+  pkgs <- forested_packages[forested_packages$direct, ]
 
   # For git sources, show where the package comes from: owner/repo@ref (commit)
   from <- pkgs$source

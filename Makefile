@@ -7,7 +7,7 @@
 #   make data            # rebuild processed-data/ (needs CENSUS_API_KEY)
 #   make env             # install packages from rproj.lock (rig proj sync)
 #   make check           # naming / size checks (R/qc_names.R)
-#   make packages        # table of the packages in rproj.toml, as locked (R/lock-packages.R)
+#   make packages        # save + print the packages in rproj.lock (R/lock-packages.R)
 #   make list            # show keys, scripts, and result files
 #
 # * Packages come from the rig project library (.rvenv/lib, see rproj.toml).
@@ -163,8 +163,10 @@ endif
 check:
 	$(RSCRIPT) R/qc_names.R
 
-# Prints a markdown table; lock_packages() in the script returns the full
-# data frame.
+# Saves the full lock_packages() tibble as forested_packages and the
+# environment (OS, R version, ...) as forested_platform in
+# results/forested_packages.RData, and prints a markdown table of the packages
+# in rproj.toml.
 packages:
 	@$(RSCRIPT) R/lock-packages.R
 

@@ -83,7 +83,13 @@ compare_stems <- sub(
   "_compare",
   grep("_results$", script_stems, value = TRUE)
 )
-known_stems <- c(script_stems, compare_stems, legacy_results)
+# R/lock-packages.R (`make packages`) saves forested_packages
+known_stems <- c(
+  script_stems,
+  compare_stems,
+  "forested_packages",
+  legacy_results
+)
 
 for (file in result_files) {
   stem <- sub("\\.RData$", "", basename(file))
