@@ -47,7 +47,7 @@ TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe 
 NNET      := mlp resnet autoint saint tabicl tabnet tabpfn
 COMPARES  := linear nonlinear trees nnet ensembles
-DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid
+DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid bag_complexity
 
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
 
@@ -68,7 +68,7 @@ COMPARE_linear    := logistic glmnet pls svm_linear
 COMPARE_nonlinear := nb fda knn svm_nonlinear
 COMPARE_trees     := cart c5 c5rules cit obl
 COMPARE_nnet      := autoint mlp resnet saint tabicl tabnet tabpfn
-COMPARE_ensembles := cart_bag rf rf_obl ert bart crf xgb lgb
+COMPARE_ensembles := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe
 
 # Earlier comparisons each comparison script loads
 PRIOR_nonlinear := linear

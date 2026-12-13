@@ -20,6 +20,9 @@ load("results/forested_bart_res.RData")
 load("results/forested_crf_res.RData")
 load("results/forested_xgb_res.RData")
 load("results/forested_lgb_res.RData")
+load("results/forested_ctb_res.RData")
+load("results/forested_c5_boost_res.RData")
+load("results/forested_c5rules_boost_res.RData")
 load("results/forested_rbe_res.RData")
 
 # ------------------------------------------------------------------------------
@@ -35,6 +38,13 @@ forested_bart_res_set <- as_workflow_set(BART = forested_bart_res)
 forested_crf_res_set <- as_workflow_set("RF (CI)" = forested_crf_res)
 forested_xgb_res_set <- as_workflow_set(XGBoost = forested_xgb_res)
 forested_lgb_res_set <- as_workflow_set(LightGBM = forested_lgb_res)
+forested_ctb_res_set <- as_workflow_set(CatBoost = forested_ctb_res)
+forested_c5_boost_res_set <- as_workflow_set(
+  "C5.0 (boosted)" = forested_c5_boost_res
+)
+forested_c5rules_boost_res_set <- as_workflow_set(
+  "C5.0 Rules (boosted)" = forested_c5rules_boost_res
+)
 forested_rbe_res_set <- as_workflow_set(RuleFit = forested_rbe_res)
 
 # ------------------------------------------------------------------------------
@@ -81,6 +91,9 @@ forested_ensembles_results <-
     forested_crf_res_set,
     forested_xgb_res_set,
     forested_lgb_res_set,
+    forested_ctb_res_set,
+    forested_c5_boost_res_set,
+    forested_c5rules_boost_res_set,
     forested_rbe_res_set
   )
 
@@ -243,7 +256,10 @@ ensemble_ids <-
     "RF (CI)",
     "RuleFit",
     "XGBoost",
-    "LightGBM"
+    "LightGBM",
+    "CatBoost",
+    "C5.0 (boosted)",
+    "C5.0 Rules (boosted)"
   )
 forested_ensembles_results <-
   forested_ensembles_results |>

@@ -43,7 +43,7 @@ bart_param <-
   bart_wflow |>
   extract_parameter_set_dials() |>
   update(
-    prior_outcome_range = prior_outcome_range(c(0.5, 5)),
+    prior_outcome_range = prior_outcome_range(c(0.2, 5)),
     prior_terminal_node_coef = prior_terminal_node_coef(c(0.1, 0.95))
   )
 

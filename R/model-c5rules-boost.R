@@ -44,7 +44,7 @@ c5rules_spec <-
 c5rules_param <-
   c5rules_spec |>
   extract_parameter_set_dials() |>
-  update(trees = trees(c(5, 1000)))
+  update(trees = trees(c(10, 1000)))
 
 set.seed(498)
 forested_c5rules_boost_res <-
