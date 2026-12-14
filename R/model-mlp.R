@@ -41,12 +41,12 @@ dummy_cs_pca_rec <-
 
 # ------------------------------------------------------------------------------
 
-mlp_adam_spec <-
+mlp_spec <-
   mlp(
     hidden_units = tune(),
     penalty = tune(),
     learn_rate = tune(),
-    epochs = 25,
+    epochs = 100L,
     activation = tune()
   ) |>
   set_engine(
@@ -60,7 +60,7 @@ mlp_adam_spec <-
   ) |>
   set_mode("classification")
 
-mlp_adam_2layer_spec <-
+mlp_2layer_spec <-
   mlp(
     hidden_units = tune(),
     penalty = tune(),
@@ -91,7 +91,7 @@ mlp_wflow_set <-
       orderNorm_pca = dummy_on_pca_rec,
       plain_pca = dummy_cs_pca_rec
     ),
-    models = list(`1L_AdamW` = mlp_adam_spec, `2L_AdamW` = mlp_adam_2layer_spec)
+    models = list(`1LW` = mlp_spec, `2LW` = mlp_2layer_spec)
   ) |>
   option_add_parameters()
 

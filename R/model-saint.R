@@ -30,7 +30,7 @@ saint_spec <-
     rate_schedule = tune(),
     momentum = tune(),
     batch_size = tune(),
-    epochs = 50L,
+    epochs = 100L,
     stop_iter = 10L
   ) |>
   set_engine(

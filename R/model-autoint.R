@@ -12,7 +12,7 @@ norm_rec <-
 
 autoint_spec <-
   tabular_auto_int(
-    epochs = 50L,
+    epochs = 100L,
     num_embedding = tune(),
     num_attn_feat = tune(),
     num_attn_heads = tune(),
