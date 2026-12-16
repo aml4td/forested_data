@@ -3,7 +3,7 @@ library(bestNormalize)
 library(brulee)
 
 if (!brulee:::tab_pfn_weights_available()) {
-  brulee:::tab_icl_download_weights(version = v3.5, task = "classification")
+  brulee:::tab_pfn_download_weights(version = "v3", task = "classification")
 }
 
 # ------------------------------------------------------------------------------

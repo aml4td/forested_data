@@ -136,8 +136,8 @@ Type 'q()' to quit R.
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 4.6e-05 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.46 seconds.
+Chain 1: Gradient evaluation took 0.00098 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 9.8 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -145,8 +145,8 @@ Chain 1: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 4.2e-05 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.42 seconds.
+Chain 2: Gradient evaluation took 4.9e-05 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.49 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -154,8 +154,8 @@ Chain 2: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 3).
 Chain 3: 
-Chain 3: Gradient evaluation took 4.1e-05 seconds
-Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.41 seconds.
+Chain 3: Gradient evaluation took 5.7e-05 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.57 seconds.
 Chain 3: Adjust your expectations accordingly!
 Chain 3: 
 Chain 3: 
@@ -163,8 +163,8 @@ Chain 3: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 4).
 Chain 4: 
-Chain 4: Gradient evaluation took 3.9e-05 seconds
-Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.39 seconds.
+Chain 4: Gradient evaluation took 4.2e-05 seconds
+Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.42 seconds.
 Chain 4: Adjust your expectations accordingly!
 Chain 4: 
 Chain 4: 
@@ -172,8 +172,8 @@ Chain 4: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 5).
 Chain 5: 
-Chain 5: Gradient evaluation took 3.9e-05 seconds
-Chain 5: 1000 transitions using 10 leapfrog steps per transition would take 0.39 seconds.
+Chain 5: Gradient evaluation took 4.5e-05 seconds
+Chain 5: 1000 transitions using 10 leapfrog steps per transition would take 0.45 seconds.
 Chain 5: Adjust your expectations accordingly!
 Chain 5: 
 Chain 5: 
@@ -181,8 +181,8 @@ Chain 5: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 6).
 Chain 6: 
-Chain 6: Gradient evaluation took 3.7e-05 seconds
-Chain 6: 1000 transitions using 10 leapfrog steps per transition would take 0.37 seconds.
+Chain 6: Gradient evaluation took 4.3e-05 seconds
+Chain 6: 1000 transitions using 10 leapfrog steps per transition would take 0.43 seconds.
 Chain 6: Adjust your expectations accordingly!
 Chain 6: 
 Chain 6: 
@@ -190,8 +190,8 @@ Chain 6: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 7).
 Chain 7: 
-Chain 7: Gradient evaluation took 3.8e-05 seconds
-Chain 7: 1000 transitions using 10 leapfrog steps per transition would take 0.38 seconds.
+Chain 7: Gradient evaluation took 4.5e-05 seconds
+Chain 7: 1000 transitions using 10 leapfrog steps per transition would take 0.45 seconds.
 Chain 7: Adjust your expectations accordingly!
 Chain 7: 
 Chain 7: 
@@ -199,8 +199,8 @@ Chain 7: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 8).
 Chain 8: 
-Chain 8: Gradient evaluation took 3.8e-05 seconds
-Chain 8: 1000 transitions using 10 leapfrog steps per transition would take 0.38 seconds.
+Chain 8: Gradient evaluation took 4.7e-05 seconds
+Chain 8: 1000 transitions using 10 leapfrog steps per transition would take 0.47 seconds.
 Chain 8: Adjust your expectations accordingly!
 Chain 8: 
 Chain 8: 
@@ -208,8 +208,8 @@ Chain 8: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 9).
 Chain 9: 
-Chain 9: Gradient evaluation took 0.000132 seconds
-Chain 9: 1000 transitions using 10 leapfrog steps per transition would take 1.32 seconds.
+Chain 9: Gradient evaluation took 5.9e-05 seconds
+Chain 9: 1000 transitions using 10 leapfrog steps per transition would take 0.59 seconds.
 Chain 9: Adjust your expectations accordingly!
 Chain 9: 
 Chain 9: 
@@ -217,172 +217,172 @@ Chain 9: Iteration:    1 / 5000 [  0%]  (Warmup)
 
 SAMPLING FOR MODEL 'continuous' NOW (CHAIN 10).
 Chain 10: 
-Chain 10: Gradient evaluation took 3.4e-05 seconds
-Chain 10: 1000 transitions using 10 leapfrog steps per transition would take 0.34 seconds.
+Chain 10: Gradient evaluation took 3.2e-05 seconds
+Chain 10: 1000 transitions using 10 leapfrog steps per transition would take 0.32 seconds.
 Chain 10: Adjust your expectations accordingly!
 Chain 10: 
 Chain 10: 
 Chain 10: Iteration:    1 / 5000 [  0%]  (Warmup)
 Chain 1: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 1: Iteration: 1000 / 5000 [ 20%]  (Warmup)
-Chain 3: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 1: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 5: Iteration:  500 / 5000 [ 10%]  (Warmup)
+Chain 3: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 4: Iteration:  500 / 5000 [ 10%]  (Warmup)
-Chain 2: Iteration:  500 / 5000 [ 10%]  (Warmup)
-Chain 9: Iteration:  500 / 5000 [ 10%]  (Warmup)
-Chain 3: Iteration: 1000 / 5000 [ 20%]  (Warmup)
+Chain 5: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 1: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 7: Iteration:  500 / 5000 [ 10%]  (Warmup)
+Chain 9: Iteration:  500 / 5000 [ 10%]  (Warmup)
+Chain 3: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 5: Iteration: 1000 / 5000 [ 20%]  (Warmup)
+Chain 2: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 4: Iteration: 1000 / 5000 [ 20%]  (Warmup)
-Chain 6: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 1: Iteration: 2500 / 5000 [ 50%]  (Warmup)
 Chain 1: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 2: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 3: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 5: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 9: Iteration: 1000 / 5000 [ 20%]  (Warmup)
+Chain 6: Iteration:  500 / 5000 [ 10%]  (Warmup)
 Chain 7: Iteration: 1000 / 5000 [ 20%]  (Warmup)
+Chain 9: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 4: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 5: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 2: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 8: Iteration:  500 / 5000 [ 10%]  (Warmup)
-Chain 6: Iteration: 1000 / 5000 [ 20%]  (Warmup)
-Chain 1: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 10: Iteration:  500 / 5000 [ 10%]  (Warmup)
-Chain 9: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 1: Iteration: 3000 / 5000 [ 60%]  (Sampling)
+Chain 6: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 3: Iteration: 2000 / 5000 [ 40%]  (Warmup)
-Chain 2: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 5: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 7: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 9: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 5: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 4: Iteration: 2000 / 5000 [ 40%]  (Warmup)
-Chain 6: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 9: Iteration: 2000 / 5000 [ 40%]  (Warmup)
-Chain 1: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 2: Iteration: 1500 / 5000 [ 30%]  (Warmup)
 Chain 8: Iteration: 1000 / 5000 [ 20%]  (Warmup)
-Chain 5: Iteration: 2500 / 5000 [ 50%]  (Warmup)
-Chain 5: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 1: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 6: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 10: Iteration: 1000 / 5000 [ 20%]  (Warmup)
 Chain 3: Iteration: 2500 / 5000 [ 50%]  (Warmup)
 Chain 3: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 10: Iteration: 1000 / 5000 [ 20%]  (Warmup)
-Chain 2: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 7: Iteration: 2000 / 5000 [ 40%]  (Warmup)
+Chain 9: Iteration: 2000 / 5000 [ 40%]  (Warmup)
+Chain 5: Iteration: 2500 / 5000 [ 50%]  (Warmup)
+Chain 5: Iteration: 2501 / 5000 [ 50%]  (Sampling)
 Chain 4: Iteration: 2500 / 5000 [ 50%]  (Warmup)
 Chain 4: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 6: Iteration: 2000 / 5000 [ 40%]  (Warmup)
-Chain 9: Iteration: 2500 / 5000 [ 50%]  (Warmup)
-Chain 9: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 8: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 2: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 1: Iteration: 4000 / 5000 [ 80%]  (Sampling)
+Chain 8: Iteration: 1500 / 5000 [ 30%]  (Warmup)
+Chain 6: Iteration: 2000 / 5000 [ 40%]  (Warmup)
 Chain 10: Iteration: 1500 / 5000 [ 30%]  (Warmup)
-Chain 2: Iteration: 2500 / 5000 [ 50%]  (Warmup)
-Chain 2: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 3: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 4: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 5: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 6: Iteration: 2500 / 5000 [ 50%]  (Warmup)
-Chain 6: Iteration: 2501 / 5000 [ 50%]  (Sampling)
 Chain 7: Iteration: 2500 / 5000 [ 50%]  (Warmup)
 Chain 7: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 9: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 8: Iteration: 2000 / 5000 [ 40%]  (Warmup)
+Chain 9: Iteration: 2500 / 5000 [ 50%]  (Warmup)
+Chain 9: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 3: Iteration: 3000 / 5000 [ 60%]  (Sampling)
+Chain 4: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 1: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 6: Iteration: 2500 / 5000 [ 50%]  (Warmup)
+Chain 6: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 2: Iteration: 2500 / 5000 [ 50%]  (Warmup)
+Chain 2: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 8: Iteration: 2000 / 5000 [ 40%]  (Warmup)
+Chain 5: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 10: Iteration: 2000 / 5000 [ 40%]  (Warmup)
-Chain 2: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 4: Iteration: 3500 / 5000 [ 70%]  (Sampling)
-Chain 6: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 3: Iteration: 3500 / 5000 [ 70%]  (Sampling)
-Chain 5: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 9: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 7: Iteration: 3000 / 5000 [ 60%]  (Sampling)
-Chain 9: Iteration: 3500 / 5000 [ 70%]  (Sampling)
-Chain 8: Iteration: 2500 / 5000 [ 50%]  (Warmup)
-Chain 8: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 3: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 4: Iteration: 3500 / 5000 [ 70%]  (Sampling)
 Chain 1: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 0.907 seconds (Warm-up)
-Chain 1:                0.542 seconds (Sampling)
-Chain 1:                1.449 seconds (Total)
+Chain 1:  Elapsed Time: 0.867 seconds (Warm-up)
+Chain 1:                0.493 seconds (Sampling)
+Chain 1:                1.36 seconds (Total)
 Chain 1: 
-Chain 4: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 2: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 2: Iteration: 3000 / 5000 [ 60%]  (Sampling)
+Chain 6: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 10: Iteration: 2500 / 5000 [ 50%]  (Warmup)
 Chain 10: Iteration: 2501 / 5000 [ 50%]  (Sampling)
-Chain 6: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 8: Iteration: 2500 / 5000 [ 50%]  (Warmup)
+Chain 8: Iteration: 2501 / 5000 [ 50%]  (Sampling)
+Chain 4: Iteration: 4000 / 5000 [ 80%]  (Sampling)
+Chain 9: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 5: Iteration: 3500 / 5000 [ 70%]  (Sampling)
 Chain 7: Iteration: 3500 / 5000 [ 70%]  (Sampling)
 Chain 3: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 9: Iteration: 4000 / 5000 [ 80%]  (Sampling)
+Chain 2: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 6: Iteration: 3500 / 5000 [ 70%]  (Sampling)
+Chain 10: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 8: Iteration: 3000 / 5000 [ 60%]  (Sampling)
 Chain 4: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 9: Iteration: 4000 / 5000 [ 80%]  (Sampling)
+Chain 7: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 2: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 5: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 10: Iteration: 3000 / 5000 [ 60%]  (Sampling)
+Chain 10: Iteration: 3500 / 5000 [ 70%]  (Sampling)
 Chain 6: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 7: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 9: Iteration: 4500 / 5000 [ 90%]  (Sampling)
-Chain 8: Iteration: 3500 / 5000 [ 70%]  (Sampling)
-Chain 2: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 3: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 8: Iteration: 3500 / 5000 [ 70%]  (Sampling)
 Chain 4: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 4: 
-Chain 4:  Elapsed Time: 1.087 seconds (Warm-up)
-Chain 4:                0.542 seconds (Sampling)
-Chain 4:                1.629 seconds (Total)
+Chain 4:  Elapsed Time: 1.062 seconds (Warm-up)
+Chain 4:                0.518 seconds (Sampling)
+Chain 4:                1.58 seconds (Total)
 Chain 4: 
-Chain 10: Iteration: 3500 / 5000 [ 70%]  (Sampling)
-Chain 6: Iteration: 4500 / 5000 [ 90%]  (Sampling)
-Chain 5: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 9: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 10: Iteration: 4000 / 5000 [ 80%]  (Sampling)
+Chain 2: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 7: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 6: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 8: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 9: Iteration: 5000 / 5000 [100%]  (Sampling)
-Chain 9: 
-Chain 9:  Elapsed Time: 1.043 seconds (Warm-up)
-Chain 9:                0.564 seconds (Sampling)
-Chain 9:                1.607 seconds (Total)
-Chain 9: 
-Chain 2: Iteration: 5000 / 5000 [100%]  (Sampling)
-Chain 2: 
-Chain 2:  Elapsed Time: 1.263 seconds (Warm-up)
-Chain 2:                0.52 seconds (Sampling)
-Chain 2:                1.783 seconds (Total)
-Chain 2: 
+Chain 5: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 3: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 1.081 seconds (Warm-up)
-Chain 3:                0.684 seconds (Sampling)
-Chain 3:                1.765 seconds (Total)
+Chain 3:  Elapsed Time: 1.029 seconds (Warm-up)
+Chain 3:                0.686 seconds (Sampling)
+Chain 3:                1.715 seconds (Total)
 Chain 3: 
-Chain 10: Iteration: 4000 / 5000 [ 80%]  (Sampling)
-Chain 6: Iteration: 5000 / 5000 [100%]  (Sampling)
-Chain 6: 
-Chain 6:  Elapsed Time: 1.181 seconds (Warm-up)
-Chain 6:                0.576 seconds (Sampling)
-Chain 6:                1.757 seconds (Total)
-Chain 6: 
-Chain 5: Iteration: 5000 / 5000 [100%]  (Sampling)
-Chain 5: 
-Chain 5:  Elapsed Time: 1.027 seconds (Warm-up)
-Chain 5:                0.756 seconds (Sampling)
-Chain 5:                1.783 seconds (Total)
-Chain 5: 
-Chain 8: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 9: Iteration: 5000 / 5000 [100%]  (Sampling)
+Chain 9: 
+Chain 9:  Elapsed Time: 1.02 seconds (Warm-up)
+Chain 9:                0.594 seconds (Sampling)
+Chain 9:                1.614 seconds (Total)
+Chain 9: 
+Chain 10: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 2: Iteration: 5000 / 5000 [100%]  (Sampling)
+Chain 2: 
+Chain 2:  Elapsed Time: 1.247 seconds (Warm-up)
+Chain 2:                0.554 seconds (Sampling)
+Chain 2:                1.801 seconds (Total)
+Chain 2: 
 Chain 7: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 7: 
-Chain 7:  Elapsed Time: 1.158 seconds (Warm-up)
-Chain 7:                0.6 seconds (Sampling)
-Chain 7:                1.758 seconds (Total)
+Chain 7:  Elapsed Time: 1.058 seconds (Warm-up)
+Chain 7:                0.633 seconds (Sampling)
+Chain 7:                1.691 seconds (Total)
 Chain 7: 
-Chain 10: Iteration: 4500 / 5000 [ 90%]  (Sampling)
-Chain 8: Iteration: 5000 / 5000 [100%]  (Sampling)
-Chain 8: 
-Chain 8:  Elapsed Time: 1.292 seconds (Warm-up)
-Chain 8:                0.54 seconds (Sampling)
-Chain 8:                1.832 seconds (Total)
-Chain 8: 
+Chain 6: Iteration: 5000 / 5000 [100%]  (Sampling)
+Chain 6: 
+Chain 6:  Elapsed Time: 1.15 seconds (Warm-up)
+Chain 6:                0.575 seconds (Sampling)
+Chain 6:                1.725 seconds (Total)
+Chain 6: 
+Chain 8: Iteration: 4500 / 5000 [ 90%]  (Sampling)
+Chain 5: Iteration: 5000 / 5000 [100%]  (Sampling)
+Chain 5: 
+Chain 5:  Elapsed Time: 1.015 seconds (Warm-up)
+Chain 5:                0.776 seconds (Sampling)
+Chain 5:                1.791 seconds (Total)
+Chain 5: 
 Chain 10: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 10: 
-Chain 10:  Elapsed Time: 1.306 seconds (Warm-up)
-Chain 10:                0.528 seconds (Sampling)
-Chain 10:                1.834 seconds (Total)
+Chain 10:  Elapsed Time: 1.184 seconds (Warm-up)
+Chain 10:                0.508 seconds (Sampling)
+Chain 10:                1.692 seconds (Total)
 Chain 10: 
+Chain 8: Iteration: 5000 / 5000 [100%]  (Sampling)
+Chain 8: 
+Chain 8:  Elapsed Time: 1.262 seconds (Warm-up)
+Chain 8:                0.537 seconds (Sampling)
+Chain 8:                1.799 seconds (Total)
+Chain 8: 
 > 
 > score_post <-
 +   score_perf |>
@@ -491,16 +491,16 @@ Saved 'results/forested_nonlinear_compare.RData'.
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
  version  R version 4.6.2 (2026-10-29)
- os       macOS Golden Gate 27.2
+ os       macOS Tahoe 26.6
  system   aarch64, darwin23
  ui       X11
  language (EN)
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-03
- pandoc   3.9 @ /opt/homebrew/bin/pandoc
- quarto   1.10.15 @ /usr/local/bin/quarto
+ date     2026-12-15
+ pandoc   3.7.0.2 @ /opt/homebrew/bin/pandoc
+ quarto   1.8.27 @ /usr/local/bin/quarto
 
 ─ Packages ───────────────────────────────────────────────────────────────────
  ! package        * version    date (UTC) lib source
@@ -556,13 +556,13 @@ Saved 'results/forested_nonlinear_compare.RData'.
    lava             1.11       2026-11-12 [1] RSPM (R 4.6.0)
    lifecycle        1.0.5      2026-01-08 [1] RSPM (R 4.6.0)
    listenv          1.1.0      2026-10-04 [1] RSPM (R 4.6.0)
-   lme4             2.1-0      2026-10-23 [1] RSPM (R 4.6.0)
+   lme4             2.1-0      2026-10-23 [1] RSPM (R 4.6.2)
    loo              2.10.1     2026-07-24 [1] RSPM (R 4.6.0)
    lubridate        1.9.5      2026-02-04 [1] RSPM (R 4.6.0)
    magrittr         2.0.5      2026-04-04 [1] RSPM (R 4.6.0)
    markdown         2.1        2026-10-27 [1] RSPM (R 4.6.0)
    MASS             7.3-66     2026-07-15 [1] RSPM (R 4.6.0)
-   Matrix           1.7-6      2026-07-25 [1] RSPM (R 4.6.0)
+   Matrix           1.7-7      2026-12-07 [1] RSPM (R 4.6.0)
    matrixStats      1.5.0      2025-01-07 [1] RSPM (R 4.6.0)
    memoise          2.0.1      2021-11-26 [1] RSPM (R 4.6.0)
    mime             0.13       2025-03-17 [1] RSPM (R 4.6.0)
@@ -651,4 +651,4 @@ Saved 'results/forested_nonlinear_compare.RData'.
 + }
 > proc.time()
    user  system elapsed 
-125.742   4.307 113.751 
+124.273   2.457 110.642 

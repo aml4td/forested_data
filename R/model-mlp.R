@@ -14,7 +14,7 @@ encode_rec <-
 
 encode_pca_rec <-
   encode_rec |>
-  step_pca(all_numeric_predictors(), -county, threshold = 1) |>
+  step_pca(all_numeric_predictors(), -county, threshold = tune()) |>
   step_orderNorm(starts_with("PC"))
 
 dummy_on_rec <-
@@ -25,7 +25,7 @@ dummy_on_rec <-
 
 dummy_on_pca_rec <-
   dummy_on_rec |>
-  step_pca(all_numeric_predictors(), -starts_with("county"), threshold = 1) |>
+  step_pca(all_numeric_predictors(), -starts_with("county"), threshold = tune()) |>
   step_orderNorm(starts_with("PC"))
 
 dummy_cs_rec <-
@@ -36,7 +36,7 @@ dummy_cs_rec <-
 
 dummy_cs_pca_rec <-
   dummy_cs_rec |>
-  step_pca(all_numeric_predictors(), -starts_with("county"), threshold = 1) |>
+  step_pca(all_numeric_predictors(), -starts_with("county"), threshold = tune()) |>
   step_normalize(starts_with("PC"))
 
 # ------------------------------------------------------------------------------
@@ -127,6 +127,10 @@ for (i in 1:nrow(mlp_wflow_set)) {
       activation = activation(c("elu", "relu", "tanh", "tanhshrink")),
       rate_schedule = rate_schedule(c("cyclic", "decay_time", "none"))
     )
+  if (grepl("_pca", wflow_id)) {
+    prm <- prm |> update(threshold = threshold(c(0.2, 1)))
+  }
+  
   mlp_wflow_set$option[[i]]$param_info <- prm
 }
 

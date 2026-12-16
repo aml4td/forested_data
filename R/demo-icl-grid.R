@@ -13,7 +13,7 @@ reps <- seq_len(25)
 sample_grid <- crossing(sizes = sizes, reps = reps)
 
 # Needs a CUDA GPU; TabICL does not support MPS.
-device <- "cuda"
+device <- "cpu"
 
 # ------------------------------------------------------------------------------
 

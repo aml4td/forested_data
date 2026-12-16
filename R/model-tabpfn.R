@@ -1,8 +1,8 @@
 source("R/setup.R")
 library(tabby)
 
-if (!brulee::tab_pfn_weights_available()) {
-  brulee::tab_pfn_download_weights(version = "v3.5", task = "classification")
+if (!brulee:::tab_pfn_weights_available()) {
+  brulee:::tab_pfn_download_weights(version = "v3", task = "classification")
 }
 
 .dev <- set_device()
