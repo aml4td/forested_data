@@ -38,14 +38,14 @@ forested_obl_res_set <-
 # Restrict previous models to best per class (eg logistic, pls, etc)
 
 previous_best <-
-  bind_rows(forested_linear_results, forested_nonlinear_results) |>
+  bind_rows(forested_linear_results, forested_nonlinear_results, forested_nnet_results) |>
   rank_results(rank_metric = rank_metric) |>
   dplyr::filter(.metric == rank_metric) |>
   slice_min(mean, by = c(model)) |>
   dplyr::select(wflow_id)
 
 previous_res_set <-
-  bind_rows(forested_linear_results, forested_nonlinear_results) |>
+  bind_rows(forested_linear_results, forested_nonlinear_results, forested_nnet_results) |>
   inner_join(previous_best, by = "wflow_id") |>
   mutate(
     wflow_id = if_else(grepl("PLS", wflow_id), "PLS", wflow_id),

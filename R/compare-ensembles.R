@@ -65,7 +65,8 @@ previous_res_set <-
   bind_rows(
     forested_linear_results,
     forested_nonlinear_results,
-    forested_nnet_results
+    forested_nnet_results,
+    forested_trees_results
   ) |>
   inner_join(previous_best, by = "wflow_id") |>
   bind_rows(forested_trees_results) |>

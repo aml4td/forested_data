@@ -39,7 +39,7 @@ Registered S3 method overwritten by 'butcher':
 > library(brulee)
 > 
 > if (!brulee:::tab_pfn_weights_available()) {
-+   brulee:::tab_icl_download_weights(version = v3.5, task = "classification")
++   brulee:::tab_pfn_download_weights(version = "v3", task = "classification")
 + }
 > 
 > # ------------------------------------------------------------------------------
@@ -125,14 +125,14 @@ Saved 'results/forested_pfn_grid.RData'.
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
  version  R version 4.6.2 (2026-10-29)
- os       macOS Golden Gate 27.2
+ os       macOS Golden Gate 27.2.1
  system   aarch64, darwin23
  ui       X11
  language (EN)
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-03
+ date     2026-12-16
  pandoc   3.9 @ /opt/homebrew/bin/pandoc
  quarto   1.10.15 @ /usr/local/bin/quarto
 
@@ -143,7 +143,7 @@ Saved 'results/forested_pfn_grid.RData'.
    bit             4.6.0      2025-03-06 [1] RSPM (R 4.6.0)
    bit64           4.8.6      2026-09-01 [1] RSPM (R 4.6.0)
    broom         * 1.0.13     2026-05-14 [1] RSPM (R 4.6.0)
-   brulee        * 1.3.0      2026-11-25 [1] RSPM (R 4.6.0)
+   brulee        * 1.3.0.9000 2026-12-16 [1] local
    butcher         0.4.0      2025-12-09 [1] RSPM (R 4.6.0)
    cachem          1.1.0      2024-05-16 [1] RSPM (R 4.6.0)
    callr           3.8.0      2026-06-05 [1] RSPM (R 4.6.0)
@@ -189,7 +189,7 @@ Saved 'results/forested_pfn_grid.RData'.
    lubridate       1.9.5      2026-02-04 [1] RSPM (R 4.6.0)
    magrittr        2.0.5      2026-04-04 [1] RSPM (R 4.6.0)
    MASS            7.3-66     2026-07-15 [1] RSPM (R 4.6.0)
-   Matrix          1.7-6      2026-07-25 [1] RSPM (R 4.6.0)
+   Matrix          1.7-8      2026-12-14 [1] RSPM (R 4.6.0)
    memoise         2.0.1      2021-11-26 [1] RSPM (R 4.6.0)
    modeldata     * 1.6.0      2026-08-21 [1] RSPM (R 4.6.0)
    nnet            7.3-21     2026-08-03 [1] RSPM (R 4.6.0)
@@ -251,4 +251,4 @@ Saved 'results/forested_pfn_grid.RData'.
 + }
 > proc.time()
     user   system  elapsed 
-6438.652   88.671 4920.440 
+6551.106   85.405 5024.549 

@@ -73,8 +73,8 @@ saint_param <-
   saint_wflow |>
   extract_parameter_set_dials() |>
   update(
-    num_embedding = num_embedding(c(20, 500)),
-    hidden_units = hidden_units(c(20, 500)),
+    num_embedding = num_embedding(c(5, 75)),
+    hidden_units = hidden_units(c(5, 75)),
     batch_size = batch_size(c(4, 9)),
     momentum = momentum(c(0.5, 0.95)),
     rate_schedule = rate_schedule(values_scheduler[-3]) # No expo decay

@@ -9,7 +9,7 @@ aorsf = "*"
 baguette = "*"
 bestNormalize = "*"
 bonsai = "*"
-brulee = { version = "*", repository = "cran" }
+brulee = { version = "*", git = "https://github.com/tidymodels/brulee.git", ref = "tidymodels/brulee" }
 butcher = "*"
 C50 = { version = "*", git = "https://github.com/topepo/C5.0.git", rev = "save-weights", ref = "topepo/C5.0@save-weights" }
 cli = "*"
