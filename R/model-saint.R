@@ -73,7 +73,8 @@ saint_param <-
   saint_wflow |>
   extract_parameter_set_dials() |>
   update(
-    num_embedding = num_embedding(c(5, 75)),
+    learn_rate = learn_rate(c(-2, -1/2)),
+    num_embedding = num_embedding(c(25, 75)),
     hidden_units = hidden_units(c(5, 75)),
     batch_size = batch_size(c(4, 9)),
     momentum = momentum(c(0.5, 0.95)),

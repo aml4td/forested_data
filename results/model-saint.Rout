@@ -109,7 +109,8 @@ Registered S3 method overwritten by 'butcher':
 +   saint_wflow |>
 +   extract_parameter_set_dials() |>
 +   update(
-+     num_embedding = num_embedding(c(5, 75)),
++     learn_rate = learn_rate(c(-2, -1/2)),
++     num_embedding = num_embedding(c(25, 75)),
 +     hidden_units = hidden_units(c(5, 75)),
 +     batch_size = batch_size(c(4, 9)),
 +     momentum = momentum(c(0.5, 0.95)),
@@ -144,7 +145,7 @@ Saved 'results/forested_saint_res.RData'.
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-17
+ date     2026-12-18
  pandoc   3.9 @ /opt/homebrew/bin/pandoc
  quarto   1.10.15 @ /usr/local/bin/quarto
 
@@ -265,4 +266,4 @@ Saved 'results/forested_saint_res.RData'.
 + }
 > proc.time()
      user    system   elapsed 
-    5.897     4.034 21664.877 
+    5.643     4.080 23211.661 
