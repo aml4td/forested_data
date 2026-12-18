@@ -38,14 +38,22 @@ forested_obl_res_set <-
 # Restrict previous models to best per class (eg logistic, pls, etc)
 
 previous_best <-
-  bind_rows(forested_linear_results, forested_nonlinear_results, forested_nnet_results) |>
+  bind_rows(
+    forested_linear_results,
+    forested_nonlinear_results,
+    forested_nnet_results
+  ) |>
   rank_results(rank_metric = rank_metric) |>
   dplyr::filter(.metric == rank_metric) |>
   slice_min(mean, by = c(model)) |>
   dplyr::select(wflow_id)
 
 previous_res_set <-
-  bind_rows(forested_linear_results, forested_nonlinear_results, forested_nnet_results) |>
+  bind_rows(
+    forested_linear_results,
+    forested_nonlinear_results,
+    forested_nnet_results
+  ) |>
   inner_join(previous_best, by = "wflow_id") |>
   mutate(
     wflow_id = if_else(grepl("PLS", wflow_id), "PLS", wflow_id),
@@ -169,7 +177,7 @@ contrast_summary <-
 # ------------------------------------------------------------------------------
 # Combine the posterior Brier score estimates with their Pr[Equiv]
 
-tree_compare_res <-
+trees_compare_res <-
   dplyr::full_join(score_post, contrast_summary, by = "model") |>
   dplyr::relocate(model, class, engine) |>
   mutate(
@@ -188,7 +196,7 @@ tree_compare_res <-
   )
 
 p_brier <-
-  tree_compare_res |>
+  trees_compare_res |>
   ggplot(aes(median, model)) +
   geom_point() +
   geom_errorbar(aes(xmin = lower, xmax = upper), width = 1 / 2) +
@@ -199,7 +207,7 @@ p_brier <-
   )
 
 p_brier_diff <-
-  tree_compare_res |>
+  trees_compare_res |>
   ggplot(aes(pract_equiv, model)) +
   geom_bar(stat = "identity", aes(fill = pract_equiv), show.legend = FALSE) +
   labs(y = NULL, x = "Pr[Equiv]") +
@@ -211,7 +219,7 @@ p_brier_diff <-
     plot.margin = margin(t = 10, r = 10, b = 10, l = 2, unit = "pt")
   )
 
-p_tree_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
+p_trees_compare <- p_brier + p_brier_diff + plot_layout(widths = c(4, 1))
 
 # ------------------------------------------------------------------------------
 
@@ -239,7 +247,10 @@ forested_trees_results <-
   bind_rows(obl_res_set)
 
 save_results("forested_trees_results")
-save_results(c("tree_compare_res", "p_tree_compare"), "forested_trees_compare")
+save_results(
+  c("trees_compare_res", "p_trees_compare"),
+  "forested_trees_compare"
+)
 
 # ------------------------------------------------------------------------------
 
