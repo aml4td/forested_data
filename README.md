@@ -1,8 +1,72 @@
 # forested_data
 
-Model results for the forested classification example in [Applied Machine Learning for Tabular Data](https://aml4td.org). The book loads the files in `results/` at a pinned commit of this repo; it doesn't fit these models itself.
 
-## Layout
+This repository contains many of the analyses on the Washington State forestation data for [_Applied Machine Learning for Tabular Data_](https://aml4td.org/). These files are consumed by the [main book repo](https://github.com/aml4td/website/). 
+
+These analyses are created using pinned versions of R, R packages, and torch via [rig](https://rig.r-lib.org/), and their compilation is configured to run via a Makefile. 
+
+To get started: 
+
+1. [Install rig](https://rig.r-lib.org/install.html) (version >= 0.11.1)
+2. Open a terminal and run `make env`. This sets up the required software. 
+3. In the same terminal, use `make [target]` where the target is the analysis that you want to create. 
+
+If you are creating files for the "official" versions used by the book, you will need to make a new GitHub release (named as the current date, e.g., `2026-12-01`, etc). 
+
+Some of these analyses take an extended time to run. 
+
+## List of make targets
+
+| Command | What it does |
+|---|---|
+| `make` | Builds everything that is missing or out of date: models, demos, and comparisons. This can take many hours. |
+| `make models` | Builds all of the models, without the comparisons. |
+| `make linear`, `make nonlinear`, `make trees`, `make nnet`, `make ensembles` | Builds one group of models and the script that compares them. |
+| `make demos` | Builds the smaller examples and demonstrations. |
+| `make compares` | Builds all of the model comparisons, plus any models they need. |
+| `make results/<file>.RData` | Builds one result, such as `make results/forested_xgb_res.RData`. Use `make list` to find the file name. |
+
+Comparisons build on each other in this order: linear, nonlinear, trees, nnet, ensembles. Building a later group also builds the earlier ones if they are out of date. For example, `make trees` may also run the linear and nonlinear models.
+
+### Setup and helper commands
+
+| Command | What it does |
+|---|---|
+| `make env` | Installs the R packages used by the project. |
+| `make data` | Recreates the data files in `processed-data/`. This needs a Census API key, stored in the `CENSUS_API_KEY` environment variable. |
+| `make check` | Checks that scripts and result files follow the project's naming and size rules. It does not run any models. |
+| `make packages` | Saves and prints the package versions used by the project. |
+| `make list` | Lists each model, demo, and comparison with its script and result file. |
+| `make help` | Prints a short reminder of the main commands. |
+
+
+## Extra bits
+
+A few files require an API key. Once you have these, put them in your R environment file (`.Renviron` in your home directory). An easy way to do this is `usethis:: edit_r_environ()`
+
+Required: 
+
+1. Census API key (`CENSUS_API_KEY`)
+   - Purpose: downloads US Census data through the tidycensus package when the project data are rebuilt.
+   - Files: `R/forested_data.R`
+   - When you need it: only for `make data`, or if `processed-data/forested_data.RData` is missing. The script stops if the key isn't set.
+   - Where to get it: https://api.census.gov/data/key_signup.html
+2. Prior Labs API key (`TABPFN_TOKEN`)
+   - Purpose: confirms that you've accepted the TabPFN license, so brulee can download the model weights.
+   - Files: `R/model-tabpfn.R`, `R/demo-pfn-grid.R`, `R/demo-tabpfn-ens.R`
+   - When you need it: only the first time on each computer. Once the weights are cached, no key is needed.
+   - If you have a commercial license, you can use that. There are free research licenses if that applies to you. 
+   - Where to get it: create a [Prior Labs](https://platform.priorlabs.ai/) account, accept the license on its Licenses tab, then copy the key from your account page. In an interactive R session, brulee walks you through this and saves the key. `make` can't show that prompt, so set the variable in your shell or download the weights interactively first.
+
+Optional
+
+3. Carto basemaps key (`CARTO_API_KEY`)
+   - Purpose: background tiles for two preview maps.
+   - Files: `R/forested_data.R` (lines 158 and 214)
+   - When you need it: only if you run the script interactively and want proper map backgrounds. 
+   - Where to get it: https://carto.com/basemaps/apikey
+
+## Repository Layout
 
 | Path | Contents |
 |---|---|
@@ -22,36 +86,7 @@ Model results for the forested classification example in [Applied Machine Learni
 
 Naming rules, the script template, and how to add a model are in [CONVENTIONS.md](CONVENTIONS.md).
 
-## Environment
-
-### Installing rig
-
-Install rig 0.11.1 or later following [rig's install instructions](https://rig.r-lib.org/install.html) ([macOS](https://rig.r-lib.org/install.html#macos), [Linux](https://rig.r-lib.org/install.html#linux)). On macOS with Homebrew, that's `brew install r-rig`. Then install the R version in `rproj.toml` (currently 4.6), e.g. `rig add 4.6.2`.
-
-If `rig --version` shows an older version, there's probably a second copy earlier on your `PATH`; check with `which -a rig`, remove the old one, and open a new terminal.
-
-To uninstall rig:
-
-- **Homebrew:** `brew uninstall r-rig`.
-- **Install script** (`install.sh`): `rig self uninstall --force` ([docs](https://rig.r-lib.org/reference/self.html#rig-self-uninstall)).
-- **Older macOS installer (`.pkg`):** `sudo rm /usr/local/bin/rig` and `sudo pkgutil --forget com.gaborcsardi.rig`.
-
-Uninstalling rig doesn't remove the R versions it installed (`rig rm <version>`) or its cache (`rig cache clean`).
-
-### Project library
-
-R and packages are managed with [rig](https://github.com/r-lib/rig) (0.11.1 or later) as a project: `rproj.toml` lists the dependencies and `rproj.lock` pins every version, including the GitHub branches (by commit). Set up the project library in `.rvenv/` with:
-
-```sh
-make env             # rig proj sync, catboost (macOS), libtorch
-```
-
-The committed `.Renviron` points R at that library, so `make`, `R`, `Rscript`, and IDEs started at the repo root all use it (`R --vanilla` doesn't).
-
-- **catboost** isn't on CRAN. `make env` installs its macOS binary from the GitHub release (pinned by URL and SHA-256 in the `Makefile`) with `R CMD INSTALL --no-staged-install`, since the binary fails R's staged-install check and rig can't pass that option. On Linux (e.g. a GPU machine for the deep learning models) it's skipped, so everything except `R/model-ctb.R` runs there.
-- **Census key:** `make data` needs `CENSUS_API_KEY` which can be obtained at https://api.census.gov/data/key_signup.html. Put it in the gitignored `.Renviron.local` (or the shell environment), not in `.Renviron`.
-
-### Adding packages
+## Adding packages
 
 rig reads dependencies only from `rproj.toml`; it doesn't scan the scripts. Add a package with `rig proj add`, which updates `rproj.toml` and `rproj.lock` and installs it:
 
@@ -90,17 +125,3 @@ make env                        # install what changed
 Results made before an update used the old versions; rerun the affected models if that matters.
 
 To change the R version, edit `R = ">= ..."` and `r-versions` in `rproj.toml`, install that R with `rig add`, then run `rig proj lock`, `rm -rf .rvenv`, and `make env` (a sync alone keeps packages built for the old R).
-
-## Running
-
-```sh
-make help            # list targets
-make list            # keys, scripts, and result files
-make trees           # one group, full data
-make                 # everything missing or out of date, full data (hours)
-make check           # naming and size checks
-make packages        # table of the packages in rproj.toml
-```
-
-Scripts run serially from the repo root. `make` prints a timestamped line when each script starts and finishes, writes the script's `.Rout` log to `results/`, and appends the run time to `timings.log`.
-
