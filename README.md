@@ -15,6 +15,12 @@ If you are creating files for the "official" versions used by the book, you will
 
 Some of these analyses take an extended time to run. 
 
+### Operating systems
+
+- **macOS and Linux:** the commands below run in a standard terminal. You need `make`, which may have to be installed separately.
+- **Windows:** the Makefile uses Unix shell commands, so run it in a Unix-like environment such as [WSL](https://learn.microsoft.com/windows/wsl/install).
+- **catboost:** `make env` installs this package only on macOS. On other systems, [install it yourself](https://catboost.ai/docs/en/installation/r-installation-binary-installation) before building the `ctb` model.
+
 ## List of make targets
 
 | Command | What it does |
@@ -39,10 +45,18 @@ Comparisons build on each other in this order: linear, nonlinear, trees, nnet, e
 | `make list` | Lists each model, demo, and comparison with its script and result file. |
 | `make help` | Prints a short reminder of the main commands. |
 
-
 ## Extra bits
 
-A few files require an API key. Once you have these, put them in your R environment file (`.Renviron` in your home directory). An easy way to do this is `usethis:: edit_r_environ()`
+A few files require an API key. These steps work on any operating system:
+
+- **Census key:** create a plain text file named `.Renviron.local` in the top folder of this repository and add the line `CENSUS_API_KEY=your-key`. Git ignores this file.
+- **Prior Labs key:** start R in the top folder of this repository and run the line below. It asks for your key, saves it, and downloads the model weights, so you only need to do it once per computer.
+
+  ```r
+  brulee:::tab_pfn_download_weights(version = "v3", task = "classification")
+  ```
+
+You can also set either key as an environment variable in your terminal. Don't put keys in this repository's `.Renviron`, because that file is committed. A `.Renviron` in your home directory won't work either: R ignores it when the project has its own.
 
 Required: 
 
@@ -56,25 +70,18 @@ Required:
    - Files: `R/model-tabpfn.R`, `R/demo-pfn-grid.R`, `R/demo-tabpfn-ens.R`
    - When you need it: only the first time on each computer. Once the weights are cached, no key is needed.
    - If you have a commercial license, you can use that. There are free research licenses if that applies to you. 
-   - Where to get it: create a [Prior Labs](https://platform.priorlabs.ai/) account, accept the license on its Licenses tab, then copy the key from your account page. In an interactive R session, brulee walks you through this and saves the key. `make` can't show that prompt, so set the variable in your shell or download the weights interactively first.
+   - Where to get it: create a [Prior Labs](https://platform.priorlabs.ai/) account, accept the license on its Licenses tab, then copy the key from your account page. `make` can't ask for the key, so download the weights first, as shown above.
 
-Optional
 
-3. Carto basemaps key (`CARTO_API_KEY`)
-   - Purpose: background tiles for two preview maps.
-   - Files: `R/forested_data.R` (lines 158 and 214)
-   - When you need it: only if you run the script interactively and want proper map backgrounds. 
-   - Where to get it: https://carto.com/basemaps/apikey
-
-## Repository Layout
+## Repository layout
 
 | Path | Contents |
 |---|---|
 | `R/forested_data.R` | Data split and spatial resamples → `processed-data/forested_data.RData` (needs `CENSUS_API_KEY`) |
 | `R/forested_plot_sf.R` | Small spatial example for plots → `processed-data/forested_plot_sf.RData` |
-| `R/setup.R` | Sourced by every script: packages, data, metrics, `save_results()` |
+| `R/setup.R` | Sourced by every model, demo, and comparison script: packages, data, metrics, `save_results()` |
 | `R/compare-<key>.R` | Model comparisons (tidyposterior) → `results/forested_<key>_results.RData` and `forested_<key>_compare.RData` |
-| `R/recipes-linear.R` | Recipes shared by the logistic, glmnet, and PLS scripts |
+| `R/recipes-linear.R` | Recipes shared by the logistic, glmnet, PLS, and linear SVM scripts |
 | `R/model-<key>.R` | One model each → `results/forested_<key>_res.RData` (or `_res_set`) |
 | `R/demo-<key>.R` | Non-model outputs used in the book → `results/forested_<key>.RData` |
 | `R/qc_names.R` | Naming and file-size checks |
