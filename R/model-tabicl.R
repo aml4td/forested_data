@@ -1,10 +1,6 @@
 source("R/setup.R")
 library(tabby)
 
-# without a gpu, running in parallel requires significant amounts
-# of memory. These two processes will each peak at around 10GB
-mirai::daemons(2)
-
 # ------------------------------------------------------------------------------
 
 ctrl <- control_resamples(
@@ -12,12 +8,11 @@ ctrl <- control_resamples(
   save_workflow = TRUE
 )
 
-# Needs a CUDA GPU; TabICL does not support MPS.
 icl_spec <- tabular_icl(
   mode = "classification",
   num_estimators = tune()
 ) |>
-  set_engine("brulee", device = "cuda")
+  set_engine("brulee", device = "cpu")
 
 tabicl_tune_wflow <- workflow(class ~ ., icl_spec)
 
@@ -26,7 +21,7 @@ forested_tabicl_res <-
   tune_grid(
     resamples = forested_rs,
     control = ctrl,
-    grid = tibble(num_estimators = 1:25),
+    grid = tibble(num_estimators = 1:16),
     metrics = cls_mtr
   )
 

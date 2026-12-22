@@ -1,5 +1,5 @@
 
-R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+R version 4.6.1 (2026-06-24) -- "Happy Hop"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: aarch64-apple-darwin23
 
@@ -38,12 +38,6 @@ Type 'q()' to quit R.
 +   brulee:::tab_pfn_download_weights(version = "v3", task = "classification")
 + }
 > 
-> .dev <- set_device()
-> 
-> # without a gpu, running in parallel requires significant amounts
-> # of memory. These two processes will each peak at around 10GB
-> mirai::daemons(2)
-> 
 > # ------------------------------------------------------------------------------
 > 
 > ctrl <- control_resamples(
@@ -55,7 +49,7 @@ Type 'q()' to quit R.
 +   mode = "classification",
 +   num_estimators = tune()
 + ) |>
-+   set_engine("brulee", device = !!.dev)
++   set_engine("brulee", device = "cpu")
 > 
 > tabpfn_tune_wflow <- workflow(class ~ ., pfn_spec)
 > 
@@ -64,9 +58,173 @@ Type 'q()' to quit R.
 +   tune_grid(
 +     resamples = forested_rs,
 +     control = ctrl,
-+     grid = tibble(num_estimators = 1:25),
++     grid = tibble(num_estimators = 1:16),
 +     metrics = cls_mtr
 +   )
+→ A | warning: Running on the CPU with more than 1000 training rows may be slow.
+               ℹ A CUDA GPU is much faster; see `device`.
+There were issues with some computations   A: x1
+There were issues with some computations   A: x3
+There were issues with some computations   A: x6
+There were issues with some computations   A: x10
+There were issues with some computations   A: x15
+There were issues with some computations   A: x21
+There were issues with some computations   A: x28
+There were issues with some computations   A: x36
+There were issues with some computations   A: x45
+There were issues with some computations   A: x55
+There were issues with some computations   A: x66
+There were issues with some computations   A: x78
+There were issues with some computations   A: x91
+There were issues with some computations   A: x105
+There were issues with some computations   A: x120
+There were issues with some computations   A: x136
+There were issues with some computations   A: x137
+There were issues with some computations   A: x139
+There were issues with some computations   A: x142
+There were issues with some computations   A: x146
+There were issues with some computations   A: x151
+There were issues with some computations   A: x157
+There were issues with some computations   A: x164
+There were issues with some computations   A: x172
+There were issues with some computations   A: x181
+There were issues with some computations   A: x191
+There were issues with some computations   A: x202
+There were issues with some computations   A: x214
+There were issues with some computations   A: x227
+There were issues with some computations   A: x241
+There were issues with some computations   A: x256
+There were issues with some computations   A: x272
+There were issues with some computations   A: x273
+There were issues with some computations   A: x275
+There were issues with some computations   A: x278
+There were issues with some computations   A: x282
+There were issues with some computations   A: x287
+There were issues with some computations   A: x293
+There were issues with some computations   A: x300
+There were issues with some computations   A: x308
+There were issues with some computations   A: x317
+There were issues with some computations   A: x327
+There were issues with some computations   A: x338
+There were issues with some computations   A: x350
+There were issues with some computations   A: x363
+There were issues with some computations   A: x377
+There were issues with some computations   A: x392
+There were issues with some computations   A: x408
+There were issues with some computations   A: x409
+There were issues with some computations   A: x411
+There were issues with some computations   A: x414
+There were issues with some computations   A: x418
+There were issues with some computations   A: x423
+There were issues with some computations   A: x429
+There were issues with some computations   A: x436
+There were issues with some computations   A: x444
+There were issues with some computations   A: x453
+There were issues with some computations   A: x463
+There were issues with some computations   A: x474
+There were issues with some computations   A: x486
+There were issues with some computations   A: x499
+There were issues with some computations   A: x513
+There were issues with some computations   A: x528
+There were issues with some computations   A: x544
+There were issues with some computations   A: x545
+There were issues with some computations   A: x547
+There were issues with some computations   A: x550
+There were issues with some computations   A: x554
+There were issues with some computations   A: x559
+There were issues with some computations   A: x565
+There were issues with some computations   A: x572
+There were issues with some computations   A: x580
+There were issues with some computations   A: x589
+There were issues with some computations   A: x599
+There were issues with some computations   A: x610
+There were issues with some computations   A: x622
+There were issues with some computations   A: x635
+There were issues with some computations   A: x649
+There were issues with some computations   A: x664
+There were issues with some computations   A: x680
+There were issues with some computations   A: x681
+There were issues with some computations   A: x683
+There were issues with some computations   A: x686
+There were issues with some computations   A: x690
+There were issues with some computations   A: x695
+There were issues with some computations   A: x701
+There were issues with some computations   A: x708
+There were issues with some computations   A: x716
+There were issues with some computations   A: x725
+There were issues with some computations   A: x735
+There were issues with some computations   A: x746
+There were issues with some computations   A: x758
+There were issues with some computations   A: x771
+There were issues with some computations   A: x785
+There were issues with some computations   A: x800
+There were issues with some computations   A: x816
+There were issues with some computations   A: x817
+There were issues with some computations   A: x819
+There were issues with some computations   A: x822
+There were issues with some computations   A: x826
+There were issues with some computations   A: x831
+There were issues with some computations   A: x837
+There were issues with some computations   A: x844
+There were issues with some computations   A: x852
+There were issues with some computations   A: x861
+There were issues with some computations   A: x871
+There were issues with some computations   A: x882
+There were issues with some computations   A: x894
+There were issues with some computations   A: x907
+There were issues with some computations   A: x921
+There were issues with some computations   A: x936
+There were issues with some computations   A: x952
+There were issues with some computations   A: x953
+There were issues with some computations   A: x955
+There were issues with some computations   A: x958
+There were issues with some computations   A: x962
+There were issues with some computations   A: x967
+There were issues with some computations   A: x973
+There were issues with some computations   A: x980
+There were issues with some computations   A: x988
+There were issues with some computations   A: x997
+There were issues with some computations   A: x1007
+There were issues with some computations   A: x1018
+There were issues with some computations   A: x1030
+There were issues with some computations   A: x1043
+There were issues with some computations   A: x1057
+There were issues with some computations   A: x1072
+There were issues with some computations   A: x1088
+There were issues with some computations   A: x1089
+There were issues with some computations   A: x1091
+There were issues with some computations   A: x1094
+There were issues with some computations   A: x1098
+There were issues with some computations   A: x1103
+There were issues with some computations   A: x1109
+There were issues with some computations   A: x1116
+There were issues with some computations   A: x1124
+There were issues with some computations   A: x1133
+There were issues with some computations   A: x1143
+There were issues with some computations   A: x1154
+There were issues with some computations   A: x1166
+There were issues with some computations   A: x1179
+There were issues with some computations   A: x1193
+There were issues with some computations   A: x1208
+There were issues with some computations   A: x1224
+There were issues with some computations   A: x1225
+There were issues with some computations   A: x1227
+There were issues with some computations   A: x1230
+There were issues with some computations   A: x1234
+There were issues with some computations   A: x1239
+There were issues with some computations   A: x1245
+There were issues with some computations   A: x1252
+There were issues with some computations   A: x1260
+There were issues with some computations   A: x1269
+There were issues with some computations   A: x1279
+There were issues with some computations   A: x1290
+There were issues with some computations   A: x1302
+There were issues with some computations   A: x1315
+There were issues with some computations   A: x1329
+There were issues with some computations   A: x1344
+There were issues with some computations   A: x1360
+There were issues with some computations   A: x1360
+
 > 
 > # ------------------------------------------------------------------------------
 > 
@@ -78,17 +236,17 @@ Saved 'results/forested_tabpfn_res.RData'.
 > sessioninfo::session_info()
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
- version  R version 4.6.2 (2026-10-29)
- os       macOS Golden Gate 27.2.1
+ version  R version 4.6.1 (2026-06-24)
+ os       macOS Tahoe 26.7
  system   aarch64, darwin23
  ui       X11
  language (EN)
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-17
- pandoc   3.9 @ /opt/homebrew/bin/pandoc
- quarto   1.10.15 @ /usr/local/bin/quarto
+ date     2026-12-22
+ pandoc   3.8.2.1 @ /opt/homebrew/bin/pandoc
+ quarto   1.10.18 @ /usr/local/bin/quarto
 
 ─ Packages ───────────────────────────────────────────────────────────────────
  ! package       * version    date (UTC) lib source
@@ -96,7 +254,7 @@ Saved 'results/forested_tabpfn_res.RData'.
    bit             4.6.0      2025-03-06 [1] RSPM (R 4.6.0)
    bit64           4.8.6      2026-09-01 [1] RSPM (R 4.6.0)
    broom         * 1.0.13     2026-05-14 [1] RSPM (R 4.6.0)
-   brulee          1.3.0.9000 2026-12-16 [1] local
+   brulee          1.3.0.9000 2026-12-17 [1] local
    cachem          1.1.0      2024-05-16 [1] RSPM (R 4.6.0)
    callr           3.8.0      2026-06-05 [1] RSPM (R 4.6.0)
    class           7.3-24     2026-08-03 [1] RSPM (R 4.6.0)
@@ -138,6 +296,7 @@ Saved 'results/forested_tabpfn_res.RData'.
    memoise         2.0.1      2021-11-26 [1] RSPM (R 4.6.0)
    mirai           2.7.4      2026-11-02 [1] RSPM (R 4.6.0)
    modeldata     * 1.6.0      2026-08-21 [1] RSPM (R 4.6.0)
+   modelenv        0.2.0      2024-10-14 [1] RSPM (R 4.6.0)
    nanonext        1.10.4     2026-10-30 [1] RSPM (R 4.6.0)
    nnet            7.3-21     2026-08-03 [1] RSPM (R 4.6.0)
    otel            0.3.0      2026-11-07 [1] RSPM (R 4.6.0)
@@ -159,12 +318,14 @@ Saved 'results/forested_tabpfn_res.RData'.
    rstudioapi      0.19.0     2026-06-11 [1] RSPM (R 4.6.0)
  R rvenv         * 0.1.0      <NA>       [?] <NA>
    S7              1.0.0      2026-11-19 [1] RSPM (R 4.6.0)
+   safetensors     0.3.0      2026-08-21 [1] RSPM (R 4.6.0)
    scales        * 1.4.0      2025-04-24 [1] RSPM (R 4.6.0)
    sessioninfo     1.2.4      2026-06-04 [1] RSPM (R 4.6.0)
    sf              1.1-3      2026-09-11 [1] RSPM (R 4.6.0)
+   sparsevctrs     0.4.0      2026-11-02 [1] RSPM (R 4.6.0)
    spatialsample * 0.6.1      2025-12-02 [1] RSPM (R 4.6.0)
    survival        3.8-13     2026-11-23 [1] RSPM (R 4.6.0)
-   tabby         * 0.0.1.9000 2026-12-16 [1] local
+   tabby         * 0.0.1.9000 2026-12-17 [1] local
    tailor        * 0.1.0      2025-08-25 [1] RSPM (R 4.6.0)
    tibble          3.3.1      2026-01-11 [1] RSPM (R 4.6.0)
    tidymodels    * 1.5.0      2026-04-23 [1] RSPM (R 4.6.0)
@@ -193,5 +354,5 @@ Saved 'results/forested_tabpfn_res.RData'.
 +   q("no")
 + }
 > proc.time()
-    user   system  elapsed 
-   4.495    0.790 6088.582 
+     user    system   elapsed 
+54947.345  1715.903 23629.873 
