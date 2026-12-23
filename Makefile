@@ -47,7 +47,7 @@ TREES     := cart c5 c5rules cit obl
 ENSEMBLES := cart_bag rf rf_obl ert bart crf xgb lgb ctb c5_boost c5rules_boost rbe 
 NNET      := mlp resnet autoint saint tabicl tabnet tabpfn
 COMPARES  := linear nonlinear trees nnet ensembles
-DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid bag_complexity
+DEMOS     := interactions split_examples loss_examples penalized c5_weights icl_grid pfn_grid bag_complexity tabpfn_ens
 
 MODEL_KEYS := $(LINEAR) $(NONLINEAR) $(TREES) $(ENSEMBLES) $(NNET)
 
