@@ -1,5 +1,5 @@
 
-R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+R version 4.6.1 (2026-06-24) -- "Happy Hop"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: aarch64-apple-darwin23
 
@@ -115,22 +115,44 @@ i Creating pre-processing data to finalize 1 unknown parameter: "mtry"
 > save_results("forested_lgb_res")
 Saved 'results/forested_lgb_res.RData'.
 > 
+> 
+> # ------------------------------------------------------------------------------
+> 
+> lgb_last_wflow <-
++   forested_lgb_res |>
++   extract_workflow() |>
++   finalize_workflow(
++     forested_lgb_res |> select_best(metric = "brier_class")
++   )
+> 
+> set.seed(197)
+> forested_lgb_last_res <- last_fit(lgb_last_wflow, forested_split)
+> 
+> set.seed(862)
+> forested_lgb_last_int <- int_pctl(forested_lgb_last_res, times = 5000)
+> 
+> save_results(
++   c("forested_lgb_last_res", "forested_lgb_last_int"),
++   "forested_lgb_last_res"
++ )
+Saved 'results/forested_lgb_last_res.RData'.
+> 
 > # ------------------------------------------------------------------------------
 > 
 > sessioninfo::session_info()
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
- version  R version 4.6.2 (2026-10-29)
- os       macOS Golden Gate 27.2
+ version  R version 4.6.1 (2026-06-24)
+ os       macOS Tahoe 26.7
  system   aarch64, darwin23
  ui       X11
  language (EN)
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-11-30
- pandoc   3.9 @ /opt/homebrew/bin/pandoc
- quarto   1.10.15 @ /usr/local/bin/quarto
+ date     2026-12-23
+ pandoc   3.8.2.1 @ /opt/homebrew/bin/pandoc
+ quarto   1.10.18 @ /usr/local/bin/quarto
 
 ─ Packages ───────────────────────────────────────────────────────────────────
  ! package       * version    date (UTC) lib source
@@ -173,7 +195,7 @@ Saved 'results/forested_lgb_res.RData'.
    lubridate       1.9.5      2026-02-04 [1] RSPM (R 4.6.0)
    magrittr        2.0.5      2026-04-04 [1] RSPM (R 4.6.0)
    MASS            7.3-66     2026-07-15 [1] RSPM (R 4.6.0)
-   Matrix          1.7-6      2026-07-25 [1] RSPM (R 4.6.0)
+   Matrix          1.7-8      2026-12-14 [1] RSPM (R 4.6.0)
    memoise         2.0.1      2021-11-26 [1] RSPM (R 4.6.0)
    mirai           2.7.4      2026-11-02 [1] RSPM (R 4.6.0)
    modeldata     * 1.6.0      2026-08-21 [1] RSPM (R 4.6.0)
@@ -192,7 +214,7 @@ Saved 'results/forested_lgb_res.RData'.
    RColorBrewer    1.1-3      2022-04-03 [1] RSPM (R 4.6.0)
    Rcpp            1.1.2      2026-07-05 [1] RSPM (R 4.6.0)
    recipes       * 1.4.0      2026-08-24 [1] RSPM (R 4.6.0)
-   rlang           1.3.0      2026-07-05 [1] RSPM (R 4.6.0)
+   rlang           1.3.0      2026-07-05 [1] CRAN (R 4.6.1)
    rpart           4.1.27     2026-03-27 [1] RSPM (R 4.6.0)
    rsample       * 1.3.2      2026-01-30 [1] RSPM (R 4.6.0)
    rstudioapi      0.19.0     2026-06-11 [1] RSPM (R 4.6.0)
@@ -233,4 +255,4 @@ Saved 'results/forested_lgb_res.RData'.
 + }
 > proc.time()
    user  system elapsed 
-  3.445   0.288 268.072 
+ 11.433   3.998 312.355 

@@ -80,6 +80,27 @@ forested_lgb_res <-
 
 save_results("forested_lgb_res")
 
+
+# ------------------------------------------------------------------------------
+
+lgb_last_wflow <-
+  forested_lgb_res |>
+  extract_workflow() |>
+  finalize_workflow(
+    forested_lgb_res |> select_best(metric = "brier_class")
+  )
+
+set.seed(197)
+forested_lgb_last_res <- last_fit(lgb_last_wflow, forested_split)
+
+set.seed(862)
+forested_lgb_last_int <- int_pctl(forested_lgb_last_res, times = 5000)
+
+save_results(
+  c("forested_lgb_last_res", "forested_lgb_last_int"),
+  "forested_lgb_last_res"
+)
+
 # ------------------------------------------------------------------------------
 
 sessioninfo::session_info()

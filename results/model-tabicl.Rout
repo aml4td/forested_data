@@ -63,6 +63,28 @@ Saved 'results/forested_tabicl_res.RData'.
 > 
 > # ------------------------------------------------------------------------------
 > 
+> icl_last_spec <- tabular_icl(
++   mode = "classification",
++   num_estimators = 1
++ ) |>
++   set_engine("brulee", device = "cpu")
+> 
+> tabicl_last_wflow <- workflow(class ~ ., icl_last_spec)
+> 
+> set.seed(197)
+> forested_tabicl_last_res <- last_fit(tabicl_last_wflow, forested_split)
+> 
+> set.seed(862)
+> forested_tabicl_last_int <- int_pctl(forested_tabicl_last_res, times = 5000)
+> 
+> save_results(
++   c("forested_tabicl_last_res", "forested_tabicl_last_int"),
++   "forested_tabicl_last_res"
++ )
+Saved 'results/forested_tabicl_last_res.RData'.
+> 
+> # ------------------------------------------------------------------------------
+> 
 > sessioninfo::session_info()
 ─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -74,7 +96,7 @@ Saved 'results/forested_tabicl_res.RData'.
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       America/New_York
- date     2026-12-22
+ date     2026-12-23
  pandoc   3.8.2.1 @ /opt/homebrew/bin/pandoc
  quarto   1.10.18 @ /usr/local/bin/quarto
 
@@ -142,7 +164,7 @@ Saved 'results/forested_tabicl_res.RData'.
    RColorBrewer    1.1-3      2022-04-03 [1] RSPM (R 4.6.0)
    Rcpp            1.1.2      2026-07-05 [1] RSPM (R 4.6.0)
    recipes       * 1.4.0      2026-08-24 [1] RSPM (R 4.6.0)
-   rlang           1.3.0      2026-07-05 [1] RSPM (R 4.6.0)
+   rlang           1.3.0      2026-07-05 [1] CRAN (R 4.6.1)
    rpart           4.1.27     2026-03-27 [1] RSPM (R 4.6.0)
    rsample       * 1.3.2      2026-01-30 [1] RSPM (R 4.6.0)
    rstudioapi      0.19.0     2026-06-11 [1] RSPM (R 4.6.0)
@@ -185,4 +207,4 @@ Saved 'results/forested_tabicl_res.RData'.
 + }
 > proc.time()
      user    system   elapsed 
-15015.957  5190.672  3403.670 
+15056.254  5457.254  3454.568 
